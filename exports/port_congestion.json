@@ -1,0 +1,72 @@
+﻿[
+    {
+        "portCode":  7,
+        "portName":  "PORT DE  RADES",
+        "escales":  6757,
+        "avgStayHours":  54.049910873440282,
+        "avgWaitingHours":  15.040573570148281,
+        "congestionRate":  88.80,
+        "mapX":  55,
+        "mapY":  25
+    },
+    {
+        "portCode":  5,
+        "portName":  "PORT DE SFAX",
+        "escales":  4443,
+        "avgStayHours":  76.903167420814484,
+        "avgWaitingHours":  25.627954779033917,
+        "congestionRate":  76.03,
+        "mapX":  61,
+        "mapY":  57
+    },
+    {
+        "portCode":  4,
+        "portName":  "PORT DE SOUSSE",
+        "escales":  3895,
+        "avgStayHours":  60.970291914234046,
+        "avgWaitingHours":  33.230769230769234,
+        "congestionRate":  70.35,
+        "mapX":  58,
+        "mapY":  39
+    },
+    {
+        "portCode":  1,
+        "portName":  "PORT DE LA GOULETTE",
+        "escales":  5133,
+        "avgStayHours":  20.819905213270143,
+        "avgWaitingHours":  8.6878358573522227,
+        "congestionRate":  64.04,
+        "mapX":  54,
+        "mapY":  22
+    },
+    {
+        "portCode":  3,
+        "portName":  "PORT DE BIZERTE",
+        "escales":  3026,
+        "avgStayHours":  92.1034126163392,
+        "avgWaitingHours":  29.444383561643836,
+        "congestionRate":  61.35,
+        "mapX":  49,
+        "mapY":  13
+    },
+    {
+        "portCode":  6,
+        "portName":  "PORT DE GABES",
+        "escales":  2255,
+        "avgStayHours":  78.636690647482013,
+        "avgWaitingHours":  33.597722960151806,
+        "congestionRate":  53.36,
+        "mapX":  66,
+        "mapY":  75
+    },
+    {
+        "portCode":  8,
+        "portName":  "PORT DE ZARZIS",
+        "escales":  1638,
+        "avgStayHours":  41.092032118591725,
+        "avgWaitingHours":  17.129032258064516,
+        "congestionRate":  38.38,
+        "mapX":  72,
+        "mapY":  89
+    }
+]

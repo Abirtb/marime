@@ -1,0 +1,87 @@
+[
+  {
+    "label": "cargo",
+    "ranked": []
+  },
+  {
+    "label": "vessel_calls",
+    "ranked": [
+      {
+        "feature": "month_number",
+        "importance": 0.5229428406396576
+      },
+      {
+        "feature": "cargo_throughput_index",
+        "importance": 0.4169933969085365
+      },
+      {
+        "feature": "trend",
+        "importance": 0.0271976499985172
+      },
+      {
+        "feature": "cabotage_rate",
+        "importance": 0.022030860356504218
+      },
+      {
+        "feature": "active_ports",
+        "importance": 0.006674800626689424
+      },
+      {
+        "feature": "lag12_calls",
+        "importance": 0.004160451470095153
+      },
+      {
+        "feature": "month_index",
+        "importance": 0.0
+      },
+      {
+        "feature": "month_sin",
+        "importance": 0.0
+      },
+      {
+        "feature": "month_cos",
+        "importance": 0.0
+      },
+      {
+        "feature": "year",
+        "importance": 0.0
+      },
+      {
+        "feature": "lag1_calls",
+        "importance": 0.0
+      },
+      {
+        "feature": "lag2_calls",
+        "importance": 0.0
+      },
+      {
+        "feature": "rolling3_calls",
+        "importance": 0.0
+      },
+      {
+        "feature": "calls_momentum",
+        "importance": 0.0
+      },
+      {
+        "feature": "lag1_cargo",
+        "importance": 0.0
+      },
+      {
+        "feature": "cargo_per_call",
+        "importance": 0.0
+      },
+      {
+        "feature": "import_share",
+        "importance": 0.0
+      },
+      {
+        "feature": "avg_stay_hours",
+        "importance": 0.0
+      },
+      {
+        "feature": "ship_type_count",
+        "importance": 0.0
+      }
+    ]
+  }
+]

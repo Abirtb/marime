@@ -1,0 +1,611 @@
+{
+  "n_months": 72,
+  "cargo": {
+    "mean": 1371108149.8688214,
+    "std": 162439068.66245377,
+    "cv_pct": 11.84728343114253,
+    "acf1": 0.79627862840489,
+    "theoretical_max_r2": 0.6340596540543729
+  },
+  "vessel_calls": {
+    "mean": 379.40277777777777,
+    "std": 28.07618394389327,
+    "cv_pct": 7.400099732621868,
+    "acf1": 0.786001855154639,
+    "theoretical_max_r2": 0.6177989163065342
+  },
+  "annual_cargo_by_year": [
+    {
+      "year": 2020,
+      "annual_cargo_kg": 15549574635.034563
+    },
+    {
+      "year": 2021,
+      "annual_cargo_kg": 16467248793.961876
+    },
+    {
+      "year": 2022,
+      "annual_cargo_kg": 16174645171.403574
+    },
+    {
+      "year": 2023,
+      "annual_cargo_kg": 16433694577.979849
+    },
+    {
+      "year": 2024,
+      "annual_cargo_kg": 17175397533.80601
+    },
+    {
+      "year": 2025,
+      "annual_cargo_kg": 16919226078.369282
+    }
+  ],
+  "avg_monthly_cargo_by_month": [
+    {
+      "month_number": 1,
+      "avg_monthly_cargo": 1379281639.2704275,
+      "avg_monthly_calls": 402.3333333333333
+    },
+    {
+      "month_number": 2,
+      "avg_monthly_cargo": 1243406392.5741029,
+      "avg_monthly_calls": 383.0
+    },
+    {
+      "month_number": 3,
+      "avg_monthly_cargo": 1165368477.4257867,
+      "avg_monthly_calls": 357.5
+    },
+    {
+      "month_number": 4,
+      "avg_monthly_cargo": 1167066686.886788,
+      "avg_monthly_calls": 338.8333333333333
+    },
+    {
+      "month_number": 5,
+      "avg_monthly_cargo": 1218503575.052552,
+      "avg_monthly_calls": 341.3333333333333
+    },
+    {
+      "month_number": 6,
+      "avg_monthly_cargo": 1319670660.3044918,
+      "avg_monthly_calls": 364.6666666666667
+    },
+    {
+      "month_number": 7,
+      "avg_monthly_cargo": 1375169042.1490939,
+      "avg_monthly_calls": 377.6666666666667
+    },
+    {
+      "month_number": 8,
+      "avg_monthly_cargo": 1392605316.0158336,
+      "avg_monthly_calls": 378.0
+    },
+    {
+      "month_number": 9,
+      "avg_monthly_cargo": 1460492486.9758558,
+      "avg_monthly_calls": 386.0
+    },
+    {
+      "month_number": 10,
+      "avg_monthly_cargo": 1570835167.0925958,
+      "avg_monthly_calls": 396.8333333333333
+    },
+    {
+      "month_number": 11,
+      "avg_monthly_cargo": 1579005966.4068623,
+      "avg_monthly_calls": 411.3333333333333
+    },
+    {
+      "month_number": 12,
+      "avg_monthly_cargo": 1581892388.271469,
+      "avg_monthly_calls": 415.3333333333333
+    }
+  ],
+  "monthly_time_series": [
+    {
+      "month_index": 0,
+      "year": 2020,
+      "month_number": 1,
+      "cargo_throughput_index": 1320000000.0,
+      "vessel_calls": 393.0
+    },
+    {
+      "month_index": 1,
+      "year": 2020,
+      "month_number": 2,
+      "cargo_throughput_index": 1264414601.8983915,
+      "vessel_calls": 382.0
+    },
+    {
+      "month_index": 2,
+      "year": 2020,
+      "month_number": 3,
+      "cargo_throughput_index": 1176592671.523851,
+      "vessel_calls": 362.0
+    },
+    {
+      "month_index": 3,
+      "year": 2020,
+      "month_number": 4,
+      "cargo_throughput_index": 977960056.7499002,
+      "vessel_calls": 291.0
+    },
+    {
+      "month_index": 4,
+      "year": 2020,
+      "month_number": 5,
+      "cargo_throughput_index": 1008701337.4889084,
+      "vessel_calls": 293.0
+    },
+    {
+      "month_index": 5,
+      "year": 2020,
+      "month_number": 6,
+      "cargo_throughput_index": 1235910880.659771,
+      "vessel_calls": 346.0
+    },
+    {
+      "month_index": 6,
+      "year": 2020,
+      "month_number": 7,
+      "cargo_throughput_index": 1325465463.165056,
+      "vessel_calls": 362.0
+    },
+    {
+      "month_index": 7,
+      "year": 2020,
+      "month_number": 8,
+      "cargo_throughput_index": 1288297730.401678,
+      "vessel_calls": 345.0
+    },
+    {
+      "month_index": 8,
+      "year": 2020,
+      "month_number": 9,
+      "cargo_throughput_index": 1409895920.005224,
+      "vessel_calls": 363.0
+    },
+    {
+      "month_index": 9,
+      "year": 2020,
+      "month_number": 10,
+      "cargo_throughput_index": 1522070363.5554233,
+      "vessel_calls": 381.0
+    },
+    {
+      "month_index": 10,
+      "year": 2020,
+      "month_number": 11,
+      "cargo_throughput_index": 1560323339.179496,
+      "vessel_calls": 397.0
+    },
+    {
+      "month_index": 11,
+      "year": 2020,
+      "month_number": 12,
+      "cargo_throughput_index": 1459942270.4068644,
+      "vessel_calls": 410.0
+    },
+    {
+      "month_index": 12,
+      "year": 2021,
+      "month_number": 1,
+      "cargo_throughput_index": 1342854248.084139,
+      "vessel_calls": 411.0
+    },
+    {
+      "month_index": 13,
+      "year": 2021,
+      "month_number": 2,
+      "cargo_throughput_index": 1250457186.8894455,
+      "vessel_calls": 374.0
+    },
+    {
+      "month_index": 14,
+      "year": 2021,
+      "month_number": 3,
+      "cargo_throughput_index": 1144209520.2852285,
+      "vessel_calls": 350.0
+    },
+    {
+      "month_index": 15,
+      "year": 2021,
+      "month_number": 4,
+      "cargo_throughput_index": 1193513496.708791,
+      "vessel_calls": 349.0
+    },
+    {
+      "month_index": 16,
+      "year": 2021,
+      "month_number": 5,
+      "cargo_throughput_index": 1300672312.945693,
+      "vessel_calls": 358.0
+    },
+    {
+      "month_index": 17,
+      "year": 2021,
+      "month_number": 6,
+      "cargo_throughput_index": 1349387138.343286,
+      "vessel_calls": 365.0
+    },
+    {
+      "month_index": 18,
+      "year": 2021,
+      "month_number": 7,
+      "cargo_throughput_index": 1349125876.7819798,
+      "vessel_calls": 372.0
+    },
+    {
+      "month_index": 19,
+      "year": 2021,
+      "month_number": 8,
+      "cargo_throughput_index": 1407224152.039494,
+      "vessel_calls": 384.0
+    },
+    {
+      "month_index": 20,
+      "year": 2021,
+      "month_number": 9,
+      "cargo_throughput_index": 1443975562.5565934,
+      "vessel_calls": 382.0
+    },
+    {
+      "month_index": 21,
+      "year": 2021,
+      "month_number": 10,
+      "cargo_throughput_index": 1606666854.041223,
+      "vessel_calls": 394.0
+    },
+    {
+      "month_index": 22,
+      "year": 2021,
+      "month_number": 11,
+      "cargo_throughput_index": 1566590581.3128004,
+      "vessel_calls": 416.0
+    },
+    {
+      "month_index": 23,
+      "year": 2021,
+      "month_number": 12,
+      "cargo_throughput_index": 1512571863.9732025,
+      "vessel_calls": 408.0
+    },
+    {
+      "month_index": 24,
+      "year": 2022,
+      "month_number": 1,
+      "cargo_throughput_index": 1428072133.2961442,
+      "vessel_calls": 388.0
+    },
+    {
+      "month_index": 25,
+      "year": 2022,
+      "month_number": 2,
+      "cargo_throughput_index": 1259265326.6547222,
+      "vessel_calls": 376.0
+    },
+    {
+      "month_index": 26,
+      "year": 2022,
+      "month_number": 3,
+      "cargo_throughput_index": 1143412730.7949443,
+      "vessel_calls": 348.0
+    },
+    {
+      "month_index": 27,
+      "year": 2022,
+      "month_number": 4,
+      "cargo_throughput_index": 1136414738.6217625,
+      "vessel_calls": 338.0
+    },
+    {
+      "month_index": 28,
+      "year": 2022,
+      "month_number": 5,
+      "cargo_throughput_index": 1194218057.2432592,
+      "vessel_calls": 334.0
+    },
+    {
+      "month_index": 29,
+      "year": 2022,
+      "month_number": 6,
+      "cargo_throughput_index": 1258459793.202448,
+      "vessel_calls": 349.0
+    },
+    {
+      "month_index": 30,
+      "year": 2022,
+      "month_number": 7,
+      "cargo_throughput_index": 1320467285.6476228,
+      "vessel_calls": 368.0
+    },
+    {
+      "month_index": 31,
+      "year": 2022,
+      "month_number": 8,
+      "cargo_throughput_index": 1374898915.1308584,
+      "vessel_calls": 380.0
+    },
+    {
+      "month_index": 32,
+      "year": 2022,
+      "month_number": 9,
+      "cargo_throughput_index": 1471342768.0526593,
+      "vessel_calls": 391.0
+    },
+    {
+      "month_index": 33,
+      "year": 2022,
+      "month_number": 10,
+      "cargo_throughput_index": 1557734437.4991703,
+      "vessel_calls": 390.0
+    },
+    {
+      "month_index": 34,
+      "year": 2022,
+      "month_number": 11,
+      "cargo_throughput_index": 1515979305.0604906,
+      "vessel_calls": 401.0
+    },
+    {
+      "month_index": 35,
+      "year": 2022,
+      "month_number": 12,
+      "cargo_throughput_index": 1514379680.1994927,
+      "vessel_calls": 404.0
+    },
+    {
+      "month_index": 36,
+      "year": 2023,
+      "month_number": 1,
+      "cargo_throughput_index": 1355046218.1936626,
+      "vessel_calls": 396.0
+    },
+    {
+      "month_index": 37,
+      "year": 2023,
+      "month_number": 2,
+      "cargo_throughput_index": 1170298993.8933012,
+      "vessel_calls": 384.0
+    },
+    {
+      "month_index": 38,
+      "year": 2023,
+      "month_number": 3,
+      "cargo_throughput_index": 1150513085.911759,
+      "vessel_calls": 363.0
+    },
+    {
+      "month_index": 39,
+      "year": 2023,
+      "month_number": 4,
+      "cargo_throughput_index": 1183370328.8284435,
+      "vessel_calls": 351.0
+    },
+    {
+      "month_index": 40,
+      "year": 2023,
+      "month_number": 5,
+      "cargo_throughput_index": 1240524821.5564947,
+      "vessel_calls": 357.0
+    },
+    {
+      "month_index": 41,
+      "year": 2023,
+      "month_number": 6,
+      "cargo_throughput_index": 1297218113.950231,
+      "vessel_calls": 376.0
+    },
+    {
+      "month_index": 42,
+      "year": 2023,
+      "month_number": 7,
+      "cargo_throughput_index": 1384127939.3304062,
+      "vessel_calls": 384.0
+    },
+    {
+      "month_index": 43,
+      "year": 2023,
+      "month_number": 8,
+      "cargo_throughput_index": 1419167525.6635375,
+      "vessel_calls": 392.0
+    },
+    {
+      "month_index": 44,
+      "year": 2023,
+      "month_number": 9,
+      "cargo_throughput_index": 1474371316.3537874,
+      "vessel_calls": 393.0
+    },
+    {
+      "month_index": 45,
+      "year": 2023,
+      "month_number": 10,
+      "cargo_throughput_index": 1555889012.434968,
+      "vessel_calls": 402.0
+    },
+    {
+      "month_index": 46,
+      "year": 2023,
+      "month_number": 11,
+      "cargo_throughput_index": 1531978801.3750887,
+      "vessel_calls": 412.0
+    },
+    {
+      "month_index": 47,
+      "year": 2023,
+      "month_number": 12,
+      "cargo_throughput_index": 1671188420.4881692,
+      "vessel_calls": 423.0
+    },
+    {
+      "month_index": 48,
+      "year": 2024,
+      "month_number": 1,
+      "cargo_throughput_index": 1362377091.018039,
+      "vessel_calls": 412.0
+    },
+    {
+      "month_index": 49,
+      "year": 2024,
+      "month_number": 2,
+      "cargo_throughput_index": 1273847330.9925292,
+      "vessel_calls": 379.0
+    },
+    {
+      "month_index": 50,
+      "year": 2024,
+      "month_number": 3,
+      "cargo_throughput_index": 1215556356.9553657,
+      "vessel_calls": 351.0
+    },
+    {
+      "month_index": 51,
+      "year": 2024,
+      "month_number": 4,
+      "cargo_throughput_index": 1310812196.7104597,
+      "vessel_calls": 342.0
+    },
+    {
+      "month_index": 52,
+      "year": 2024,
+      "month_number": 5,
+      "cargo_throughput_index": 1378877592.3997784,
+      "vessel_calls": 351.0
+    },
+    {
+      "month_index": 53,
+      "year": 2024,
+      "month_number": 6,
+      "cargo_throughput_index": 1423151979.5599988,
+      "vessel_calls": 379.0
+    },
+    {
+      "month_index": 54,
+      "year": 2024,
+      "month_number": 7,
+      "cargo_throughput_index": 1416674454.4895024,
+      "vessel_calls": 391.0
+    },
+    {
+      "month_index": 55,
+      "year": 2024,
+      "month_number": 8,
+      "cargo_throughput_index": 1405566563.78871,
+      "vessel_calls": 390.0
+    },
+    {
+      "month_index": 56,
+      "year": 2024,
+      "month_number": 9,
+      "cargo_throughput_index": 1441224959.7640872,
+      "vessel_calls": 401.0
+    },
+    {
+      "month_index": 57,
+      "year": 2024,
+      "month_number": 10,
+      "cargo_throughput_index": 1598349703.2413435,
+      "vessel_calls": 418.0
+    },
+    {
+      "month_index": 58,
+      "year": 2024,
+      "month_number": 11,
+      "cargo_throughput_index": 1637263220.3089905,
+      "vessel_calls": 427.0
+    },
+    {
+      "month_index": 59,
+      "year": 2024,
+      "month_number": 12,
+      "cargo_throughput_index": 1711696084.5772042,
+      "vessel_calls": 436.0
+    },
+    {
+      "month_index": 60,
+      "year": 2025,
+      "month_number": 1,
+      "cargo_throughput_index": 1467340145.03058,
+      "vessel_calls": 414.0
+    },
+    {
+      "month_index": 61,
+      "year": 2025,
+      "month_number": 2,
+      "cargo_throughput_index": 1242154915.1162276,
+      "vessel_calls": 403.0
+    },
+    {
+      "month_index": 62,
+      "year": 2025,
+      "month_number": 3,
+      "cargo_throughput_index": 1161926499.083572,
+      "vessel_calls": 371.0
+    },
+    {
+      "month_index": 63,
+      "year": 2025,
+      "month_number": 4,
+      "cargo_throughput_index": 1200329303.70137,
+      "vessel_calls": 362.0
+    },
+    {
+      "month_index": 64,
+      "year": 2025,
+      "month_number": 5,
+      "cargo_throughput_index": 1188027328.6811788,
+      "vessel_calls": 355.0
+    },
+    {
+      "month_index": 65,
+      "year": 2025,
+      "month_number": 6,
+      "cargo_throughput_index": 1353896056.111216,
+      "vessel_calls": 373.0
+    },
+    {
+      "month_index": 66,
+      "year": 2025,
+      "month_number": 7,
+      "cargo_throughput_index": 1455153233.4799962,
+      "vessel_calls": 389.0
+    },
+    {
+      "month_index": 67,
+      "year": 2025,
+      "month_number": 8,
+      "cargo_throughput_index": 1460477009.0707226,
+      "vessel_calls": 377.0
+    },
+    {
+      "month_index": 68,
+      "year": 2025,
+      "month_number": 9,
+      "cargo_throughput_index": 1522144395.1227834,
+      "vessel_calls": 386.0
+    },
+    {
+      "month_index": 69,
+      "year": 2025,
+      "month_number": 10,
+      "cargo_throughput_index": 1584300631.783446,
+      "vessel_calls": 396.0
+    },
+    {
+      "month_index": 70,
+      "year": 2025,
+      "month_number": 11,
+      "cargo_throughput_index": 1661900551.204308,
+      "vessel_calls": 415.0
+    },
+    {
+      "month_index": 71,
+      "year": 2025,
+      "month_number": 12,
+      "cargo_throughput_index": 1621576009.9838817,
+      "vessel_calls": 411.0
+    }
+  ]
+}

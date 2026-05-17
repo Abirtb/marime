@@ -1,0 +1,3614 @@
+[
+  {
+    "portCode": 1,
+    "portName": "La Goulette",
+    "model": "GradientBoosting",
+    "r2": 0.964,
+    "rmse": 2.4,
+    "currentCongestion": 82.9,
+    "predictedNext": 68.1,
+    "trend": "baisse",
+    "history": [
+      {
+        "month": 1,
+        "year": 2020,
+        "label": "Jan 2020",
+        "actual": 72.0,
+        "predicted": 66.3
+      },
+      {
+        "month": 2,
+        "year": 2020,
+        "label": "Feb 2020",
+        "actual": 66.3,
+        "predicted": 60.3
+      },
+      {
+        "month": 3,
+        "year": 2020,
+        "label": "Mar 2020",
+        "actual": 60.4,
+        "predicted": 50.0
+      },
+      {
+        "month": 4,
+        "year": 2020,
+        "label": "Apr 2020",
+        "actual": 50.0,
+        "predicted": 55.0
+      },
+      {
+        "month": 5,
+        "year": 2020,
+        "label": "May 2020",
+        "actual": 55.0,
+        "predicted": 67.6
+      },
+      {
+        "month": 6,
+        "year": 2020,
+        "label": "Jun 2020",
+        "actual": 67.6,
+        "predicted": 73.1
+      },
+      {
+        "month": 7,
+        "year": 2020,
+        "label": "Jul 2020",
+        "actual": 73.1,
+        "predicted": 83.7
+      },
+      {
+        "month": 8,
+        "year": 2020,
+        "label": "Aug 2020",
+        "actual": 83.7,
+        "predicted": 89.0
+      },
+      {
+        "month": 9,
+        "year": 2020,
+        "label": "Sep 2020",
+        "actual": 89.0,
+        "predicted": 87.9
+      },
+      {
+        "month": 10,
+        "year": 2020,
+        "label": "Oct 2020",
+        "actual": 87.9,
+        "predicted": 86.8
+      },
+      {
+        "month": 11,
+        "year": 2020,
+        "label": "Nov 2020",
+        "actual": 86.8,
+        "predicted": 79.7
+      },
+      {
+        "month": 12,
+        "year": 2020,
+        "label": "Dec 2020",
+        "actual": 79.7,
+        "predicted": 71.4
+      },
+      {
+        "month": 1,
+        "year": 2021,
+        "label": "Jan 2021",
+        "actual": 71.5,
+        "predicted": 65.5
+      },
+      {
+        "month": 2,
+        "year": 2021,
+        "label": "Feb 2021",
+        "actual": 65.5,
+        "predicted": 55.6
+      },
+      {
+        "month": 3,
+        "year": 2021,
+        "label": "Mar 2021",
+        "actual": 55.7,
+        "predicted": 51.4
+      },
+      {
+        "month": 4,
+        "year": 2021,
+        "label": "Apr 2021",
+        "actual": 51.4,
+        "predicted": 54.8
+      },
+      {
+        "month": 5,
+        "year": 2021,
+        "label": "May 2021",
+        "actual": 54.8,
+        "predicted": 59.7
+      },
+      {
+        "month": 6,
+        "year": 2021,
+        "label": "Jun 2021",
+        "actual": 59.7,
+        "predicted": 69.9
+      },
+      {
+        "month": 7,
+        "year": 2021,
+        "label": "Jul 2021",
+        "actual": 69.9,
+        "predicted": 75.8
+      },
+      {
+        "month": 8,
+        "year": 2021,
+        "label": "Aug 2021",
+        "actual": 75.8,
+        "predicted": 79.0
+      },
+      {
+        "month": 9,
+        "year": 2021,
+        "label": "Sep 2021",
+        "actual": 79.0,
+        "predicted": 87.0
+      },
+      {
+        "month": 10,
+        "year": 2021,
+        "label": "Oct 2021",
+        "actual": 87.0,
+        "predicted": 84.5
+      },
+      {
+        "month": 11,
+        "year": 2021,
+        "label": "Nov 2021",
+        "actual": 84.5,
+        "predicted": 79.8
+      },
+      {
+        "month": 12,
+        "year": 2021,
+        "label": "Dec 2021",
+        "actual": 79.8,
+        "predicted": 69.4
+      },
+      {
+        "month": 1,
+        "year": 2022,
+        "label": "Jan 2022",
+        "actual": 69.3,
+        "predicted": 62.5
+      },
+      {
+        "month": 2,
+        "year": 2022,
+        "label": "Feb 2022",
+        "actual": 62.5,
+        "predicted": 59.1
+      },
+      {
+        "month": 3,
+        "year": 2022,
+        "label": "Mar 2022",
+        "actual": 59.1,
+        "predicted": 55.1
+      },
+      {
+        "month": 4,
+        "year": 2022,
+        "label": "Apr 2022",
+        "actual": 55.1,
+        "predicted": 59.5
+      },
+      {
+        "month": 5,
+        "year": 2022,
+        "label": "May 2022",
+        "actual": 59.6,
+        "predicted": 63.8
+      },
+      {
+        "month": 6,
+        "year": 2022,
+        "label": "Jun 2022",
+        "actual": 63.8,
+        "predicted": 71.0
+      },
+      {
+        "month": 7,
+        "year": 2022,
+        "label": "Jul 2022",
+        "actual": 71.1,
+        "predicted": 77.5
+      },
+      {
+        "month": 8,
+        "year": 2022,
+        "label": "Aug 2022",
+        "actual": 77.5,
+        "predicted": 88.4
+      },
+      {
+        "month": 9,
+        "year": 2022,
+        "label": "Sep 2022",
+        "actual": 88.4,
+        "predicted": 89.1
+      },
+      {
+        "month": 10,
+        "year": 2022,
+        "label": "Oct 2022",
+        "actual": 89.1,
+        "predicted": 83.9
+      },
+      {
+        "month": 11,
+        "year": 2022,
+        "label": "Nov 2022",
+        "actual": 83.9,
+        "predicted": 81.5
+      },
+      {
+        "month": 12,
+        "year": 2022,
+        "label": "Dec 2022",
+        "actual": 81.5,
+        "predicted": 71.1
+      },
+      {
+        "month": 1,
+        "year": 2023,
+        "label": "Jan 2023",
+        "actual": 71.1,
+        "predicted": 65.6
+      },
+      {
+        "month": 2,
+        "year": 2023,
+        "label": "Feb 2023",
+        "actual": 65.6,
+        "predicted": 56.0
+      },
+      {
+        "month": 3,
+        "year": 2023,
+        "label": "Mar 2023",
+        "actual": 56.0,
+        "predicted": 53.0
+      },
+      {
+        "month": 4,
+        "year": 2023,
+        "label": "Apr 2023",
+        "actual": 53.0,
+        "predicted": 58.0
+      },
+      {
+        "month": 5,
+        "year": 2023,
+        "label": "May 2023",
+        "actual": 58.0,
+        "predicted": 66.4
+      },
+      {
+        "month": 6,
+        "year": 2023,
+        "label": "Jun 2023",
+        "actual": 66.4,
+        "predicted": 74.0
+      },
+      {
+        "month": 7,
+        "year": 2023,
+        "label": "Jul 2023",
+        "actual": 74.0,
+        "predicted": 80.6
+      },
+      {
+        "month": 8,
+        "year": 2023,
+        "label": "Aug 2023",
+        "actual": 80.6,
+        "predicted": 85.1
+      },
+      {
+        "month": 9,
+        "year": 2023,
+        "label": "Sep 2023",
+        "actual": 85.1,
+        "predicted": 83.7
+      },
+      {
+        "month": 10,
+        "year": 2023,
+        "label": "Oct 2023",
+        "actual": 83.6,
+        "predicted": 81.7
+      },
+      {
+        "month": 11,
+        "year": 2023,
+        "label": "Nov 2023",
+        "actual": 81.7,
+        "predicted": 77.2
+      },
+      {
+        "month": 12,
+        "year": 2023,
+        "label": "Dec 2023",
+        "actual": 77.2,
+        "predicted": 74.3
+      },
+      {
+        "month": 1,
+        "year": 2024,
+        "label": "Jan 2024",
+        "actual": 74.3,
+        "predicted": 68.1
+      },
+      {
+        "month": 2,
+        "year": 2024,
+        "label": "Feb 2024",
+        "actual": 68.1,
+        "predicted": 58.2
+      },
+      {
+        "month": 3,
+        "year": 2024,
+        "label": "Mar 2024",
+        "actual": 58.2,
+        "predicted": 58.6
+      },
+      {
+        "month": 4,
+        "year": 2024,
+        "label": "Apr 2024",
+        "actual": 58.6,
+        "predicted": 60.1
+      },
+      {
+        "month": 5,
+        "year": 2024,
+        "label": "May 2024",
+        "actual": 60.2,
+        "predicted": 64.4
+      },
+      {
+        "month": 6,
+        "year": 2024,
+        "label": "Jun 2024",
+        "actual": 64.4,
+        "predicted": 74.0
+      },
+      {
+        "month": 7,
+        "year": 2024,
+        "label": "Jul 2024",
+        "actual": 74.0,
+        "predicted": 83.7
+      },
+      {
+        "month": 8,
+        "year": 2024,
+        "label": "Aug 2024",
+        "actual": 83.7,
+        "predicted": 90.2
+      },
+      {
+        "month": 9,
+        "year": 2024,
+        "label": "Sep 2024",
+        "actual": 90.2,
+        "predicted": 88.5
+      },
+      {
+        "month": 10,
+        "year": 2024,
+        "label": "Oct 2024",
+        "actual": 88.5,
+        "predicted": 85.8
+      },
+      {
+        "month": 11,
+        "year": 2024,
+        "label": "Nov 2024",
+        "actual": 85.8,
+        "predicted": 81.8
+      },
+      {
+        "month": 12,
+        "year": 2024,
+        "label": "Dec 2024",
+        "actual": 81.8,
+        "predicted": 77.1
+      },
+      {
+        "month": 1,
+        "year": 2025,
+        "label": "Jan 2025",
+        "actual": 77.1,
+        "predicted": 67.9
+      },
+      {
+        "month": 2,
+        "year": 2025,
+        "label": "Feb 2025",
+        "actual": 67.9,
+        "predicted": 58.6
+      },
+      {
+        "month": 3,
+        "year": 2025,
+        "label": "Mar 2025",
+        "actual": 62.2,
+        "predicted": 56.2
+      },
+      {
+        "month": 4,
+        "year": 2025,
+        "label": "Apr 2025",
+        "actual": 57.7,
+        "predicted": 57.5
+      },
+      {
+        "month": 5,
+        "year": 2025,
+        "label": "May 2025",
+        "actual": 57.7,
+        "predicted": 66.1
+      },
+      {
+        "month": 6,
+        "year": 2025,
+        "label": "Jun 2025",
+        "actual": 66.8,
+        "predicted": 74.6
+      },
+      {
+        "month": 7,
+        "year": 2025,
+        "label": "Jul 2025",
+        "actual": 77.6,
+        "predicted": 82.9
+      },
+      {
+        "month": 8,
+        "year": 2025,
+        "label": "Aug 2025",
+        "actual": 83.3,
+        "predicted": 87.6
+      },
+      {
+        "month": 9,
+        "year": 2025,
+        "label": "Sep 2025",
+        "actual": 90.3,
+        "predicted": 87.9
+      },
+      {
+        "month": 10,
+        "year": 2025,
+        "label": "Oct 2025",
+        "actual": 91.8,
+        "predicted": 84.1
+      },
+      {
+        "month": 11,
+        "year": 2025,
+        "label": "Nov 2025",
+        "actual": 87.1,
+        "predicted": 81.5
+      },
+      {
+        "month": 12,
+        "year": 2025,
+        "label": "Dec 2025",
+        "actual": 82.9,
+        "predicted": null
+      }
+    ]
+  },
+  {
+    "portCode": 2,
+    "portName": "Radès",
+    "model": "GradientBoosting",
+    "r2": 0.873,
+    "rmse": 3.57,
+    "currentCongestion": 80.1,
+    "predictedNext": 69.5,
+    "trend": "baisse",
+    "history": [
+      {
+        "month": 1,
+        "year": 2020,
+        "label": "Jan 2020",
+        "actual": 71.0,
+        "predicted": 68.8
+      },
+      {
+        "month": 2,
+        "year": 2020,
+        "label": "Feb 2020",
+        "actual": 68.9,
+        "predicted": 61.3
+      },
+      {
+        "month": 3,
+        "year": 2020,
+        "label": "Mar 2020",
+        "actual": 61.3,
+        "predicted": 50.0
+      },
+      {
+        "month": 4,
+        "year": 2020,
+        "label": "Apr 2020",
+        "actual": 49.9,
+        "predicted": 39.7
+      },
+      {
+        "month": 5,
+        "year": 2020,
+        "label": "May 2020",
+        "actual": 39.7,
+        "predicted": 54.7
+      },
+      {
+        "month": 6,
+        "year": 2020,
+        "label": "Jun 2020",
+        "actual": 54.8,
+        "predicted": 59.4
+      },
+      {
+        "month": 7,
+        "year": 2020,
+        "label": "Jul 2020",
+        "actual": 59.4,
+        "predicted": 64.6
+      },
+      {
+        "month": 8,
+        "year": 2020,
+        "label": "Aug 2020",
+        "actual": 64.6,
+        "predicted": 71.1
+      },
+      {
+        "month": 9,
+        "year": 2020,
+        "label": "Sep 2020",
+        "actual": 71.1,
+        "predicted": 70.6
+      },
+      {
+        "month": 10,
+        "year": 2020,
+        "label": "Oct 2020",
+        "actual": 70.6,
+        "predicted": 73.7
+      },
+      {
+        "month": 11,
+        "year": 2020,
+        "label": "Nov 2020",
+        "actual": 73.7,
+        "predicted": 74.5
+      },
+      {
+        "month": 12,
+        "year": 2020,
+        "label": "Dec 2020",
+        "actual": 74.4,
+        "predicted": 74.3
+      },
+      {
+        "month": 1,
+        "year": 2021,
+        "label": "Jan 2021",
+        "actual": 74.3,
+        "predicted": 65.8
+      },
+      {
+        "month": 2,
+        "year": 2021,
+        "label": "Feb 2021",
+        "actual": 65.8,
+        "predicted": 57.7
+      },
+      {
+        "month": 3,
+        "year": 2021,
+        "label": "Mar 2021",
+        "actual": 57.6,
+        "predicted": 52.7
+      },
+      {
+        "month": 4,
+        "year": 2021,
+        "label": "Apr 2021",
+        "actual": 52.7,
+        "predicted": 54.3
+      },
+      {
+        "month": 5,
+        "year": 2021,
+        "label": "May 2021",
+        "actual": 54.3,
+        "predicted": 56.4
+      },
+      {
+        "month": 6,
+        "year": 2021,
+        "label": "Jun 2021",
+        "actual": 56.4,
+        "predicted": 59.0
+      },
+      {
+        "month": 7,
+        "year": 2021,
+        "label": "Jul 2021",
+        "actual": 59.0,
+        "predicted": 66.5
+      },
+      {
+        "month": 8,
+        "year": 2021,
+        "label": "Aug 2021",
+        "actual": 66.5,
+        "predicted": 72.4
+      },
+      {
+        "month": 9,
+        "year": 2021,
+        "label": "Sep 2021",
+        "actual": 72.4,
+        "predicted": 78.9
+      },
+      {
+        "month": 10,
+        "year": 2021,
+        "label": "Oct 2021",
+        "actual": 78.9,
+        "predicted": 77.6
+      },
+      {
+        "month": 11,
+        "year": 2021,
+        "label": "Nov 2021",
+        "actual": 77.6,
+        "predicted": 75.2
+      },
+      {
+        "month": 12,
+        "year": 2021,
+        "label": "Dec 2021",
+        "actual": 75.2,
+        "predicted": 70.2
+      },
+      {
+        "month": 1,
+        "year": 2022,
+        "label": "Jan 2022",
+        "actual": 70.2,
+        "predicted": 61.2
+      },
+      {
+        "month": 2,
+        "year": 2022,
+        "label": "Feb 2022",
+        "actual": 61.1,
+        "predicted": 57.7
+      },
+      {
+        "month": 3,
+        "year": 2022,
+        "label": "Mar 2022",
+        "actual": 57.7,
+        "predicted": 54.8
+      },
+      {
+        "month": 4,
+        "year": 2022,
+        "label": "Apr 2022",
+        "actual": 54.8,
+        "predicted": 53.5
+      },
+      {
+        "month": 5,
+        "year": 2022,
+        "label": "May 2022",
+        "actual": 53.5,
+        "predicted": 54.6
+      },
+      {
+        "month": 6,
+        "year": 2022,
+        "label": "Jun 2022",
+        "actual": 54.6,
+        "predicted": 55.9
+      },
+      {
+        "month": 7,
+        "year": 2022,
+        "label": "Jul 2022",
+        "actual": 55.8,
+        "predicted": 62.4
+      },
+      {
+        "month": 8,
+        "year": 2022,
+        "label": "Aug 2022",
+        "actual": 62.4,
+        "predicted": 68.9
+      },
+      {
+        "month": 9,
+        "year": 2022,
+        "label": "Sep 2022",
+        "actual": 69.0,
+        "predicted": 72.5
+      },
+      {
+        "month": 10,
+        "year": 2022,
+        "label": "Oct 2022",
+        "actual": 72.5,
+        "predicted": 75.3
+      },
+      {
+        "month": 11,
+        "year": 2022,
+        "label": "Nov 2022",
+        "actual": 75.3,
+        "predicted": 75.8
+      },
+      {
+        "month": 12,
+        "year": 2022,
+        "label": "Dec 2022",
+        "actual": 75.8,
+        "predicted": 76.3
+      },
+      {
+        "month": 1,
+        "year": 2023,
+        "label": "Jan 2023",
+        "actual": 76.4,
+        "predicted": 69.1
+      },
+      {
+        "month": 2,
+        "year": 2023,
+        "label": "Feb 2023",
+        "actual": 69.1,
+        "predicted": 62.5
+      },
+      {
+        "month": 3,
+        "year": 2023,
+        "label": "Mar 2023",
+        "actual": 62.5,
+        "predicted": 57.0
+      },
+      {
+        "month": 4,
+        "year": 2023,
+        "label": "Apr 2023",
+        "actual": 57.0,
+        "predicted": 50.1
+      },
+      {
+        "month": 5,
+        "year": 2023,
+        "label": "May 2023",
+        "actual": 50.1,
+        "predicted": 53.3
+      },
+      {
+        "month": 6,
+        "year": 2023,
+        "label": "Jun 2023",
+        "actual": 53.3,
+        "predicted": 58.8
+      },
+      {
+        "month": 7,
+        "year": 2023,
+        "label": "Jul 2023",
+        "actual": 58.8,
+        "predicted": 71.5
+      },
+      {
+        "month": 8,
+        "year": 2023,
+        "label": "Aug 2023",
+        "actual": 71.5,
+        "predicted": 75.0
+      },
+      {
+        "month": 9,
+        "year": 2023,
+        "label": "Sep 2023",
+        "actual": 74.9,
+        "predicted": 79.0
+      },
+      {
+        "month": 10,
+        "year": 2023,
+        "label": "Oct 2023",
+        "actual": 79.0,
+        "predicted": 79.6
+      },
+      {
+        "month": 11,
+        "year": 2023,
+        "label": "Nov 2023",
+        "actual": 79.6,
+        "predicted": 74.6
+      },
+      {
+        "month": 12,
+        "year": 2023,
+        "label": "Dec 2023",
+        "actual": 74.6,
+        "predicted": 73.9
+      },
+      {
+        "month": 1,
+        "year": 2024,
+        "label": "Jan 2024",
+        "actual": 73.9,
+        "predicted": 69.2
+      },
+      {
+        "month": 2,
+        "year": 2024,
+        "label": "Feb 2024",
+        "actual": 69.2,
+        "predicted": 64.0
+      },
+      {
+        "month": 3,
+        "year": 2024,
+        "label": "Mar 2024",
+        "actual": 64.1,
+        "predicted": 56.0
+      },
+      {
+        "month": 4,
+        "year": 2024,
+        "label": "Apr 2024",
+        "actual": 55.9,
+        "predicted": 57.9
+      },
+      {
+        "month": 5,
+        "year": 2024,
+        "label": "May 2024",
+        "actual": 57.9,
+        "predicted": 54.7
+      },
+      {
+        "month": 6,
+        "year": 2024,
+        "label": "Jun 2024",
+        "actual": 54.6,
+        "predicted": 61.1
+      },
+      {
+        "month": 7,
+        "year": 2024,
+        "label": "Jul 2024",
+        "actual": 61.1,
+        "predicted": 72.4
+      },
+      {
+        "month": 8,
+        "year": 2024,
+        "label": "Aug 2024",
+        "actual": 72.4,
+        "predicted": 73.6
+      },
+      {
+        "month": 9,
+        "year": 2024,
+        "label": "Sep 2024",
+        "actual": 73.6,
+        "predicted": 76.2
+      },
+      {
+        "month": 10,
+        "year": 2024,
+        "label": "Oct 2024",
+        "actual": 76.2,
+        "predicted": 78.4
+      },
+      {
+        "month": 11,
+        "year": 2024,
+        "label": "Nov 2024",
+        "actual": 78.4,
+        "predicted": 75.6
+      },
+      {
+        "month": 12,
+        "year": 2024,
+        "label": "Dec 2024",
+        "actual": 75.6,
+        "predicted": 67.9
+      },
+      {
+        "month": 1,
+        "year": 2025,
+        "label": "Jan 2025",
+        "actual": 67.9,
+        "predicted": 64.0
+      },
+      {
+        "month": 2,
+        "year": 2025,
+        "label": "Feb 2025",
+        "actual": 64.0,
+        "predicted": 58.9
+      },
+      {
+        "month": 3,
+        "year": 2025,
+        "label": "Mar 2025",
+        "actual": 56.5,
+        "predicted": 56.5
+      },
+      {
+        "month": 4,
+        "year": 2025,
+        "label": "Apr 2025",
+        "actual": 55.0,
+        "predicted": 56.3
+      },
+      {
+        "month": 5,
+        "year": 2025,
+        "label": "May 2025",
+        "actual": 51.6,
+        "predicted": 58.8
+      },
+      {
+        "month": 6,
+        "year": 2025,
+        "label": "Jun 2025",
+        "actual": 58.4,
+        "predicted": 65.3
+      },
+      {
+        "month": 7,
+        "year": 2025,
+        "label": "Jul 2025",
+        "actual": 60.1,
+        "predicted": 66.3
+      },
+      {
+        "month": 8,
+        "year": 2025,
+        "label": "Aug 2025",
+        "actual": 65.6,
+        "predicted": 70.3
+      },
+      {
+        "month": 9,
+        "year": 2025,
+        "label": "Sep 2025",
+        "actual": 74.1,
+        "predicted": 76.1
+      },
+      {
+        "month": 10,
+        "year": 2025,
+        "label": "Oct 2025",
+        "actual": 75.0,
+        "predicted": 75.7
+      },
+      {
+        "month": 11,
+        "year": 2025,
+        "label": "Nov 2025",
+        "actual": 78.1,
+        "predicted": 73.2
+      },
+      {
+        "month": 12,
+        "year": 2025,
+        "label": "Dec 2025",
+        "actual": 80.1,
+        "predicted": null
+      }
+    ]
+  },
+  {
+    "portCode": 3,
+    "portName": "Sfax",
+    "model": "GradientBoosting",
+    "r2": 0.647,
+    "rmse": 5.92,
+    "currentCongestion": 63.0,
+    "predictedNext": 49.6,
+    "trend": "baisse",
+    "history": [
+      {
+        "month": 1,
+        "year": 2020,
+        "label": "Jan 2020",
+        "actual": 50.0,
+        "predicted": 42.3
+      },
+      {
+        "month": 2,
+        "year": 2020,
+        "label": "Feb 2020",
+        "actual": 42.3,
+        "predicted": 43.1
+      },
+      {
+        "month": 3,
+        "year": 2020,
+        "label": "Mar 2020",
+        "actual": 43.1,
+        "predicted": 35.9
+      },
+      {
+        "month": 4,
+        "year": 2020,
+        "label": "Apr 2020",
+        "actual": 35.9,
+        "predicted": 41.7
+      },
+      {
+        "month": 5,
+        "year": 2020,
+        "label": "May 2020",
+        "actual": 41.7,
+        "predicted": 53.0
+      },
+      {
+        "month": 6,
+        "year": 2020,
+        "label": "Jun 2020",
+        "actual": 53.0,
+        "predicted": 55.5
+      },
+      {
+        "month": 7,
+        "year": 2020,
+        "label": "Jul 2020",
+        "actual": 55.5,
+        "predicted": 62.3
+      },
+      {
+        "month": 8,
+        "year": 2020,
+        "label": "Aug 2020",
+        "actual": 62.3,
+        "predicted": 65.0
+      },
+      {
+        "month": 9,
+        "year": 2020,
+        "label": "Sep 2020",
+        "actual": 65.0,
+        "predicted": 64.4
+      },
+      {
+        "month": 10,
+        "year": 2020,
+        "label": "Oct 2020",
+        "actual": 64.4,
+        "predicted": 61.4
+      },
+      {
+        "month": 11,
+        "year": 2020,
+        "label": "Nov 2020",
+        "actual": 61.4,
+        "predicted": 54.2
+      },
+      {
+        "month": 12,
+        "year": 2020,
+        "label": "Dec 2020",
+        "actual": 54.2,
+        "predicted": 50.2
+      },
+      {
+        "month": 1,
+        "year": 2021,
+        "label": "Jan 2021",
+        "actual": 50.2,
+        "predicted": 47.3
+      },
+      {
+        "month": 2,
+        "year": 2021,
+        "label": "Feb 2021",
+        "actual": 47.3,
+        "predicted": 43.9
+      },
+      {
+        "month": 3,
+        "year": 2021,
+        "label": "Mar 2021",
+        "actual": 43.9,
+        "predicted": 50.4
+      },
+      {
+        "month": 4,
+        "year": 2021,
+        "label": "Apr 2021",
+        "actual": 50.4,
+        "predicted": 53.7
+      },
+      {
+        "month": 5,
+        "year": 2021,
+        "label": "May 2021",
+        "actual": 53.7,
+        "predicted": 54.4
+      },
+      {
+        "month": 6,
+        "year": 2021,
+        "label": "Jun 2021",
+        "actual": 54.4,
+        "predicted": 61.4
+      },
+      {
+        "month": 7,
+        "year": 2021,
+        "label": "Jul 2021",
+        "actual": 61.4,
+        "predicted": 62.2
+      },
+      {
+        "month": 8,
+        "year": 2021,
+        "label": "Aug 2021",
+        "actual": 62.2,
+        "predicted": 66.2
+      },
+      {
+        "month": 9,
+        "year": 2021,
+        "label": "Sep 2021",
+        "actual": 66.2,
+        "predicted": 67.4
+      },
+      {
+        "month": 10,
+        "year": 2021,
+        "label": "Oct 2021",
+        "actual": 67.4,
+        "predicted": 60.4
+      },
+      {
+        "month": 11,
+        "year": 2021,
+        "label": "Nov 2021",
+        "actual": 60.4,
+        "predicted": 57.8
+      },
+      {
+        "month": 12,
+        "year": 2021,
+        "label": "Dec 2021",
+        "actual": 57.8,
+        "predicted": 52.9
+      },
+      {
+        "month": 1,
+        "year": 2022,
+        "label": "Jan 2022",
+        "actual": 52.9,
+        "predicted": 50.3
+      },
+      {
+        "month": 2,
+        "year": 2022,
+        "label": "Feb 2022",
+        "actual": 50.3,
+        "predicted": 52.3
+      },
+      {
+        "month": 3,
+        "year": 2022,
+        "label": "Mar 2022",
+        "actual": 52.3,
+        "predicted": 50.3
+      },
+      {
+        "month": 4,
+        "year": 2022,
+        "label": "Apr 2022",
+        "actual": 50.3,
+        "predicted": 50.7
+      },
+      {
+        "month": 5,
+        "year": 2022,
+        "label": "May 2022",
+        "actual": 50.7,
+        "predicted": 53.3
+      },
+      {
+        "month": 6,
+        "year": 2022,
+        "label": "Jun 2022",
+        "actual": 53.4,
+        "predicted": 57.2
+      },
+      {
+        "month": 7,
+        "year": 2022,
+        "label": "Jul 2022",
+        "actual": 57.2,
+        "predicted": 62.0
+      },
+      {
+        "month": 8,
+        "year": 2022,
+        "label": "Aug 2022",
+        "actual": 62.0,
+        "predicted": 65.1
+      },
+      {
+        "month": 9,
+        "year": 2022,
+        "label": "Sep 2022",
+        "actual": 65.0,
+        "predicted": 64.6
+      },
+      {
+        "month": 10,
+        "year": 2022,
+        "label": "Oct 2022",
+        "actual": 64.6,
+        "predicted": 62.8
+      },
+      {
+        "month": 11,
+        "year": 2022,
+        "label": "Nov 2022",
+        "actual": 62.8,
+        "predicted": 57.0
+      },
+      {
+        "month": 12,
+        "year": 2022,
+        "label": "Dec 2022",
+        "actual": 57.0,
+        "predicted": 55.0
+      },
+      {
+        "month": 1,
+        "year": 2023,
+        "label": "Jan 2023",
+        "actual": 55.0,
+        "predicted": 49.0
+      },
+      {
+        "month": 2,
+        "year": 2023,
+        "label": "Feb 2023",
+        "actual": 48.9,
+        "predicted": 53.6
+      },
+      {
+        "month": 3,
+        "year": 2023,
+        "label": "Mar 2023",
+        "actual": 53.6,
+        "predicted": 53.3
+      },
+      {
+        "month": 4,
+        "year": 2023,
+        "label": "Apr 2023",
+        "actual": 53.3,
+        "predicted": 52.3
+      },
+      {
+        "month": 5,
+        "year": 2023,
+        "label": "May 2023",
+        "actual": 52.3,
+        "predicted": 54.0
+      },
+      {
+        "month": 6,
+        "year": 2023,
+        "label": "Jun 2023",
+        "actual": 54.0,
+        "predicted": 60.8
+      },
+      {
+        "month": 7,
+        "year": 2023,
+        "label": "Jul 2023",
+        "actual": 60.9,
+        "predicted": 63.9
+      },
+      {
+        "month": 8,
+        "year": 2023,
+        "label": "Aug 2023",
+        "actual": 63.9,
+        "predicted": 67.2
+      },
+      {
+        "month": 9,
+        "year": 2023,
+        "label": "Sep 2023",
+        "actual": 67.2,
+        "predicted": 66.5
+      },
+      {
+        "month": 10,
+        "year": 2023,
+        "label": "Oct 2023",
+        "actual": 66.5,
+        "predicted": 61.8
+      },
+      {
+        "month": 11,
+        "year": 2023,
+        "label": "Nov 2023",
+        "actual": 61.8,
+        "predicted": 54.3
+      },
+      {
+        "month": 12,
+        "year": 2023,
+        "label": "Dec 2023",
+        "actual": 54.3,
+        "predicted": 46.1
+      },
+      {
+        "month": 1,
+        "year": 2024,
+        "label": "Jan 2024",
+        "actual": 46.1,
+        "predicted": 43.2
+      },
+      {
+        "month": 2,
+        "year": 2024,
+        "label": "Feb 2024",
+        "actual": 43.2,
+        "predicted": 45.6
+      },
+      {
+        "month": 3,
+        "year": 2024,
+        "label": "Mar 2024",
+        "actual": 45.6,
+        "predicted": 47.5
+      },
+      {
+        "month": 4,
+        "year": 2024,
+        "label": "Apr 2024",
+        "actual": 47.5,
+        "predicted": 47.9
+      },
+      {
+        "month": 5,
+        "year": 2024,
+        "label": "May 2024",
+        "actual": 47.9,
+        "predicted": 54.5
+      },
+      {
+        "month": 6,
+        "year": 2024,
+        "label": "Jun 2024",
+        "actual": 54.5,
+        "predicted": 61.0
+      },
+      {
+        "month": 7,
+        "year": 2024,
+        "label": "Jul 2024",
+        "actual": 61.0,
+        "predicted": 62.4
+      },
+      {
+        "month": 8,
+        "year": 2024,
+        "label": "Aug 2024",
+        "actual": 62.4,
+        "predicted": 65.0
+      },
+      {
+        "month": 9,
+        "year": 2024,
+        "label": "Sep 2024",
+        "actual": 65.0,
+        "predicted": 64.2
+      },
+      {
+        "month": 10,
+        "year": 2024,
+        "label": "Oct 2024",
+        "actual": 64.2,
+        "predicted": 57.8
+      },
+      {
+        "month": 11,
+        "year": 2024,
+        "label": "Nov 2024",
+        "actual": 57.8,
+        "predicted": 55.0
+      },
+      {
+        "month": 12,
+        "year": 2024,
+        "label": "Dec 2024",
+        "actual": 55.0,
+        "predicted": 51.7
+      },
+      {
+        "month": 1,
+        "year": 2025,
+        "label": "Jan 2025",
+        "actual": 51.8,
+        "predicted": 50.5
+      },
+      {
+        "month": 2,
+        "year": 2025,
+        "label": "Feb 2025",
+        "actual": 50.5,
+        "predicted": 51.0
+      },
+      {
+        "month": 3,
+        "year": 2025,
+        "label": "Mar 2025",
+        "actual": 50.5,
+        "predicted": 49.9
+      },
+      {
+        "month": 4,
+        "year": 2025,
+        "label": "Apr 2025",
+        "actual": 46.6,
+        "predicted": 50.2
+      },
+      {
+        "month": 5,
+        "year": 2025,
+        "label": "May 2025",
+        "actual": 48.2,
+        "predicted": 52.0
+      },
+      {
+        "month": 6,
+        "year": 2025,
+        "label": "Jun 2025",
+        "actual": 55.6,
+        "predicted": 58.9
+      },
+      {
+        "month": 7,
+        "year": 2025,
+        "label": "Jul 2025",
+        "actual": 62.1,
+        "predicted": 62.8
+      },
+      {
+        "month": 8,
+        "year": 2025,
+        "label": "Aug 2025",
+        "actual": 66.6,
+        "predicted": 65.4
+      },
+      {
+        "month": 9,
+        "year": 2025,
+        "label": "Sep 2025",
+        "actual": 76.8,
+        "predicted": 64.2
+      },
+      {
+        "month": 10,
+        "year": 2025,
+        "label": "Oct 2025",
+        "actual": 72.6,
+        "predicted": 61.4
+      },
+      {
+        "month": 11,
+        "year": 2025,
+        "label": "Nov 2025",
+        "actual": 68.7,
+        "predicted": 56.5
+      },
+      {
+        "month": 12,
+        "year": 2025,
+        "label": "Dec 2025",
+        "actual": 63.0,
+        "predicted": null
+      }
+    ]
+  },
+  {
+    "portCode": 4,
+    "portName": "Bizerte",
+    "model": "GradientBoosting",
+    "r2": 0.861,
+    "rmse": 2.9,
+    "currentCongestion": 48.7,
+    "predictedNext": 39.1,
+    "trend": "baisse",
+    "history": [
+      {
+        "month": 1,
+        "year": 2020,
+        "label": "Jan 2020",
+        "actual": 44.0,
+        "predicted": 41.2
+      },
+      {
+        "month": 2,
+        "year": 2020,
+        "label": "Feb 2020",
+        "actual": 41.1,
+        "predicted": 36.4
+      },
+      {
+        "month": 3,
+        "year": 2020,
+        "label": "Mar 2020",
+        "actual": 36.4,
+        "predicted": 27.1
+      },
+      {
+        "month": 4,
+        "year": 2020,
+        "label": "Apr 2020",
+        "actual": 27.0,
+        "predicted": 25.5
+      },
+      {
+        "month": 5,
+        "year": 2020,
+        "label": "May 2020",
+        "actual": 25.5,
+        "predicted": 38.5
+      },
+      {
+        "month": 6,
+        "year": 2020,
+        "label": "Jun 2020",
+        "actual": 38.5,
+        "predicted": 42.2
+      },
+      {
+        "month": 7,
+        "year": 2020,
+        "label": "Jul 2020",
+        "actual": 42.2,
+        "predicted": 47.7
+      },
+      {
+        "month": 8,
+        "year": 2020,
+        "label": "Aug 2020",
+        "actual": 47.7,
+        "predicted": 57.1
+      },
+      {
+        "month": 9,
+        "year": 2020,
+        "label": "Sep 2020",
+        "actual": 57.1,
+        "predicted": 51.5
+      },
+      {
+        "month": 10,
+        "year": 2020,
+        "label": "Oct 2020",
+        "actual": 51.5,
+        "predicted": 52.6
+      },
+      {
+        "month": 11,
+        "year": 2020,
+        "label": "Nov 2020",
+        "actual": 52.7,
+        "predicted": 45.0
+      },
+      {
+        "month": 12,
+        "year": 2020,
+        "label": "Dec 2020",
+        "actual": 45.0,
+        "predicted": 40.8
+      },
+      {
+        "month": 1,
+        "year": 2021,
+        "label": "Jan 2021",
+        "actual": 40.8,
+        "predicted": 40.3
+      },
+      {
+        "month": 2,
+        "year": 2021,
+        "label": "Feb 2021",
+        "actual": 40.3,
+        "predicted": 36.9
+      },
+      {
+        "month": 3,
+        "year": 2021,
+        "label": "Mar 2021",
+        "actual": 36.9,
+        "predicted": 32.8
+      },
+      {
+        "month": 4,
+        "year": 2021,
+        "label": "Apr 2021",
+        "actual": 32.8,
+        "predicted": 33.1
+      },
+      {
+        "month": 5,
+        "year": 2021,
+        "label": "May 2021",
+        "actual": 33.1,
+        "predicted": 39.4
+      },
+      {
+        "month": 6,
+        "year": 2021,
+        "label": "Jun 2021",
+        "actual": 39.4,
+        "predicted": 42.2
+      },
+      {
+        "month": 7,
+        "year": 2021,
+        "label": "Jul 2021",
+        "actual": 42.2,
+        "predicted": 48.0
+      },
+      {
+        "month": 8,
+        "year": 2021,
+        "label": "Aug 2021",
+        "actual": 48.0,
+        "predicted": 51.7
+      },
+      {
+        "month": 9,
+        "year": 2021,
+        "label": "Sep 2021",
+        "actual": 51.7,
+        "predicted": 51.4
+      },
+      {
+        "month": 10,
+        "year": 2021,
+        "label": "Oct 2021",
+        "actual": 51.3,
+        "predicted": 56.2
+      },
+      {
+        "month": 11,
+        "year": 2021,
+        "label": "Nov 2021",
+        "actual": 56.2,
+        "predicted": 52.8
+      },
+      {
+        "month": 12,
+        "year": 2021,
+        "label": "Dec 2021",
+        "actual": 52.8,
+        "predicted": 41.6
+      },
+      {
+        "month": 1,
+        "year": 2022,
+        "label": "Jan 2022",
+        "actual": 41.6,
+        "predicted": 38.6
+      },
+      {
+        "month": 2,
+        "year": 2022,
+        "label": "Feb 2022",
+        "actual": 38.6,
+        "predicted": 34.1
+      },
+      {
+        "month": 3,
+        "year": 2022,
+        "label": "Mar 2022",
+        "actual": 34.1,
+        "predicted": 35.9
+      },
+      {
+        "month": 4,
+        "year": 2022,
+        "label": "Apr 2022",
+        "actual": 35.9,
+        "predicted": 34.9
+      },
+      {
+        "month": 5,
+        "year": 2022,
+        "label": "May 2022",
+        "actual": 34.8,
+        "predicted": 38.5
+      },
+      {
+        "month": 6,
+        "year": 2022,
+        "label": "Jun 2022",
+        "actual": 38.5,
+        "predicted": 44.7
+      },
+      {
+        "month": 7,
+        "year": 2022,
+        "label": "Jul 2022",
+        "actual": 44.7,
+        "predicted": 51.2
+      },
+      {
+        "month": 8,
+        "year": 2022,
+        "label": "Aug 2022",
+        "actual": 51.2,
+        "predicted": 50.5
+      },
+      {
+        "month": 9,
+        "year": 2022,
+        "label": "Sep 2022",
+        "actual": 50.5,
+        "predicted": 51.5
+      },
+      {
+        "month": 10,
+        "year": 2022,
+        "label": "Oct 2022",
+        "actual": 51.5,
+        "predicted": 49.8
+      },
+      {
+        "month": 11,
+        "year": 2022,
+        "label": "Nov 2022",
+        "actual": 49.8,
+        "predicted": 45.8
+      },
+      {
+        "month": 12,
+        "year": 2022,
+        "label": "Dec 2022",
+        "actual": 45.7,
+        "predicted": 46.8
+      },
+      {
+        "month": 1,
+        "year": 2023,
+        "label": "Jan 2023",
+        "actual": 46.9,
+        "predicted": 42.3
+      },
+      {
+        "month": 2,
+        "year": 2023,
+        "label": "Feb 2023",
+        "actual": 42.3,
+        "predicted": 34.9
+      },
+      {
+        "month": 3,
+        "year": 2023,
+        "label": "Mar 2023",
+        "actual": 34.8,
+        "predicted": 36.6
+      },
+      {
+        "month": 4,
+        "year": 2023,
+        "label": "Apr 2023",
+        "actual": 36.6,
+        "predicted": 42.5
+      },
+      {
+        "month": 5,
+        "year": 2023,
+        "label": "May 2023",
+        "actual": 42.6,
+        "predicted": 46.0
+      },
+      {
+        "month": 6,
+        "year": 2023,
+        "label": "Jun 2023",
+        "actual": 46.0,
+        "predicted": 44.2
+      },
+      {
+        "month": 7,
+        "year": 2023,
+        "label": "Jul 2023",
+        "actual": 44.2,
+        "predicted": 47.5
+      },
+      {
+        "month": 8,
+        "year": 2023,
+        "label": "Aug 2023",
+        "actual": 47.5,
+        "predicted": 54.5
+      },
+      {
+        "month": 9,
+        "year": 2023,
+        "label": "Sep 2023",
+        "actual": 54.5,
+        "predicted": 53.0
+      },
+      {
+        "month": 10,
+        "year": 2023,
+        "label": "Oct 2023",
+        "actual": 53.0,
+        "predicted": 53.0
+      },
+      {
+        "month": 11,
+        "year": 2023,
+        "label": "Nov 2023",
+        "actual": 53.0,
+        "predicted": 51.3
+      },
+      {
+        "month": 12,
+        "year": 2023,
+        "label": "Dec 2023",
+        "actual": 51.3,
+        "predicted": 43.5
+      },
+      {
+        "month": 1,
+        "year": 2024,
+        "label": "Jan 2024",
+        "actual": 43.5,
+        "predicted": 39.2
+      },
+      {
+        "month": 2,
+        "year": 2024,
+        "label": "Feb 2024",
+        "actual": 39.2,
+        "predicted": 28.0
+      },
+      {
+        "month": 3,
+        "year": 2024,
+        "label": "Mar 2024",
+        "actual": 28.0,
+        "predicted": 27.7
+      },
+      {
+        "month": 4,
+        "year": 2024,
+        "label": "Apr 2024",
+        "actual": 27.7,
+        "predicted": 31.3
+      },
+      {
+        "month": 5,
+        "year": 2024,
+        "label": "May 2024",
+        "actual": 31.3,
+        "predicted": 33.6
+      },
+      {
+        "month": 6,
+        "year": 2024,
+        "label": "Jun 2024",
+        "actual": 33.6,
+        "predicted": 44.6
+      },
+      {
+        "month": 7,
+        "year": 2024,
+        "label": "Jul 2024",
+        "actual": 44.7,
+        "predicted": 45.5
+      },
+      {
+        "month": 8,
+        "year": 2024,
+        "label": "Aug 2024",
+        "actual": 45.5,
+        "predicted": 49.0
+      },
+      {
+        "month": 9,
+        "year": 2024,
+        "label": "Sep 2024",
+        "actual": 49.0,
+        "predicted": 51.8
+      },
+      {
+        "month": 10,
+        "year": 2024,
+        "label": "Oct 2024",
+        "actual": 51.8,
+        "predicted": 54.8
+      },
+      {
+        "month": 11,
+        "year": 2024,
+        "label": "Nov 2024",
+        "actual": 54.8,
+        "predicted": 46.9
+      },
+      {
+        "month": 12,
+        "year": 2024,
+        "label": "Dec 2024",
+        "actual": 46.9,
+        "predicted": 46.1
+      },
+      {
+        "month": 1,
+        "year": 2025,
+        "label": "Jan 2025",
+        "actual": 46.1,
+        "predicted": 40.9
+      },
+      {
+        "month": 2,
+        "year": 2025,
+        "label": "Feb 2025",
+        "actual": 40.9,
+        "predicted": 29.6
+      },
+      {
+        "month": 3,
+        "year": 2025,
+        "label": "Mar 2025",
+        "actual": 34.8,
+        "predicted": 33.4
+      },
+      {
+        "month": 4,
+        "year": 2025,
+        "label": "Apr 2025",
+        "actual": 35.5,
+        "predicted": 35.0
+      },
+      {
+        "month": 5,
+        "year": 2025,
+        "label": "May 2025",
+        "actual": 37.1,
+        "predicted": 40.2
+      },
+      {
+        "month": 6,
+        "year": 2025,
+        "label": "Jun 2025",
+        "actual": 38.7,
+        "predicted": 44.3
+      },
+      {
+        "month": 7,
+        "year": 2025,
+        "label": "Jul 2025",
+        "actual": 43.9,
+        "predicted": 49.3
+      },
+      {
+        "month": 8,
+        "year": 2025,
+        "label": "Aug 2025",
+        "actual": 47.6,
+        "predicted": 51.2
+      },
+      {
+        "month": 9,
+        "year": 2025,
+        "label": "Sep 2025",
+        "actual": 51.7,
+        "predicted": 50.7
+      },
+      {
+        "month": 10,
+        "year": 2025,
+        "label": "Oct 2025",
+        "actual": 54.8,
+        "predicted": 51.9
+      },
+      {
+        "month": 11,
+        "year": 2025,
+        "label": "Nov 2025",
+        "actual": 57.0,
+        "predicted": 49.1
+      },
+      {
+        "month": 12,
+        "year": 2025,
+        "label": "Dec 2025",
+        "actual": 48.7,
+        "predicted": null
+      }
+    ]
+  },
+  {
+    "portCode": 5,
+    "portName": "Sousse",
+    "model": "GradientBoosting",
+    "r2": 0.869,
+    "rmse": 4.16,
+    "currentCongestion": 61.6,
+    "predictedNext": 51.7,
+    "trend": "baisse",
+    "history": [
+      {
+        "month": 1,
+        "year": 2020,
+        "label": "Jan 2020",
+        "actual": 55.5,
+        "predicted": 55.3
+      },
+      {
+        "month": 2,
+        "year": 2020,
+        "label": "Feb 2020",
+        "actual": 55.3,
+        "predicted": 42.9
+      },
+      {
+        "month": 3,
+        "year": 2020,
+        "label": "Mar 2020",
+        "actual": 42.8,
+        "predicted": 29.1
+      },
+      {
+        "month": 4,
+        "year": 2020,
+        "label": "Apr 2020",
+        "actual": 29.1,
+        "predicted": 29.7
+      },
+      {
+        "month": 5,
+        "year": 2020,
+        "label": "May 2020",
+        "actual": 29.7,
+        "predicted": 41.6
+      },
+      {
+        "month": 6,
+        "year": 2020,
+        "label": "Jun 2020",
+        "actual": 41.6,
+        "predicted": 43.7
+      },
+      {
+        "month": 7,
+        "year": 2020,
+        "label": "Jul 2020",
+        "actual": 43.7,
+        "predicted": 49.0
+      },
+      {
+        "month": 8,
+        "year": 2020,
+        "label": "Aug 2020",
+        "actual": 49.0,
+        "predicted": 53.8
+      },
+      {
+        "month": 9,
+        "year": 2020,
+        "label": "Sep 2020",
+        "actual": 53.7,
+        "predicted": 57.1
+      },
+      {
+        "month": 10,
+        "year": 2020,
+        "label": "Oct 2020",
+        "actual": 57.1,
+        "predicted": 61.7
+      },
+      {
+        "month": 11,
+        "year": 2020,
+        "label": "Nov 2020",
+        "actual": 61.7,
+        "predicted": 60.9
+      },
+      {
+        "month": 12,
+        "year": 2020,
+        "label": "Dec 2020",
+        "actual": 60.9,
+        "predicted": 54.7
+      },
+      {
+        "month": 1,
+        "year": 2021,
+        "label": "Jan 2021",
+        "actual": 54.7,
+        "predicted": 51.8
+      },
+      {
+        "month": 2,
+        "year": 2021,
+        "label": "Feb 2021",
+        "actual": 51.8,
+        "predicted": 46.4
+      },
+      {
+        "month": 3,
+        "year": 2021,
+        "label": "Mar 2021",
+        "actual": 46.5,
+        "predicted": 43.8
+      },
+      {
+        "month": 4,
+        "year": 2021,
+        "label": "Apr 2021",
+        "actual": 43.8,
+        "predicted": 42.6
+      },
+      {
+        "month": 5,
+        "year": 2021,
+        "label": "May 2021",
+        "actual": 42.7,
+        "predicted": 40.7
+      },
+      {
+        "month": 6,
+        "year": 2021,
+        "label": "Jun 2021",
+        "actual": 40.7,
+        "predicted": 43.3
+      },
+      {
+        "month": 7,
+        "year": 2021,
+        "label": "Jul 2021",
+        "actual": 43.3,
+        "predicted": 51.3
+      },
+      {
+        "month": 8,
+        "year": 2021,
+        "label": "Aug 2021",
+        "actual": 51.3,
+        "predicted": 57.9
+      },
+      {
+        "month": 9,
+        "year": 2021,
+        "label": "Sep 2021",
+        "actual": 57.9,
+        "predicted": 61.0
+      },
+      {
+        "month": 10,
+        "year": 2021,
+        "label": "Oct 2021",
+        "actual": 61.1,
+        "predicted": 62.4
+      },
+      {
+        "month": 11,
+        "year": 2021,
+        "label": "Nov 2021",
+        "actual": 62.3,
+        "predicted": 63.6
+      },
+      {
+        "month": 12,
+        "year": 2021,
+        "label": "Dec 2021",
+        "actual": 63.7,
+        "predicted": 56.7
+      },
+      {
+        "month": 1,
+        "year": 2022,
+        "label": "Jan 2022",
+        "actual": 56.6,
+        "predicted": 52.2
+      },
+      {
+        "month": 2,
+        "year": 2022,
+        "label": "Feb 2022",
+        "actual": 52.2,
+        "predicted": 45.5
+      },
+      {
+        "month": 3,
+        "year": 2022,
+        "label": "Mar 2022",
+        "actual": 45.5,
+        "predicted": 40.7
+      },
+      {
+        "month": 4,
+        "year": 2022,
+        "label": "Apr 2022",
+        "actual": 40.7,
+        "predicted": 42.0
+      },
+      {
+        "month": 5,
+        "year": 2022,
+        "label": "May 2022",
+        "actual": 42.0,
+        "predicted": 44.5
+      },
+      {
+        "month": 6,
+        "year": 2022,
+        "label": "Jun 2022",
+        "actual": 44.5,
+        "predicted": 49.1
+      },
+      {
+        "month": 7,
+        "year": 2022,
+        "label": "Jul 2022",
+        "actual": 49.1,
+        "predicted": 56.2
+      },
+      {
+        "month": 8,
+        "year": 2022,
+        "label": "Aug 2022",
+        "actual": 56.2,
+        "predicted": 59.5
+      },
+      {
+        "month": 9,
+        "year": 2022,
+        "label": "Sep 2022",
+        "actual": 59.5,
+        "predicted": 63.8
+      },
+      {
+        "month": 10,
+        "year": 2022,
+        "label": "Oct 2022",
+        "actual": 63.8,
+        "predicted": 63.0
+      },
+      {
+        "month": 11,
+        "year": 2022,
+        "label": "Nov 2022",
+        "actual": 63.0,
+        "predicted": 61.7
+      },
+      {
+        "month": 12,
+        "year": 2022,
+        "label": "Dec 2022",
+        "actual": 61.7,
+        "predicted": 56.7
+      },
+      {
+        "month": 1,
+        "year": 2023,
+        "label": "Jan 2023",
+        "actual": 56.7,
+        "predicted": 51.2
+      },
+      {
+        "month": 2,
+        "year": 2023,
+        "label": "Feb 2023",
+        "actual": 51.2,
+        "predicted": 46.9
+      },
+      {
+        "month": 3,
+        "year": 2023,
+        "label": "Mar 2023",
+        "actual": 46.9,
+        "predicted": 40.1
+      },
+      {
+        "month": 4,
+        "year": 2023,
+        "label": "Apr 2023",
+        "actual": 40.1,
+        "predicted": 44.2
+      },
+      {
+        "month": 5,
+        "year": 2023,
+        "label": "May 2023",
+        "actual": 44.2,
+        "predicted": 41.4
+      },
+      {
+        "month": 6,
+        "year": 2023,
+        "label": "Jun 2023",
+        "actual": 41.3,
+        "predicted": 42.2
+      },
+      {
+        "month": 7,
+        "year": 2023,
+        "label": "Jul 2023",
+        "actual": 42.2,
+        "predicted": 51.8
+      },
+      {
+        "month": 8,
+        "year": 2023,
+        "label": "Aug 2023",
+        "actual": 51.8,
+        "predicted": 58.8
+      },
+      {
+        "month": 9,
+        "year": 2023,
+        "label": "Sep 2023",
+        "actual": 58.8,
+        "predicted": 63.3
+      },
+      {
+        "month": 10,
+        "year": 2023,
+        "label": "Oct 2023",
+        "actual": 63.3,
+        "predicted": 65.1
+      },
+      {
+        "month": 11,
+        "year": 2023,
+        "label": "Nov 2023",
+        "actual": 65.1,
+        "predicted": 62.3
+      },
+      {
+        "month": 12,
+        "year": 2023,
+        "label": "Dec 2023",
+        "actual": 62.2,
+        "predicted": 55.2
+      },
+      {
+        "month": 1,
+        "year": 2024,
+        "label": "Jan 2024",
+        "actual": 55.2,
+        "predicted": 50.3
+      },
+      {
+        "month": 2,
+        "year": 2024,
+        "label": "Feb 2024",
+        "actual": 50.3,
+        "predicted": 43.3
+      },
+      {
+        "month": 3,
+        "year": 2024,
+        "label": "Mar 2024",
+        "actual": 43.3,
+        "predicted": 42.4
+      },
+      {
+        "month": 4,
+        "year": 2024,
+        "label": "Apr 2024",
+        "actual": 42.5,
+        "predicted": 40.1
+      },
+      {
+        "month": 5,
+        "year": 2024,
+        "label": "May 2024",
+        "actual": 40.1,
+        "predicted": 39.4
+      },
+      {
+        "month": 6,
+        "year": 2024,
+        "label": "Jun 2024",
+        "actual": 39.4,
+        "predicted": 43.4
+      },
+      {
+        "month": 7,
+        "year": 2024,
+        "label": "Jul 2024",
+        "actual": 43.4,
+        "predicted": 50.7
+      },
+      {
+        "month": 8,
+        "year": 2024,
+        "label": "Aug 2024",
+        "actual": 50.7,
+        "predicted": 54.8
+      },
+      {
+        "month": 9,
+        "year": 2024,
+        "label": "Sep 2024",
+        "actual": 54.8,
+        "predicted": 57.4
+      },
+      {
+        "month": 10,
+        "year": 2024,
+        "label": "Oct 2024",
+        "actual": 57.4,
+        "predicted": 60.7
+      },
+      {
+        "month": 11,
+        "year": 2024,
+        "label": "Nov 2024",
+        "actual": 60.7,
+        "predicted": 60.3
+      },
+      {
+        "month": 12,
+        "year": 2024,
+        "label": "Dec 2024",
+        "actual": 60.3,
+        "predicted": 55.0
+      },
+      {
+        "month": 1,
+        "year": 2025,
+        "label": "Jan 2025",
+        "actual": 55.0,
+        "predicted": 48.9
+      },
+      {
+        "month": 2,
+        "year": 2025,
+        "label": "Feb 2025",
+        "actual": 48.9,
+        "predicted": 41.5
+      },
+      {
+        "month": 3,
+        "year": 2025,
+        "label": "Mar 2025",
+        "actual": 44.8,
+        "predicted": 41.6
+      },
+      {
+        "month": 4,
+        "year": 2025,
+        "label": "Apr 2025",
+        "actual": 37.4,
+        "predicted": 41.5
+      },
+      {
+        "month": 5,
+        "year": 2025,
+        "label": "May 2025",
+        "actual": 34.0,
+        "predicted": 40.2
+      },
+      {
+        "month": 6,
+        "year": 2025,
+        "label": "Jun 2025",
+        "actual": 36.0,
+        "predicted": 43.6
+      },
+      {
+        "month": 7,
+        "year": 2025,
+        "label": "Jul 2025",
+        "actual": 41.7,
+        "predicted": 51.1
+      },
+      {
+        "month": 8,
+        "year": 2025,
+        "label": "Aug 2025",
+        "actual": 49.5,
+        "predicted": 54.1
+      },
+      {
+        "month": 9,
+        "year": 2025,
+        "label": "Sep 2025",
+        "actual": 59.3,
+        "predicted": 58.4
+      },
+      {
+        "month": 10,
+        "year": 2025,
+        "label": "Oct 2025",
+        "actual": 64.3,
+        "predicted": 62.9
+      },
+      {
+        "month": 11,
+        "year": 2025,
+        "label": "Nov 2025",
+        "actual": 63.9,
+        "predicted": 60.8
+      },
+      {
+        "month": 12,
+        "year": 2025,
+        "label": "Dec 2025",
+        "actual": 61.6,
+        "predicted": null
+      }
+    ]
+  },
+  {
+    "portCode": 6,
+    "portName": "Gabès",
+    "model": "GradientBoosting",
+    "r2": 0.303,
+    "rmse": 5.76,
+    "currentCongestion": 44.6,
+    "predictedNext": 34.7,
+    "trend": "baisse",
+    "history": [
+      {
+        "month": 1,
+        "year": 2020,
+        "label": "Jan 2020",
+        "actual": 34.0,
+        "predicted": 28.6
+      },
+      {
+        "month": 2,
+        "year": 2020,
+        "label": "Feb 2020",
+        "actual": 28.6,
+        "predicted": 28.5
+      },
+      {
+        "month": 3,
+        "year": 2020,
+        "label": "Mar 2020",
+        "actual": 28.5,
+        "predicted": 19.4
+      },
+      {
+        "month": 4,
+        "year": 2020,
+        "label": "Apr 2020",
+        "actual": 19.4,
+        "predicted": 23.8
+      },
+      {
+        "month": 5,
+        "year": 2020,
+        "label": "May 2020",
+        "actual": 23.8,
+        "predicted": 35.8
+      },
+      {
+        "month": 6,
+        "year": 2020,
+        "label": "Jun 2020",
+        "actual": 35.8,
+        "predicted": 42.0
+      },
+      {
+        "month": 7,
+        "year": 2020,
+        "label": "Jul 2020",
+        "actual": 42.0,
+        "predicted": 48.8
+      },
+      {
+        "month": 8,
+        "year": 2020,
+        "label": "Aug 2020",
+        "actual": 48.8,
+        "predicted": 48.1
+      },
+      {
+        "month": 9,
+        "year": 2020,
+        "label": "Sep 2020",
+        "actual": 48.1,
+        "predicted": 47.2
+      },
+      {
+        "month": 10,
+        "year": 2020,
+        "label": "Oct 2020",
+        "actual": 47.2,
+        "predicted": 45.1
+      },
+      {
+        "month": 11,
+        "year": 2020,
+        "label": "Nov 2020",
+        "actual": 45.1,
+        "predicted": 38.9
+      },
+      {
+        "month": 12,
+        "year": 2020,
+        "label": "Dec 2020",
+        "actual": 38.9,
+        "predicted": 35.1
+      },
+      {
+        "month": 1,
+        "year": 2021,
+        "label": "Jan 2021",
+        "actual": 35.1,
+        "predicted": 31.8
+      },
+      {
+        "month": 2,
+        "year": 2021,
+        "label": "Feb 2021",
+        "actual": 31.8,
+        "predicted": 30.7
+      },
+      {
+        "month": 3,
+        "year": 2021,
+        "label": "Mar 2021",
+        "actual": 30.7,
+        "predicted": 29.6
+      },
+      {
+        "month": 4,
+        "year": 2021,
+        "label": "Apr 2021",
+        "actual": 29.6,
+        "predicted": 33.2
+      },
+      {
+        "month": 5,
+        "year": 2021,
+        "label": "May 2021",
+        "actual": 33.2,
+        "predicted": 38.8
+      },
+      {
+        "month": 6,
+        "year": 2021,
+        "label": "Jun 2021",
+        "actual": 38.8,
+        "predicted": 46.1
+      },
+      {
+        "month": 7,
+        "year": 2021,
+        "label": "Jul 2021",
+        "actual": 46.2,
+        "predicted": 49.9
+      },
+      {
+        "month": 8,
+        "year": 2021,
+        "label": "Aug 2021",
+        "actual": 49.9,
+        "predicted": 54.4
+      },
+      {
+        "month": 9,
+        "year": 2021,
+        "label": "Sep 2021",
+        "actual": 54.4,
+        "predicted": 48.1
+      },
+      {
+        "month": 10,
+        "year": 2021,
+        "label": "Oct 2021",
+        "actual": 48.1,
+        "predicted": 46.1
+      },
+      {
+        "month": 11,
+        "year": 2021,
+        "label": "Nov 2021",
+        "actual": 46.1,
+        "predicted": 41.0
+      },
+      {
+        "month": 12,
+        "year": 2021,
+        "label": "Dec 2021",
+        "actual": 41.0,
+        "predicted": 41.3
+      },
+      {
+        "month": 1,
+        "year": 2022,
+        "label": "Jan 2022",
+        "actual": 41.3,
+        "predicted": 33.5
+      },
+      {
+        "month": 2,
+        "year": 2022,
+        "label": "Feb 2022",
+        "actual": 33.5,
+        "predicted": 29.4
+      },
+      {
+        "month": 3,
+        "year": 2022,
+        "label": "Mar 2022",
+        "actual": 29.4,
+        "predicted": 29.3
+      },
+      {
+        "month": 4,
+        "year": 2022,
+        "label": "Apr 2022",
+        "actual": 29.3,
+        "predicted": 27.7
+      },
+      {
+        "month": 5,
+        "year": 2022,
+        "label": "May 2022",
+        "actual": 27.7,
+        "predicted": 33.0
+      },
+      {
+        "month": 6,
+        "year": 2022,
+        "label": "Jun 2022",
+        "actual": 33.0,
+        "predicted": 37.2
+      },
+      {
+        "month": 7,
+        "year": 2022,
+        "label": "Jul 2022",
+        "actual": 37.1,
+        "predicted": 42.5
+      },
+      {
+        "month": 8,
+        "year": 2022,
+        "label": "Aug 2022",
+        "actual": 42.5,
+        "predicted": 45.4
+      },
+      {
+        "month": 9,
+        "year": 2022,
+        "label": "Sep 2022",
+        "actual": 45.4,
+        "predicted": 49.4
+      },
+      {
+        "month": 10,
+        "year": 2022,
+        "label": "Oct 2022",
+        "actual": 49.4,
+        "predicted": 47.1
+      },
+      {
+        "month": 11,
+        "year": 2022,
+        "label": "Nov 2022",
+        "actual": 47.1,
+        "predicted": 39.7
+      },
+      {
+        "month": 12,
+        "year": 2022,
+        "label": "Dec 2022",
+        "actual": 39.7,
+        "predicted": 32.9
+      },
+      {
+        "month": 1,
+        "year": 2023,
+        "label": "Jan 2023",
+        "actual": 32.9,
+        "predicted": 31.7
+      },
+      {
+        "month": 2,
+        "year": 2023,
+        "label": "Feb 2023",
+        "actual": 31.7,
+        "predicted": 27.2
+      },
+      {
+        "month": 3,
+        "year": 2023,
+        "label": "Mar 2023",
+        "actual": 27.2,
+        "predicted": 34.0
+      },
+      {
+        "month": 4,
+        "year": 2023,
+        "label": "Apr 2023",
+        "actual": 34.0,
+        "predicted": 38.8
+      },
+      {
+        "month": 5,
+        "year": 2023,
+        "label": "May 2023",
+        "actual": 38.8,
+        "predicted": 39.8
+      },
+      {
+        "month": 6,
+        "year": 2023,
+        "label": "Jun 2023",
+        "actual": 39.8,
+        "predicted": 38.9
+      },
+      {
+        "month": 7,
+        "year": 2023,
+        "label": "Jul 2023",
+        "actual": 38.9,
+        "predicted": 46.5
+      },
+      {
+        "month": 8,
+        "year": 2023,
+        "label": "Aug 2023",
+        "actual": 46.5,
+        "predicted": 46.8
+      },
+      {
+        "month": 9,
+        "year": 2023,
+        "label": "Sep 2023",
+        "actual": 46.8,
+        "predicted": 48.6
+      },
+      {
+        "month": 10,
+        "year": 2023,
+        "label": "Oct 2023",
+        "actual": 48.6,
+        "predicted": 40.3
+      },
+      {
+        "month": 11,
+        "year": 2023,
+        "label": "Nov 2023",
+        "actual": 40.3,
+        "predicted": 35.6
+      },
+      {
+        "month": 12,
+        "year": 2023,
+        "label": "Dec 2023",
+        "actual": 35.6,
+        "predicted": 32.7
+      },
+      {
+        "month": 1,
+        "year": 2024,
+        "label": "Jan 2024",
+        "actual": 32.7,
+        "predicted": 30.5
+      },
+      {
+        "month": 2,
+        "year": 2024,
+        "label": "Feb 2024",
+        "actual": 30.5,
+        "predicted": 28.6
+      },
+      {
+        "month": 3,
+        "year": 2024,
+        "label": "Mar 2024",
+        "actual": 28.6,
+        "predicted": 31.9
+      },
+      {
+        "month": 4,
+        "year": 2024,
+        "label": "Apr 2024",
+        "actual": 31.9,
+        "predicted": 32.0
+      },
+      {
+        "month": 5,
+        "year": 2024,
+        "label": "May 2024",
+        "actual": 32.0,
+        "predicted": 36.5
+      },
+      {
+        "month": 6,
+        "year": 2024,
+        "label": "Jun 2024",
+        "actual": 36.5,
+        "predicted": 41.5
+      },
+      {
+        "month": 7,
+        "year": 2024,
+        "label": "Jul 2024",
+        "actual": 41.5,
+        "predicted": 46.1
+      },
+      {
+        "month": 8,
+        "year": 2024,
+        "label": "Aug 2024",
+        "actual": 46.1,
+        "predicted": 48.6
+      },
+      {
+        "month": 9,
+        "year": 2024,
+        "label": "Sep 2024",
+        "actual": 48.6,
+        "predicted": 43.8
+      },
+      {
+        "month": 10,
+        "year": 2024,
+        "label": "Oct 2024",
+        "actual": 43.8,
+        "predicted": 37.6
+      },
+      {
+        "month": 11,
+        "year": 2024,
+        "label": "Nov 2024",
+        "actual": 37.6,
+        "predicted": 38.7
+      },
+      {
+        "month": 12,
+        "year": 2024,
+        "label": "Dec 2024",
+        "actual": 38.7,
+        "predicted": 35.4
+      },
+      {
+        "month": 1,
+        "year": 2025,
+        "label": "Jan 2025",
+        "actual": 35.4,
+        "predicted": 30.2
+      },
+      {
+        "month": 2,
+        "year": 2025,
+        "label": "Feb 2025",
+        "actual": 30.2,
+        "predicted": 29.5
+      },
+      {
+        "month": 3,
+        "year": 2025,
+        "label": "Mar 2025",
+        "actual": 33.5,
+        "predicted": 30.9
+      },
+      {
+        "month": 4,
+        "year": 2025,
+        "label": "Apr 2025",
+        "actual": 33.6,
+        "predicted": 30.5
+      },
+      {
+        "month": 5,
+        "year": 2025,
+        "label": "May 2025",
+        "actual": 38.6,
+        "predicted": 41.7
+      },
+      {
+        "month": 6,
+        "year": 2025,
+        "label": "Jun 2025",
+        "actual": 41.1,
+        "predicted": 42.6
+      },
+      {
+        "month": 7,
+        "year": 2025,
+        "label": "Jul 2025",
+        "actual": 49.1,
+        "predicted": 48.1
+      },
+      {
+        "month": 8,
+        "year": 2025,
+        "label": "Aug 2025",
+        "actual": 53.7,
+        "predicted": 45.7
+      },
+      {
+        "month": 9,
+        "year": 2025,
+        "label": "Sep 2025",
+        "actual": 50.8,
+        "predicted": 41.2
+      },
+      {
+        "month": 10,
+        "year": 2025,
+        "label": "Oct 2025",
+        "actual": 50.4,
+        "predicted": 41.1
+      },
+      {
+        "month": 11,
+        "year": 2025,
+        "label": "Nov 2025",
+        "actual": 47.0,
+        "predicted": 39.8
+      },
+      {
+        "month": 12,
+        "year": 2025,
+        "label": "Dec 2025",
+        "actual": 44.6,
+        "predicted": null
+      }
+    ]
+  },
+  {
+    "portCode": 7,
+    "portName": "Zarzis",
+    "model": "GradientBoosting",
+    "r2": 0.648,
+    "rmse": 4.07,
+    "currentCongestion": 33.3,
+    "predictedNext": 24.3,
+    "trend": "baisse",
+    "history": [
+      {
+        "month": 1,
+        "year": 2020,
+        "label": "Jan 2020",
+        "actual": 30.0,
+        "predicted": 24.1
+      },
+      {
+        "month": 2,
+        "year": 2020,
+        "label": "Feb 2020",
+        "actual": 24.1,
+        "predicted": 24.2
+      },
+      {
+        "month": 3,
+        "year": 2020,
+        "label": "Mar 2020",
+        "actual": 24.2,
+        "predicted": 15.8
+      },
+      {
+        "month": 4,
+        "year": 2020,
+        "label": "Apr 2020",
+        "actual": 15.8,
+        "predicted": 11.3
+      },
+      {
+        "month": 5,
+        "year": 2020,
+        "label": "May 2020",
+        "actual": 11.2,
+        "predicted": 21.9
+      },
+      {
+        "month": 6,
+        "year": 2020,
+        "label": "Jun 2020",
+        "actual": 21.9,
+        "predicted": 22.2
+      },
+      {
+        "month": 7,
+        "year": 2020,
+        "label": "Jul 2020",
+        "actual": 22.2,
+        "predicted": 28.1
+      },
+      {
+        "month": 8,
+        "year": 2020,
+        "label": "Aug 2020",
+        "actual": 28.1,
+        "predicted": 34.7
+      },
+      {
+        "month": 9,
+        "year": 2020,
+        "label": "Sep 2020",
+        "actual": 34.7,
+        "predicted": 39.9
+      },
+      {
+        "month": 10,
+        "year": 2020,
+        "label": "Oct 2020",
+        "actual": 39.9,
+        "predicted": 38.0
+      },
+      {
+        "month": 11,
+        "year": 2020,
+        "label": "Nov 2020",
+        "actual": 38.0,
+        "predicted": 38.8
+      },
+      {
+        "month": 12,
+        "year": 2020,
+        "label": "Dec 2020",
+        "actual": 38.8,
+        "predicted": 29.7
+      },
+      {
+        "month": 1,
+        "year": 2021,
+        "label": "Jan 2021",
+        "actual": 29.7,
+        "predicted": 22.1
+      },
+      {
+        "month": 2,
+        "year": 2021,
+        "label": "Feb 2021",
+        "actual": 22.1,
+        "predicted": 21.2
+      },
+      {
+        "month": 3,
+        "year": 2021,
+        "label": "Mar 2021",
+        "actual": 21.2,
+        "predicted": 22.3
+      },
+      {
+        "month": 4,
+        "year": 2021,
+        "label": "Apr 2021",
+        "actual": 22.3,
+        "predicted": 23.5
+      },
+      {
+        "month": 5,
+        "year": 2021,
+        "label": "May 2021",
+        "actual": 23.5,
+        "predicted": 21.1
+      },
+      {
+        "month": 6,
+        "year": 2021,
+        "label": "Jun 2021",
+        "actual": 21.1,
+        "predicted": 26.6
+      },
+      {
+        "month": 7,
+        "year": 2021,
+        "label": "Jul 2021",
+        "actual": 26.6,
+        "predicted": 28.2
+      },
+      {
+        "month": 8,
+        "year": 2021,
+        "label": "Aug 2021",
+        "actual": 28.2,
+        "predicted": 34.6
+      },
+      {
+        "month": 9,
+        "year": 2021,
+        "label": "Sep 2021",
+        "actual": 34.6,
+        "predicted": 37.1
+      },
+      {
+        "month": 10,
+        "year": 2021,
+        "label": "Oct 2021",
+        "actual": 37.1,
+        "predicted": 33.8
+      },
+      {
+        "month": 11,
+        "year": 2021,
+        "label": "Nov 2021",
+        "actual": 33.8,
+        "predicted": 30.9
+      },
+      {
+        "month": 12,
+        "year": 2021,
+        "label": "Dec 2021",
+        "actual": 30.9,
+        "predicted": 25.8
+      },
+      {
+        "month": 1,
+        "year": 2022,
+        "label": "Jan 2022",
+        "actual": 25.8,
+        "predicted": 23.9
+      },
+      {
+        "month": 2,
+        "year": 2022,
+        "label": "Feb 2022",
+        "actual": 23.9,
+        "predicted": 24.8
+      },
+      {
+        "month": 3,
+        "year": 2022,
+        "label": "Mar 2022",
+        "actual": 24.8,
+        "predicted": 21.1
+      },
+      {
+        "month": 4,
+        "year": 2022,
+        "label": "Apr 2022",
+        "actual": 21.1,
+        "predicted": 24.1
+      },
+      {
+        "month": 5,
+        "year": 2022,
+        "label": "May 2022",
+        "actual": 24.1,
+        "predicted": 25.3
+      },
+      {
+        "month": 6,
+        "year": 2022,
+        "label": "Jun 2022",
+        "actual": 25.3,
+        "predicted": 27.4
+      },
+      {
+        "month": 7,
+        "year": 2022,
+        "label": "Jul 2022",
+        "actual": 27.4,
+        "predicted": 31.7
+      },
+      {
+        "month": 8,
+        "year": 2022,
+        "label": "Aug 2022",
+        "actual": 31.7,
+        "predicted": 32.5
+      },
+      {
+        "month": 9,
+        "year": 2022,
+        "label": "Sep 2022",
+        "actual": 32.5,
+        "predicted": 33.5
+      },
+      {
+        "month": 10,
+        "year": 2022,
+        "label": "Oct 2022",
+        "actual": 33.5,
+        "predicted": 31.0
+      },
+      {
+        "month": 11,
+        "year": 2022,
+        "label": "Nov 2022",
+        "actual": 31.0,
+        "predicted": 35.4
+      },
+      {
+        "month": 12,
+        "year": 2022,
+        "label": "Dec 2022",
+        "actual": 35.5,
+        "predicted": 31.3
+      },
+      {
+        "month": 1,
+        "year": 2023,
+        "label": "Jan 2023",
+        "actual": 31.3,
+        "predicted": 25.6
+      },
+      {
+        "month": 2,
+        "year": 2023,
+        "label": "Feb 2023",
+        "actual": 25.6,
+        "predicted": 24.0
+      },
+      {
+        "month": 3,
+        "year": 2023,
+        "label": "Mar 2023",
+        "actual": 24.0,
+        "predicted": 22.8
+      },
+      {
+        "month": 4,
+        "year": 2023,
+        "label": "Apr 2023",
+        "actual": 22.8,
+        "predicted": 23.3
+      },
+      {
+        "month": 5,
+        "year": 2023,
+        "label": "May 2023",
+        "actual": 23.4,
+        "predicted": 27.7
+      },
+      {
+        "month": 6,
+        "year": 2023,
+        "label": "Jun 2023",
+        "actual": 27.8,
+        "predicted": 32.7
+      },
+      {
+        "month": 7,
+        "year": 2023,
+        "label": "Jul 2023",
+        "actual": 32.7,
+        "predicted": 33.9
+      },
+      {
+        "month": 8,
+        "year": 2023,
+        "label": "Aug 2023",
+        "actual": 33.9,
+        "predicted": 34.9
+      },
+      {
+        "month": 9,
+        "year": 2023,
+        "label": "Sep 2023",
+        "actual": 34.9,
+        "predicted": 35.7
+      },
+      {
+        "month": 10,
+        "year": 2023,
+        "label": "Oct 2023",
+        "actual": 35.7,
+        "predicted": 29.6
+      },
+      {
+        "month": 11,
+        "year": 2023,
+        "label": "Nov 2023",
+        "actual": 29.6,
+        "predicted": 25.9
+      },
+      {
+        "month": 12,
+        "year": 2023,
+        "label": "Dec 2023",
+        "actual": 25.9,
+        "predicted": 28.9
+      },
+      {
+        "month": 1,
+        "year": 2024,
+        "label": "Jan 2024",
+        "actual": 29.0,
+        "predicted": 30.1
+      },
+      {
+        "month": 2,
+        "year": 2024,
+        "label": "Feb 2024",
+        "actual": 30.1,
+        "predicted": 25.6
+      },
+      {
+        "month": 3,
+        "year": 2024,
+        "label": "Mar 2024",
+        "actual": 25.5,
+        "predicted": 25.5
+      },
+      {
+        "month": 4,
+        "year": 2024,
+        "label": "Apr 2024",
+        "actual": 25.5,
+        "predicted": 26.3
+      },
+      {
+        "month": 5,
+        "year": 2024,
+        "label": "May 2024",
+        "actual": 26.3,
+        "predicted": 35.7
+      },
+      {
+        "month": 6,
+        "year": 2024,
+        "label": "Jun 2024",
+        "actual": 35.7,
+        "predicted": 38.4
+      },
+      {
+        "month": 7,
+        "year": 2024,
+        "label": "Jul 2024",
+        "actual": 38.4,
+        "predicted": 38.3
+      },
+      {
+        "month": 8,
+        "year": 2024,
+        "label": "Aug 2024",
+        "actual": 38.3,
+        "predicted": 36.7
+      },
+      {
+        "month": 9,
+        "year": 2024,
+        "label": "Sep 2024",
+        "actual": 36.7,
+        "predicted": 33.5
+      },
+      {
+        "month": 10,
+        "year": 2024,
+        "label": "Oct 2024",
+        "actual": 33.4,
+        "predicted": 34.5
+      },
+      {
+        "month": 11,
+        "year": 2024,
+        "label": "Nov 2024",
+        "actual": 34.5,
+        "predicted": 30.8
+      },
+      {
+        "month": 12,
+        "year": 2024,
+        "label": "Dec 2024",
+        "actual": 30.8,
+        "predicted": 24.9
+      },
+      {
+        "month": 1,
+        "year": 2025,
+        "label": "Jan 2025",
+        "actual": 24.9,
+        "predicted": 22.0
+      },
+      {
+        "month": 2,
+        "year": 2025,
+        "label": "Feb 2025",
+        "actual": 21.9,
+        "predicted": 24.8
+      },
+      {
+        "month": 3,
+        "year": 2025,
+        "label": "Mar 2025",
+        "actual": 18.6,
+        "predicted": 24.4
+      },
+      {
+        "month": 4,
+        "year": 2025,
+        "label": "Apr 2025",
+        "actual": 24.1,
+        "predicted": 26.8
+      },
+      {
+        "month": 5,
+        "year": 2025,
+        "label": "May 2025",
+        "actual": 26.9,
+        "predicted": 31.3
+      },
+      {
+        "month": 6,
+        "year": 2025,
+        "label": "Jun 2025",
+        "actual": 28.4,
+        "predicted": 35.3
+      },
+      {
+        "month": 7,
+        "year": 2025,
+        "label": "Jul 2025",
+        "actual": 34.9,
+        "predicted": 35.5
+      },
+      {
+        "month": 8,
+        "year": 2025,
+        "label": "Aug 2025",
+        "actual": 36.8,
+        "predicted": 33.8
+      },
+      {
+        "month": 9,
+        "year": 2025,
+        "label": "Sep 2025",
+        "actual": 36.0,
+        "predicted": 33.5
+      },
+      {
+        "month": 10,
+        "year": 2025,
+        "label": "Oct 2025",
+        "actual": 40.9,
+        "predicted": 32.4
+      },
+      {
+        "month": 11,
+        "year": 2025,
+        "label": "Nov 2025",
+        "actual": 39.9,
+        "predicted": 32.2
+      },
+      {
+        "month": 12,
+        "year": 2025,
+        "label": "Dec 2025",
+        "actual": 33.3,
+        "predicted": null
+      }
+    ]
+  }
+]

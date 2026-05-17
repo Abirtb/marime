@@ -1,0 +1,12 @@
+# Large / local-only artifacts
+*.bak
+**/node_modules/
+**/target/
+**/.venv/
+**/dist/
+**/.angular/
+exports/models/*.joblib
+
+# Optional: keep exports JSON/CSV in git for demo; uncomment to ignore regenerated exports
+# exports/*.csv
+# exports/*.json

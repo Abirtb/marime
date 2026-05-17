@@ -1,0 +1,83 @@
+[
+  {
+    "model": "HoltWinters",
+    "label": "cargo",
+    "cv_rmse": 136604581.82999936,
+    "cv_r2": 0.0,
+    "holdout_rmse": 136604581.82999936,
+    "holdout_mae": 116919995.80142108,
+    "holdout_r2": 0.40281543387985874
+  },
+  {
+    "model": "Ridge",
+    "label": "cargo",
+    "cv_rmse": 71083720.55212495,
+    "cv_r2": 0.7168406372184144,
+    "holdout_rmse": 44667526.42807425,
+    "holdout_mae": 36225937.71080828,
+    "holdout_r2": 0.9361498607399995
+  },
+  {
+    "model": "RF",
+    "label": "cargo",
+    "cv_rmse": 77161770.78097637,
+    "cv_r2": 0.6452594282873216,
+    "holdout_rmse": 63465377.07663547,
+    "holdout_mae": 52866875.53095064,
+    "holdout_r2": 0.8711003398792133
+  },
+  {
+    "model": "GBM",
+    "label": "cargo",
+    "cv_rmse": 69404170.9018906,
+    "cv_r2": 0.711359648894946,
+    "holdout_rmse": 69035012.44989517,
+    "holdout_mae": 48189408.12400572,
+    "holdout_r2": 0.847483490383103
+  },
+  {
+    "model": "Ensemble",
+    "label": "cargo",
+    "cv_rmse": 72357896.96549664,
+    "cv_r2": 0.6910763983145815,
+    "holdout_rmse": 58989522.39379314,
+    "holdout_mae": 47320833.50467072,
+    "holdout_r2": 0.8886403640192297
+  },
+  {
+    "model": "Ridge",
+    "label": "vessel_calls",
+    "cv_rmse": 13.40369882889044,
+    "cv_r2": 0.45821468719698616,
+    "holdout_rmse": 11.110691971894218,
+    "holdout_mae": 8.945044278089716,
+    "holdout_r2": 0.6497447124576121
+  },
+  {
+    "model": "RF",
+    "label": "vessel_calls",
+    "cv_rmse": 13.1980393765047,
+    "cv_r2": 0.34381371935136196,
+    "holdout_rmse": 12.638821922430651,
+    "holdout_mae": 11.184954574129586,
+    "holdout_r2": 0.5467731037397827
+  },
+  {
+    "model": "GBM",
+    "label": "vessel_calls",
+    "cv_rmse": 17.088167116977676,
+    "cv_r2": -0.06127297799291396,
+    "holdout_rmse": 15.057948036161253,
+    "holdout_mae": 11.317386913316914,
+    "holdout_r2": 0.3566696011924172
+  },
+  {
+    "model": "Ensemble",
+    "label": "vessel_calls",
+    "cv_rmse": 13.24669095637593,
+    "cv_r2": 0.39005455496006985,
+    "holdout_rmse": 12.746632473649496,
+    "holdout_mae": 10.696313424057502,
+    "holdout_r2": 0.5390079744125525
+  }
+]

@@ -1,0 +1,39 @@
+<main class="login-page">
+  <div class="sov-bar"></div>
+  <section class="login-card">
+    <div class="brand-mark">OMMP</div>
+    <p class="eyebrow">Plateforme Analytics Maritime</p>
+    <h1>Connexion sécurisée</h1>
+    <p class="sub">
+      Accédez aux indicateurs portuaires, à la carte de congestion et aux prédictions ML.
+    </p>
+
+    <form (ngSubmit)="submit()" #loginForm="ngForm">
+      <label>
+        Username
+        <input name="username" [(ngModel)]="username" required autocomplete="username" />
+      </label>
+
+      <label>
+        Password
+        <input
+          name="password"
+          type="password"
+          [(ngModel)]="password"
+          required
+          autocomplete="current-password"
+        />
+      </label>
+
+      @if (error) {
+        <div class="error">{{ error }}</div>
+      }
+
+      <button type="submit" [disabled]="loginForm.invalid || isLoading">
+        {{ isLoading ? 'Signing in...' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="hint">Default local credentials: <code>admin</code> / <code>admin123</code></p>
+  </section>
+</main>

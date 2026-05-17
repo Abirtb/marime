@@ -1,0 +1,20 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: maritime-api
+  datasource:
+    url: ${MARITIME_SQL_URL:jdbc:sqlserver://localhost;databaseName=master;encrypt=true;trustServerCertificate=true;integratedSecurity=true}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    hikari:
+      connection-timeout: 3000
+
+maritime:
+  export-dir: ${MARITIME_EXPORT_DIR:../exports}
+  sql:
+    mode: ${MARITIME_SQL_MODE:sqlcmd}
+    server: ${MARITIME_SQLCMD_SERVER:localhost}
+  auth:
+    username: ${MARITIME_AUTH_USERNAME:admin}
+    password: ${MARITIME_AUTH_PASSWORD:admin123}

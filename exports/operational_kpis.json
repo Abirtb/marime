@@ -1,0 +1,13 @@
+﻿{
+    "generatedAt":  "2026-05-16T21:05:54",
+    "source":  "SQL Server: Staging_area + Dw_OMMP restored local data",
+    "kpis":  {
+                 "totalEscales":  27147,
+                 "trackedNavires":  4452,
+                 "merchandiseLines":  1048001,
+                 "merchandiseTypes":  326,
+                 "grossWeightKg":  137439720007.000,
+                 "manifestes":  34780,
+                 "activePorts":  7
+             }
+}

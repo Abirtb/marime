@@ -1,0 +1,465 @@
+<div class="app-shell">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="sidebar no-print">
+
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <img src="/ommp-logo.png" alt="OMMP" class="sidebar-logo" />
+      <div>
+        <strong>OMMP</strong>
+        <span>Trafic Maritime</span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <p class="nav-label">NAVIGATION</p>
+      <ul>
+        <li [class.active]="activeSection==='accueil'"      (click)="switchSection('accueil')">
+          <span class="nav-icon">🗺️</span> Accueil
+        </li>
+        <li [class.active]="activeSection==='escales'"      (click)="switchSection('escales')">
+          <span class="nav-icon">⚓</span> Escales
+        </li>
+        <li [class.active]="activeSection==='marchandises'" (click)="switchSection('marchandises')">
+          <span class="nav-icon">📦</span> Marchandises
+        </li>
+        <li [class.active]="activeSection==='prediction'"   (click)="switchSection('prediction')">
+          <span class="nav-icon">🤖</span> Prédiction IA
+        </li>
+        <li [class.active]="activeSection==='rapports'"     (click)="switchSection('rapports')">
+          <span class="nav-icon">📄</span> Rapports
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Contextual Filters -->
+    <div class="sidebar-filters">
+      <p class="nav-label">FILTRES</p>
+
+      @if (activeSection === 'accueil') {
+        <label class="filter-group">
+          Port
+          <select [(ngModel)]="selectedPortCode" (change)="applyFilters()">
+            <option value="all">Tous les ports</option>
+            @for (port of ports; track port.portCode) {
+              <option [value]="port.portCode">{{ port.portName }}</option>
+            }
+          </select>
+        </label>
+        <label class="filter-group">
+          Congestion
+          <select [(ngModel)]="selectedCongestionLevel" (change)="applyFilters()">
+            <option value="all">Tous les niveaux</option>
+            <option value="high">Élevée (≥ 70 %)</option>
+            <option value="medium">Moyenne (45–70 %)</option>
+            <option value="low">Faible (&lt; 45 %)</option>
+          </select>
+        </label>
+      }
+
+      @if (activeSection === 'escales') {
+        <label class="filter-group">
+          Type de navire
+          <select [(ngModel)]="selectedTypeNavire" (change)="applyFilters()">
+            <option value="all">Tous les types</option>
+            @for (row of escales?.byTypeNavire ?? []; track row['typeNavire']) {
+              <option [value]="row['typeNavire']">{{ row['typeNavire'] }}</option>
+            }
+          </select>
+        </label>
+      }
+
+      @if (activeSection === 'marchandises') {
+        <label class="filter-group">
+          Famille NSH
+          <select [(ngModel)]="selectedFamille" (change)="applyFilters()">
+            <option value="all">Toutes les familles</option>
+            @for (row of marchandises?.topFamilles ?? []; track row['famille']) {
+              <option [value]="row['famille']">{{ row['famille'] }}</option>
+            }
+          </select>
+        </label>
+        <label class="filter-group">
+          Opération
+          <select [(ngModel)]="selectedOperation" (change)="applyFilters()">
+            <option value="all">Toutes les opérations</option>
+            @for (row of marchandises?.byOperation ?? []; track row['operation']) {
+              <option [value]="row['operation']">{{ row['operation'] }}</option>
+            }
+          </select>
+        </label>
+      }
+
+      @if (activeSection === 'prediction') {
+        <label class="filter-group">
+          Mois de début
+          <input type="number" [(ngModel)]="selectedStartMonth"
+            [min]="minMonth" [max]="selectedEndMonth"
+            (ngModelChange)="applyFilters()" />
+        </label>
+        <label class="filter-group">
+          Mois de fin
+          <input type="number" [(ngModel)]="selectedEndMonth"
+            [min]="selectedStartMonth" [max]="maxMonth"
+            (ngModelChange)="applyFilters()" />
+        </label>
+      }
+
+      <button type="button" class="btn-reset-full" (click)="resetFilters()">↺ Réinitialiser</button>
+    </div>
+
+    <!-- User / logout -->
+    <div class="sidebar-footer">
+      <div class="user-row">
+        <div class="user-avatar">{{ username().charAt(0).toUpperCase() }}</div>
+        <div class="user-info">
+          <strong>{{ username() }}</strong>
+          <span>Administrateur</span>
+        </div>
+      </div>
+      <button type="button" class="btn-logout" (click)="signOut()">Déconnexion</button>
+    </div>
+  </aside>
+
+  <!-- ══════════ MAIN AREA ══════════ -->
+  <div class="main-area">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="page-title">
+        @if (activeSection === 'accueil')      { <h1>Tableau de bord</h1><span>Vue générale du trafic portuaire tunisien</span> }
+        @if (activeSection === 'escales')      { <h1>Escales</h1><span>Analyse des escales par port et type de navire</span> }
+        @if (activeSection === 'marchandises') { <h1>Marchandises</h1><span>Tonnage, familles NSH et opérations</span> }
+        @if (activeSection === 'prediction')   { <h1>Prédiction IA</h1><span>Modèles GBM et Random Forest — prévisions cargo & escales</span> }
+        @if (activeSection === 'rapports')     { <h1>Rapports</h1><span>Export des données et synthèse</span> }
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="btn-export-top no-print" (click)="exportPdf()">⬇ Exporter PDF</button>
+      </div>
+    </header>
+
+    @if (loadError) {
+      <div class="banner error">{{ loadError }}</div>
+    }
+
+    <!-- ════════ PAGE CONTENT ════════ -->
+    <main class="content">
+
+      <!-- ──────── ACCUEIL ──────── -->
+      @if (activeSection === 'accueil') {
+
+        @if (operations) {
+          <div class="kpi-grid">
+            <div class="kpi-card primary">
+              <div class="kpi-icon">🚢</div>
+              <div class="kpi-body">
+                <span class="kpi-label">Total escales</span>
+                <strong class="kpi-value">{{ formatNumber(operations.kpis.totalEscales) }}</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon">📦</div>
+              <div class="kpi-body">
+                <span class="kpi-label">Lignes de cargo</span>
+                <strong class="kpi-value">{{ formatNumber(operations.kpis.merchandiseLines) }}</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon">⚓</div>
+              <div class="kpi-body">
+                <span class="kpi-label">Navires suivis</span>
+                <strong class="kpi-value">{{ formatNumber(operations.kpis.trackedNavires) }}</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon">🗺️</div>
+              <div class="kpi-body">
+                <span class="kpi-label">Ports actifs</span>
+                <strong class="kpi-value">{{ operations.kpis.activePorts }}</strong>
+              </div>
+            </div>
+          </div>
+        }
+
+        <div class="map-grid">
+          <div class="card map-card">
+            <div class="card-header">
+              <h2>Carte des ports tunisiens</h2>
+              <div class="map-legend">
+                <span class="dot low"></span> Faible
+                <span class="dot medium"></span> Moyen
+                <span class="dot high"></span> Élevé
+              </div>
+            </div>
+            <div #tunisiaMap id="tunisia-leaflet-map" style="height:400px;border-radius:10px;overflow:hidden;"></div>
+          </div>
+
+          <div class="card">
+            <h2>Congestion actuelle vs prédite (IA)</h2>
+            <div class="port-list">
+              @for (p of congestionPredictions; track p.portCode) {
+                <div class="port-row">
+                  <div class="port-info">
+                    <strong>{{ p.portName }}</strong>
+                    <span class="trend-badge" [class]="p.trend">
+                      {{ p.trend === 'hausse' ? '↑' : p.trend === 'baisse' ? '↓' : '→' }} {{ p.trend }}
+                    </span>
+                  </div>
+                  <div class="congestion-compare">
+                    <div class="cong-val">
+                      <span class="cong-lbl">Actuel</span>
+                      <strong [class]="congestionClass(p.currentCongestion)">{{ p.currentCongestion | number:'1.0-0' }}%</strong>
+                    </div>
+                    <div class="cong-arrow">→</div>
+                    <div class="cong-val">
+                      <span class="cong-lbl">Prédit</span>
+                      <strong [class]="congestionClass(p.predictedNext)">{{ p.predictedNext | number:'1.0-0' }}%</strong>
+                    </div>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill" [class]="congestionClass(p.predictedNext)" [style.width.%]="p.predictedNext"></div>
+                  </div>
+                </div>
+              }
+              @if (!congestionPredictions.length) {
+                <p class="empty">Chargement des prédictions...</p>
+              }
+            </div>
+          </div>
+        </div>
+
+        @if (congestionPredictions.length) {
+          <div class="card">
+            <div class="cong-chart-header">
+              <h2>Historique et prédiction de congestion par port — Modèle GBM</h2>
+              <div class="port-tabs">
+                @for (p of congestionPredictions; track p.portCode) {
+                  <button type="button" [class.active]="selectedCongPort === p.portName" (click)="selectCongPort(p.portName)">
+                    {{ p.portName }}
+                  </button>
+                }
+              </div>
+            </div>
+            <canvas #canvasCongHistory height="160"></canvas>
+            @if (selectedPortPred()) {
+              <p class="model-note">
+                GBM · R² = {{ selectedPortPred()!.r2 | number:'1.3-3' }} ·
+                RMSE = {{ selectedPortPred()!.rmse | number:'1.1-1' }} pts ·
+                Prédiction janvier 2026 : <strong>{{ selectedPortPred()!.predictedNext | number:'1.0-0' }}%</strong>
+              </p>
+            }
+          </div>
+        }
+      }
+
+      <!-- ──────── ESCALES ──────── -->
+      @if (activeSection === 'escales') {
+        <div class="kpi-grid">
+          <div class="kpi-card primary">
+            <div class="kpi-icon">📋</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Total escales</span>
+              <strong class="kpi-value">{{ formatNumber(escales?.kpis?.['totalEscales']) }}</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">🚢</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Navires distincts</span>
+              <strong class="kpi-value">{{ formatNumber(escales?.kpis?.['totalNavires']) }}</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">⏱️</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Durée moy. d'escale</span>
+              <strong class="kpi-value">{{ formatNumber(escales?.kpis?.['avgEscaleHours'], 1) }} h</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">⛵</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Taux cabotage</span>
+              <strong class="kpi-value">{{ formatNumber(escales?.kpis?.['cabotageRate'], 1) }}%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2>Répartition par type de navire</h2>
+            <canvas #canvasEscType height="260"></canvas>
+          </div>
+          <div class="card">
+            <h2>Escales par port (top 8)</h2>
+            <canvas #canvasEscPort height="260"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Évolution mensuelle des escales (2020–2025)</h2>
+          <canvas #canvasEscTrend height="180"></canvas>
+        </div>
+      }
+
+      <!-- ──────── MARCHANDISES ──────── -->
+      @if (activeSection === 'marchandises') {
+        <div class="kpi-grid">
+          <div class="kpi-card primary">
+            <div class="kpi-icon">⚖️</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Tonnage total</span>
+              <strong class="kpi-value">{{ formatTonnage(marchandises?.kpis?.['totalTonnageKg']) }}</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">📦</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Nombre de colis</span>
+              <strong class="kpi-value">{{ formatNumber(marchandises?.kpis?.['totalColis']) }}</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">📄</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Lignes connaissement</span>
+              <strong class="kpi-value">{{ formatNumber(marchandises?.kpis?.['lignesConnaissement']) }}</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">🏭</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Types de produits</span>
+              <strong class="kpi-value">{{ formatNumber(operations?.kpis?.merchandiseTypes) }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2>Tonnage par opération</h2>
+            <canvas #canvasMarchOp height="250"></canvas>
+          </div>
+          <div class="card">
+            <h2>Répartition Import / Export</h2>
+            <canvas #canvasMarchDonut height="250"></canvas>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2>Top 10 familles de marchandises (NSH)</h2>
+            <canvas #canvasMarchFamille height="300"></canvas>
+          </div>
+          <div class="card">
+            <h2>Mode de conditionnement</h2>
+            <canvas #canvasMarchEmballage height="300"></canvas>
+          </div>
+        </div>
+      }
+
+      <!-- ──────── PRÉDICTION IA ──────── -->
+      @if (activeSection === 'prediction') {
+        <div class="kpi-grid">
+          <div class="kpi-card primary">
+            <div class="kpi-icon">🎯</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Prédiction cargo (prochain mois)</span>
+              <strong class="kpi-value">{{ formatTonnage(best?.predictedNextMonthCargo) }}</strong>
+            </div>
+          </div>
+          <div class="kpi-card primary">
+            <div class="kpi-icon">🚢</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Prédiction escales (prochain mois)</span>
+              <strong class="kpi-value">{{ vesselCallsBest?.predicted_next_vessel_calls | number:'1.0-0' }} escales</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">📈</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Précision cargo (R²)</span>
+              <strong class="kpi-value">{{ best?.cvR2 | number:'1.2-2' }}</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">📊</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Précision escales (R²)</span>
+              <strong class="kpi-value">{{ vesselCallsBest?.cv_r2 | number:'1.2-2' }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2>Historique des escales mensuelles</h2>
+            <canvas #canvasCalls height="220"></canvas>
+          </div>
+          <div class="card">
+            <h2>Historique du cargo mensuel</h2>
+            <canvas #canvasCargo height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2>Saisonnalité mensuelle (2020–2025)</h2>
+            <canvas #canvasSeasonal height="220"></canvas>
+            @if (!eda) { <p class="loading-hint">Chargement...</p> }
+          </div>
+          <div class="card">
+            <h2>Trafic cargo annuel</h2>
+            <canvas #canvasYoY height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2>Cargo — Réel vs Prédit</h2>
+            <canvas #canvasAvpCargo height="220"></canvas>
+            @if (!avp) { <p class="loading-hint">Chargement...</p> }
+          </div>
+          <div class="card">
+            <h2>Escales — Réel vs Prédit</h2>
+            <canvas #canvasAvpCalls height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Variables les plus influentes</h2>
+          <canvas #canvasFeatImportance height="260"></canvas>
+          @if (!featureImportance) { <p class="loading-hint">Chargement...</p> }
+        </div>
+      }
+
+      <!-- ──────── RAPPORTS ──────── -->
+      @if (activeSection === 'rapports') {
+        <div class="two-col">
+          <div class="card">
+            <h2>Exporter les données</h2>
+            <p class="sub-text">Téléchargez les données dans le format de votre choix.</p>
+            <div class="report-actions">
+              <button type="button" class="btn-export" (click)="exportPdf()">📄 Exporter PDF</button>
+              <button type="button" class="btn-export" (click)="exportCsv()">📊 Exporter CSV</button>
+              <button type="button" class="btn-export" (click)="exportJson()">🗂️ Exporter JSON</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2>À propos de la plateforme</h2>
+            <ul class="about-list">
+              <li><strong>Source des données :</strong> SQL Server (Staging_area & Dw_OMMP)</li>
+              <li><strong>Pipeline ETL :</strong> SSIS — Bronze → Silver → Gold</li>
+              <li><strong>Modèles ML :</strong> GBM · Random Forest · Ridge · Ensemble</li>
+              <li><strong>Période d'analyse :</strong> Janvier 2020 – Décembre 2025</li>
+              <li><strong>R² cargo :</strong> 0.711 &nbsp;|&nbsp; <strong>R² escales :</strong> 0.344</li>
+            </ul>
+          </div>
+        </div>
+      }
+
+    </main>
+  </div>
+</div>
