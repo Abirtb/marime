@@ -11,6 +11,8 @@ import {
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Chart, registerables } from 'chart.js';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 import * as L from 'leaflet';
 import { Subscription, forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
@@ -76,6 +78,8 @@ interface EscalesDashboard {
   byPort: Array<Record<string, string | number>>;
   byTypeNavire: Array<Record<string, string | number>>;
   monthly: Array<Record<string, string | number>>;
+  tauxOccupation: Array<{ portName: string; tauxOccupationPct: number; nbPostes: number }>;
+  hubRepartition: { hubCabotage: number; hubInternational: number; totalEscales: number };
 }
 
 interface MarchandisesDashboard {
@@ -89,6 +93,8 @@ interface MarchandisesDashboard {
 interface GeographyDashboard {
   source: string;
   portCongestion: PortCongestion[];
+  trafficByPort: Array<{ portName: string; nbEscales: number; tonnageKg: number }>;
+  trafficByPays: Array<{ pays: string; tonnageKg: number; nbOperations: number }>;
   topPartnerPorts: Array<Record<string, string | number>>;
 }
 
@@ -168,6 +174,12 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   private chartEscPort?: Chart;
   private chartEscTrend?: Chart;
   private chartCongHistory?: Chart;
+  // Objectif 2 — Infrastructures
+  private chartTauxOccupation?: Chart;
+  private chartTrafficByPort?: Chart;
+  // Objectif 4 — Partenaires
+  private chartPays?: Chart;
+  private chartHub?: Chart;
   private mlLoaded = false;
 
   @ViewChild('canvasCalls') canvasCalls?: ElementRef<HTMLCanvasElement>;
@@ -185,6 +197,10 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   @ViewChild('canvasEscPort') canvasEscPort?: ElementRef<HTMLCanvasElement>;
   @ViewChild('canvasEscTrend') canvasEscTrend?: ElementRef<HTMLCanvasElement>;
   @ViewChild('canvasCongHistory') canvasCongHistory?: ElementRef<HTMLCanvasElement>;
+  @ViewChild('canvasTauxOccupation') canvasTauxOccupation?: ElementRef<HTMLCanvasElement>;
+  @ViewChild('canvasTrafficByPort') canvasTrafficByPort?: ElementRef<HTMLCanvasElement>;
+  @ViewChild('canvasPays') canvasPays?: ElementRef<HTMLCanvasElement>;
+  @ViewChild('canvasHub') canvasHub?: ElementRef<HTMLCanvasElement>;
   @ViewChild('tunisiaMap') tunisiaMapEl?: ElementRef<HTMLDivElement>;
 
   private leafletMap?: L.Map;
@@ -219,7 +235,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   selectedCongPort = 'La Goulette';
   summary: Record<string, unknown> | null = null;
   loadError: string | null = null;
-  activeSection: 'accueil' | 'escales' | 'marchandises' | 'prediction' | 'rapports' = 'accueil';
+  activeSection: 'accueil' | 'navires' | 'infrastructures' | 'marchandises' | 'partenaires' | 'prediction' | 'rapports' = 'accueil';
   minMonth = 0;
   maxMonth = 0;
   selectedStartMonth = 0;
@@ -264,8 +280,10 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
         this.initializeFilters();
         setTimeout(() => {
           this.renderCharts();
-          if (this.activeSection === 'marchandises') this.renderMarchandisesCharts();
-          if (this.activeSection === 'escales') this.renderEscalesCharts();
+          if (this.activeSection === 'marchandises')   this.renderMarchandisesCharts();
+          if (this.activeSection === 'navires')         this.renderNaviresCharts();
+          if (this.activeSection === 'infrastructures') this.renderInfraCharts();
+          if (this.activeSection === 'partenaires')     this.renderPartenairesCharts();
         }, 80);
       },
       error: () => {
@@ -280,7 +298,10 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
         if (geography) {
           this.geography = geography;
           this.ports = geography.portCongestion ?? [];
-          if (this.activeSection === 'accueil') setTimeout(() => this.initLeafletMap(), 150);
+          const s = this.activeSection;
+          if (s === 'accueil')        setTimeout(() => this.initLeafletMap(), 150);
+          if (s === 'infrastructures') setTimeout(() => this.renderInfraCharts(), 150);
+          if (s === 'partenaires')    setTimeout(() => this.renderPartenairesCharts(), 150);
         }
       });
 
@@ -312,6 +333,10 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     this.chartEscPort?.destroy();
     this.chartEscTrend?.destroy();
     this.chartCongHistory?.destroy();
+    this.chartTauxOccupation?.destroy();
+    this.chartTrafficByPort?.destroy();
+    this.chartPays?.destroy();
+    this.chartHub?.destroy();
     this.leafletMap?.remove();
   }
 
@@ -378,7 +403,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     setTimeout(() => this.leafletMap?.invalidateSize(), 200);
   }
 
-  switchSection(section: 'accueil' | 'escales' | 'marchandises' | 'prediction' | 'rapports'): void {
+  switchSection(section: typeof this.activeSection): void {
     this.activeSection = section;
     if (section === 'accueil') {
       setTimeout(() => this.initLeafletMap(), 150);
@@ -391,12 +416,10 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
       }, 80);
       if (!this.mlLoaded) this.loadMlData();
     }
-    if (section === 'marchandises') {
-      setTimeout(() => this.renderMarchandisesCharts(), 80);
-    }
-    if (section === 'escales') {
-      setTimeout(() => this.renderEscalesCharts(), 80);
-    }
+    if (section === 'marchandises') setTimeout(() => this.renderMarchandisesCharts(), 80);
+    if (section === 'navires')       setTimeout(() => this.renderNaviresCharts(), 80);
+    if (section === 'infrastructures') setTimeout(() => this.renderInfraCharts(), 80);
+    if (section === 'partenaires')   setTimeout(() => this.renderPartenairesCharts(), 80);
   }
 
   private loadMlData(): void {
@@ -712,7 +735,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     });
   }
 
-  private renderEscalesCharts(): void {
+  private renderNaviresCharts(): void {
     if (!this.escales) return;
     const palette = ['#0b1f4a','#1d4ed8','#047857','#d90012','#d97706','#7c3aed','#0891b2','#be185d','#15803d','#b45309'];
 
@@ -935,6 +958,143 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  // ── Objectif 2 — Infrastructures portuaires ──────────────────────────────
+
+  private renderInfraCharts(): void {
+    const palette = ['#0b1f4a','#1d4ed8','#047857','#d90012','#d97706','#7c3aed','#0891b2'];
+
+    // KPI 5 — Taux d'occupation par port
+    const ctxTaux = this.canvasTauxOccupation?.nativeElement;
+    if (ctxTaux && this.escales?.tauxOccupation?.length) {
+      this.chartTauxOccupation?.destroy();
+      const data = this.escales.tauxOccupation;
+      this.chartTauxOccupation = new Chart(ctxTaux, {
+        type: 'bar',
+        data: {
+          labels: data.map(r => r.portName.replace('PORT DE ', '').replace('PORT DU ', '')),
+          datasets: [{
+            label: 'Taux d\'occupation (%)',
+            data: data.map(r => r.tauxOccupationPct),
+            backgroundColor: data.map((_, i) => palette[i % palette.length]),
+            borderRadius: 6,
+          }],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (c) => ` ${(c.parsed.y as number).toFixed(1)} %` } },
+          },
+          scales: {
+            y: { title: { display: true, text: '%' }, min: 0, max: 100,
+                 ticks: { callback: v => v + '%' } },
+          },
+        },
+      });
+    }
+
+    // KPI 6 — Trafic par port : escales + tonnage
+    const ctxPort = this.canvasTrafficByPort?.nativeElement;
+    if (ctxPort && this.geography?.trafficByPort?.length) {
+      this.chartTrafficByPort?.destroy();
+      const data = this.geography.trafficByPort;
+      this.chartTrafficByPort = new Chart(ctxPort, {
+        type: 'bar',
+        data: {
+          labels: data.map(r => r.portName.replace('PORT DE ', '').replace('PORT DU ', '')),
+          datasets: [
+            {
+              label: 'Escales',
+              data: data.map(r => r.nbEscales),
+              backgroundColor: 'rgba(29,78,216,0.75)',
+              borderRadius: 4,
+              yAxisID: 'y',
+            },
+            {
+              label: 'Tonnage (M kg)',
+              data: data.map(r => +(r.tonnageKg / 1e6).toFixed(1)),
+              backgroundColor: 'rgba(4,120,87,0.75)',
+              borderRadius: 4,
+              yAxisID: 'y2',
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: true, position: 'top' } },
+          scales: {
+            y:  { title: { display: true, text: 'Escales' }, position: 'left', beginAtZero: true },
+            y2: { title: { display: true, text: 'Tonnes (M kg)' }, position: 'right',
+                  beginAtZero: true, grid: { drawOnChartArea: false } },
+          },
+        },
+      });
+    }
+  }
+
+  // ── Objectif 4 — Partenaires commerciaux ─────────────────────────────────
+
+  private renderPartenairesCharts(): void {
+    // KPI 13 — Trafic par pays partenaire
+    const ctxPays = this.canvasPays?.nativeElement;
+    if (ctxPays && this.geography?.trafficByPays?.length) {
+      this.chartPays?.destroy();
+      const data = this.geography.trafficByPays.slice(0, 12);
+      this.chartPays = new Chart(ctxPays, {
+        type: 'bar',
+        data: {
+          labels: data.map(r => r.pays),
+          datasets: [{
+            label: 'Tonnage (M kg)',
+            data: data.map(r => +(r.tonnageKg / 1e6).toFixed(1)),
+            backgroundColor: data.map((_, i) => `hsl(${210 + i * 14}, 62%, ${40 + i * 2}%)`),
+            borderRadius: 5,
+          }],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: { x: { title: { display: true, text: 'Millions de kg' }, beginAtZero: true } },
+        },
+      });
+    }
+
+    // KPI 14 — Répartition hub : cabotage vs international
+    const ctxHub = this.canvasHub?.nativeElement;
+    if (ctxHub && this.escales?.hubRepartition) {
+      this.chartHub?.destroy();
+      const hub = this.escales.hubRepartition;
+      this.chartHub = new Chart(ctxHub, {
+        type: 'doughnut',
+        data: {
+          labels: ['International', 'Cabotage'],
+          datasets: [{
+            data: [hub.hubInternational, hub.hubCabotage],
+            backgroundColor: ['#1d4ed8', '#d97706'],
+            hoverOffset: 14,
+          }],
+        },
+        options: {
+          responsive: true,
+          cutout: '58%',
+          plugins: {
+            legend: { position: 'bottom' },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const total = hub.totalEscales;
+                  const pct = total ? ((ctx.parsed / total) * 100).toFixed(1) : '0';
+                  return ` ${ctx.label}: ${(ctx.parsed as number).toLocaleString('fr-FR')} escales (${pct}%)`;
+                },
+              },
+            },
+          },
+        },
+      });
+    }
+  }
+
   username(): string {
     return this.auth.username() ?? 'user';
   }
@@ -990,15 +1150,13 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   }
 
   applyFilters(): void {
-    if (this.activeSection === 'prediction') {
-      setTimeout(() => this.renderCharts(), 50);
-    } else if (this.activeSection === 'accueil') {
-      setTimeout(() => this.initLeafletMap(), 50);
-    } else if (this.activeSection === 'marchandises') {
-      setTimeout(() => this.renderMarchandisesCharts(), 50);
-    } else if (this.activeSection === 'escales') {
-      setTimeout(() => this.renderEscalesCharts(), 50);
-    }
+    const s = this.activeSection;
+    if (s === 'prediction')      setTimeout(() => this.renderCharts(), 50);
+    else if (s === 'accueil')    setTimeout(() => this.initLeafletMap(), 50);
+    else if (s === 'marchandises')   setTimeout(() => this.renderMarchandisesCharts(), 50);
+    else if (s === 'navires')        setTimeout(() => this.renderNaviresCharts(), 50);
+    else if (s === 'infrastructures') setTimeout(() => this.renderInfraCharts(), 50);
+    else if (s === 'partenaires')    setTimeout(() => this.renderPartenairesCharts(), 50);
   }
 
   resetFilters(): void {
@@ -1012,9 +1170,398 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     this.applyFilters();
   }
 
+  // PDF-safe number formatter — Helvetica cannot render French thin-space (\u202f)
+  private pdfNum(value: unknown, decimals = 0): string {
+    const n = Number(value ?? 0);
+    if (isNaN(n)) return '—';
+    const parts = n.toFixed(decimals).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return decimals > 0 ? parts.join('.') : parts[0];
+  }
+
+  private pdfTonnage(kg: unknown): string {
+    const n = Number(kg ?? 0);
+    if (isNaN(n) || n === 0) return '—';
+    if (n >= 1e12) return (n / 1e12).toFixed(2) + ' Bd kg';
+    if (n >= 1e9)  return (n / 1e9).toFixed(2) + ' Md kg';
+    if (n >= 1e6)  return (n / 1e6).toFixed(1) + ' M kg';
+    return this.pdfNum(n) + ' kg';
+  }
+
   exportPdf(): void {
-    document.title = `Maritime report - months ${this.selectedStartMonth}-${this.selectedEndMonth}`;
-    window.print();
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const margin = 14;
+    const col1 = margin;
+    const col2 = pageW / 2 + 4;
+    const colW = pageW / 2 - margin - 4;
+    let y = 0;
+
+    const navy = [11, 31, 74] as [number, number, number];
+    const blue = [29, 78, 216] as [number, number, number];
+    const red  = [217, 0, 18] as [number, number, number];
+    const gray = [100, 116, 139] as [number, number, number];
+    const lightBg = [248, 250, 252] as [number, number, number];
+
+    const addHeader = (pageNum: number) => {
+      doc.setFillColor(...navy);
+      doc.rect(0, 0, pageW, 18, 'F');
+      doc.setFillColor(...red);
+      doc.rect(0, 18, pageW, 2, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(11);
+      doc.setFont('helvetica', 'bold');
+      doc.text('OMMP — Plateforme Décisionnelle Maritime', margin, 11);
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'normal');
+      doc.text(`Rapport Analytique — ${new Date().toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}`, pageW - margin, 11, { align: 'right' });
+      doc.setTextColor(...gray);
+      doc.setFontSize(7);
+      doc.text(`Page ${pageNum}`, pageW - margin, pageH - 6, { align: 'right' });
+      doc.text('Confidentiel — Usage interne', margin, pageH - 6);
+    };
+
+    const sectionTitle = (title: string, curY: number): number => {
+      if (curY > pageH - 40) { doc.addPage(); addHeader(doc.getNumberOfPages()); curY = 26; }
+      doc.setFillColor(...navy);
+      doc.roundedRect(margin, curY, pageW - margin * 2, 8, 2, 2, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'bold');
+      doc.text(title.toUpperCase(), margin + 4, curY + 5.5);
+      doc.setTextColor(30, 30, 30);
+      return curY + 12;
+    };
+
+    const kpiBox = (label: string, value: string, x: number, curY: number, w: number, accent?: [number,number,number]): number => {
+      doc.setFillColor(...lightBg);
+      doc.roundedRect(x, curY, w, 16, 2, 2, 'F');
+      doc.setDrawColor(...(accent ?? blue));
+      doc.setLineWidth(0.5);
+      doc.roundedRect(x, curY, w, 16, 2, 2, 'S');
+      doc.setFillColor(...(accent ?? blue));
+      doc.roundedRect(x, curY, 2, 16, 1, 1, 'F');
+      doc.setTextColor(...gray);
+      doc.setFontSize(7);
+      doc.setFont('helvetica', 'normal');
+      doc.text(label, x + 5, curY + 5.5);
+      doc.setTextColor(...navy);
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'bold');
+      doc.text(value, x + 5, curY + 13);
+      return curY + 18;
+    };
+
+    // ── PAGE 1 : Cover ─────────────────────────────────────────────────────
+    doc.setFillColor(...navy);
+    doc.rect(0, 0, pageW, 80, 'F');
+    doc.setFillColor(...red);
+    doc.rect(0, 80, pageW, 3, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(22);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Rapport Analytique', pageW / 2, 38, { align: 'center' });
+    doc.setFontSize(13);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Trafic Maritime Tunisien', pageW / 2, 50, { align: 'center' });
+    doc.setFontSize(9);
+    doc.setTextColor(180, 200, 240);
+    doc.text('Office de la Marine Marchande et des Ports (OMMP)', pageW / 2, 62, { align: 'center' });
+
+    y = 96;
+    doc.setTextColor(...navy);
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Informations du rapport', margin, y); y += 6;
+
+    const infoRows = [
+      ['Source des données', 'SQL Server — dw_OMMP_OP (schéma en étoile)'],
+      ['Pipeline ETL', 'Bronze -> Silver -> Gold'],
+      ['Période d\'analyse', 'Janvier 2020 – Décembre 2025'],
+      ['Modèles ML', 'Random Forest, GBM, XGBoost, Ensemble'],
+      ['Date de génération', new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })],
+    ];
+    autoTable(doc, {
+      startY: y,
+      head: [],
+      body: infoRows,
+      margin: { left: margin, right: margin },
+      styles: { fontSize: 9, cellPadding: 3 },
+      columnStyles: { 0: { fontStyle: 'bold', textColor: navy, cellWidth: 55 }, 1: { textColor: [40, 40, 40] } },
+      theme: 'plain',
+      alternateRowStyles: { fillColor: lightBg },
+    });
+    y = (doc as any).lastAutoTable.finalY + 14;
+
+    // Global KPIs summary boxes
+    const ov = this.summary as any ?? {};
+    const totalEsc = this.escales?.kpis?.['totalEscales'] ?? ov['totalEscales'] ?? 0;
+    const totalTon = this.marchandises?.kpis?.['totalTonnageKg'] ?? 0;
+    const avgDur   = this.escales?.kpis?.['avgEscaleHours'] ?? 0;
+    const avgWait  = this.escales?.kpis?.['avgWaitingHours'] ?? 0;
+
+    doc.setTextColor(...navy);
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Indicateurs clés globaux', margin, y); y += 6;
+
+    const bw = (pageW - margin * 2 - 9) / 4;
+    kpiBox('Escales totales', this.pdfNum(totalEsc), margin, y, bw, navy);
+    kpiBox('Tonnage total', this.pdfTonnage(totalTon), margin + bw + 3, y, bw, blue);
+    kpiBox('Duree moy. escale', `${Number(avgDur).toFixed(1)} h`, margin + (bw + 3) * 2, y, bw, [4,120,87]);
+    kpiBox('Attente moy. rade', `${Number(avgWait).toFixed(1)} h`, margin + (bw + 3) * 3, y, bw, red);
+    y += 22;
+
+    // ── PAGE 2 : Objectif 1 — Navires ──────────────────────────────────────
+    doc.addPage();
+    addHeader(2);
+    y = 26;
+    y = sectionTitle('Objectif 1 — Trafic des navires', y);
+
+    const escKpis = [
+      ['ICP 1 — Total escales', this.pdfNum(this.escales?.kpis?.['totalEscales'])],
+      ['ICP 2 — Duree moy. escale (h)', Number(this.escales?.kpis?.['avgEscaleHours'] ?? 0).toFixed(1)],
+      ['ICP 3 — Attente moy. rade (h)', Number(this.escales?.kpis?.['avgWaitingHours'] ?? 0).toFixed(1)],
+      ['ICP 4 — Taux cabotage (%)', Number(this.escales?.kpis?.['cabotageRate'] ?? 0).toFixed(1) + ' %'],
+    ];
+    autoTable(doc, {
+      startY: y, head: [['Indicateur', 'Valeur']], body: escKpis,
+      margin: { left: margin, right: margin },
+      styles: { fontSize: 9, cellPadding: 3 },
+      headStyles: { fillColor: navy, textColor: 255, fontStyle: 'bold' },
+      alternateRowStyles: { fillColor: lightBg }, theme: 'grid',
+    });
+    y = (doc as any).lastAutoTable.finalY + 10;
+
+    if (this.escales?.byPort?.length) {
+      y = sectionTitle('Escales par port', y);
+      autoTable(doc, {
+        startY: y,
+        head: [['Port', 'Nb Escales', 'Durée moy (h)']],
+        body: this.escales.byPort.map((r: any) => [r.portName ?? '', this.pdfNum(r.escales ?? 0), '—']),
+        margin: { left: margin, right: margin },
+        styles: { fontSize: 8.5, cellPadding: 3 },
+        headStyles: { fillColor: blue, textColor: 255 },
+        alternateRowStyles: { fillColor: lightBg }, theme: 'grid',
+      });
+      y = (doc as any).lastAutoTable.finalY + 10;
+    }
+
+    if (this.escales?.byTypeNavire?.length) {
+      y = sectionTitle('Répartition par type de navire', y);
+      autoTable(doc, {
+        startY: y,
+        head: [['Type de navire', 'Nb Escales']],
+        body: this.escales.byTypeNavire.map((r: any) => [r.typeNavire ?? '', this.pdfNum(r.escales ?? 0)]),
+        margin: { left: margin, right: margin },
+        styles: { fontSize: 8.5, cellPadding: 3 },
+        headStyles: { fillColor: blue, textColor: 255 },
+        alternateRowStyles: { fillColor: lightBg }, theme: 'grid',
+      });
+      y = (doc as any).lastAutoTable.finalY + 10;
+    }
+
+    // ── PAGE 3 : Objectif 2 — Infrastructures ──────────────────────────────
+    doc.addPage();
+    addHeader(3);
+    y = 26;
+    y = sectionTitle('Objectif 2 — Infrastructures portuaires', y);
+
+    if (this.escales?.tauxOccupation?.length) {
+      autoTable(doc, {
+        startY: y,
+        head: [['Port', 'Taux d\'occupation (%)', 'Nb postes']],
+        body: this.escales.tauxOccupation.map(r => [
+          r.portName.replace('PORT DE ', '').replace('PORT DU ', ''),
+          r.tauxOccupationPct.toFixed(1) + ' %',
+          r.nbPostes,
+        ]),
+        margin: { left: margin, right: margin },
+        styles: { fontSize: 9, cellPadding: 3 },
+        headStyles: { fillColor: navy, textColor: 255, fontStyle: 'bold' },
+        columnStyles: { 1: { halign: 'center' }, 2: { halign: 'center' } },
+        alternateRowStyles: { fillColor: lightBg }, theme: 'grid',
+      });
+      y = (doc as any).lastAutoTable.finalY + 10;
+    }
+
+    if (this.geography?.trafficByPort?.length) {
+      y = sectionTitle('ICP 6 — Trafic par port : escales et tonnage', y);
+      autoTable(doc, {
+        startY: y,
+        head: [['Port', 'Nb Escales', 'Tonnage (t)']],
+        body: this.geography.trafficByPort.map(r => [
+          r.portName.replace('PORT DE ', '').replace('PORT DU ', ''),
+          this.pdfNum(r.nbEscales),
+          this.pdfTonnage(r.tonnageKg),
+        ]),
+        margin: { left: margin, right: margin },
+        styles: { fontSize: 9, cellPadding: 3 },
+        headStyles: { fillColor: blue, textColor: 255 },
+        columnStyles: { 1: { halign: 'center' }, 2: { halign: 'right' } },
+        alternateRowStyles: { fillColor: lightBg }, theme: 'grid',
+      });
+      y = (doc as any).lastAutoTable.finalY + 10;
+    }
+
+    // ── PAGE 4 : Objectif 3 — Marchandises ─────────────────────────────────
+    doc.addPage();
+    addHeader(4);
+    y = 26;
+    y = sectionTitle('Objectif 3 — Trafic des marchandises', y);
+
+    const marcKpiRows = [
+      ['ICP 9 — Tonnage total', this.pdfTonnage(this.marchandises?.kpis?.['totalTonnageKg'])],
+      ['ICP 10 — Nombre de colis', this.pdfNum(this.marchandises?.kpis?.['totalColis'])],
+      ['Lignes de connaissement', this.pdfNum(this.marchandises?.kpis?.['lignesConnaissement'])],
+      ['ICP 12 — Duree moy. manutention (j)', Number(this.marchandises?.kpis?.['avgManutentionJours'] ?? 0).toFixed(1)],
+    ];
+    autoTable(doc, {
+      startY: y, head: [['Indicateur', 'Valeur']], body: marcKpiRows,
+      margin: { left: margin, right: margin },
+      styles: { fontSize: 9, cellPadding: 3 },
+      headStyles: { fillColor: navy, textColor: 255, fontStyle: 'bold' },
+      alternateRowStyles: { fillColor: lightBg }, theme: 'grid',
+    });
+    y = (doc as any).lastAutoTable.finalY + 10;
+
+    if (this.marchandises?.topFamilles?.length) {
+      y = sectionTitle('ICP 11 — Trafic par famille de marchandise (NSH)', y);
+      autoTable(doc, {
+        startY: y,
+        head: [['Famille NSH', 'Tonnage (kg)', 'Nb opérations']],
+        body: this.marchandises.topFamilles.slice(0, 12).map((r: any) => [
+          r.famille ?? '',
+          this.pdfTonnage(r.tonnageKg ?? 0),
+          this.pdfNum(r.lignes ?? 0),
+        ]),
+        margin: { left: margin, right: margin },
+        styles: { fontSize: 8, cellPadding: 2.5 },
+        headStyles: { fillColor: blue, textColor: 255 },
+        alternateRowStyles: { fillColor: lightBg }, theme: 'grid',
+      });
+      y = (doc as any).lastAutoTable.finalY + 10;
+    }
+
+    // ── PAGE 5 : Objectif 4 — Partenaires ──────────────────────────────────
+    doc.addPage();
+    addHeader(5);
+    y = 26;
+    y = sectionTitle('Objectif 4 — Partenaires commerciaux', y);
+
+    if (this.geography?.trafficByPays?.length) {
+      autoTable(doc, {
+        startY: y,
+        head: [['Pays partenaire', 'Tonnage (t)', 'Nb opérations']],
+        body: this.geography.trafficByPays.map(r => [
+          r.pays,
+          this.pdfTonnage(r.tonnageKg),
+          this.pdfNum(r.nbOperations),
+        ]),
+        margin: { left: margin, right: margin },
+        styles: { fontSize: 8.5, cellPadding: 3 },
+        headStyles: { fillColor: navy, textColor: 255, fontStyle: 'bold' },
+        columnStyles: { 1: { halign: 'right' }, 2: { halign: 'center' } },
+        alternateRowStyles: { fillColor: lightBg }, theme: 'grid',
+      });
+      y = (doc as any).lastAutoTable.finalY + 10;
+    }
+
+    if (this.escales?.hubRepartition) {
+      const hub = this.escales.hubRepartition;
+      y = sectionTitle('ICP 14 — Répartition hub : cabotage vs international', y);
+      const total = hub.totalEscales || 1;
+      autoTable(doc, {
+        startY: y,
+        head: [['Catégorie', 'Nb Escales', 'Part (%)']],
+        body: [
+          ['International', this.pdfNum(hub.hubInternational), ((hub.hubInternational / total) * 100).toFixed(1) + ' %'],
+          ['Cabotage', this.pdfNum(hub.hubCabotage), ((hub.hubCabotage / total) * 100).toFixed(1) + ' %'],
+          ['Total', this.pdfNum(hub.totalEscales), '100 %'],
+        ],
+        margin: { left: margin, right: margin },
+        styles: { fontSize: 9, cellPadding: 3 },
+        headStyles: { fillColor: blue, textColor: 255 },
+        columnStyles: { 1: { halign: 'center' }, 2: { halign: 'center' } },
+        alternateRowStyles: { fillColor: lightBg }, theme: 'grid',
+      });
+      y = (doc as any).lastAutoTable.finalY + 10;
+    }
+
+    // ── PAGE 6 : Prédiction IA ──────────────────────────────────────────────
+    doc.addPage();
+    addHeader(6);
+    y = 26;
+    y = sectionTitle('Prédiction IA — Résultats des modèles', y);
+
+    if (this.best) {
+      const mlRows = [
+        ['Cible cargo', 'Cargo throughput index (prochaine période)'],
+        ['Meilleur modèle cargo', this.best.model ?? '—'],
+        ['R² cargo (holdout)', Number(this.best.r2 ?? 0).toFixed(3)],
+        ['MAE cargo', Number(this.best.mae ?? 0).toFixed(3)],
+        ['RMSE cargo', Number(this.best.rmse ?? 0).toFixed(3)],
+      ];
+      autoTable(doc, {
+        startY: y, head: [['Métrique', 'Valeur']], body: mlRows,
+        margin: { left: margin, right: col2 - 4 },
+        styles: { fontSize: 9, cellPadding: 3 },
+        headStyles: { fillColor: navy, textColor: 255 },
+        alternateRowStyles: { fillColor: lightBg }, theme: 'grid',
+        tableWidth: colW,
+      });
+
+      if (this.vesselCallsBest) {
+        const callsRows = [
+          ['Cible escales', 'Nombre d\'escales (prochaine période)'],
+          ['Meilleur modèle', this.vesselCallsBest.model ?? '—'],
+          ['R² escales (holdout)', Number(this.vesselCallsBest.r2 ?? 0).toFixed(3)],
+          ['RMSE', Number(this.vesselCallsBest.rmse ?? 0).toFixed(3)],
+          ['Bat le modèle naif', this.vesselCallsBest.beats_naive ? 'Oui' : 'Non'],
+        ];
+        autoTable(doc, {
+          startY: y, head: [['Métrique', 'Valeur']], body: callsRows,
+          margin: { left: col2, right: margin },
+          styles: { fontSize: 9, cellPadding: 3 },
+          headStyles: { fillColor: blue, textColor: 255 },
+          alternateRowStyles: { fillColor: lightBg }, theme: 'grid',
+          tableWidth: colW,
+        });
+      }
+      y = (doc as any).lastAutoTable.finalY + 10;
+    }
+
+    if (this.congestionPredictions?.length) {
+      y = sectionTitle('Prédiction de congestion par port', y);
+      autoTable(doc, {
+        startY: y,
+        head: [['Port', 'Taux congestion prédit (%)', 'Niveau', 'Tendance']],
+        body: this.congestionPredictions.map(c => [
+          c.portName,
+          Number(c.predictedNext ?? 0).toFixed(1) + ' %',
+          c.predictedNext >= 70 ? 'Élevé' : c.predictedNext >= 40 ? 'Moyen' : 'Faible',
+          c.trend ?? '—',
+        ]),
+        margin: { left: margin, right: margin },
+        styles: { fontSize: 8.5, cellPadding: 3 },
+        headStyles: { fillColor: navy, textColor: 255 },
+        columnStyles: { 1: { halign: 'center' }, 2: { halign: 'center' }, 3: { halign: 'center' } },
+        alternateRowStyles: { fillColor: lightBg }, theme: 'grid',
+      });
+      y = (doc as any).lastAutoTable.finalY + 10;
+    }
+
+    // ── Add header on page 1 last (cover doesn't get standard header) ───────
+    // Add page numbers on all pages
+    const totalPages = doc.getNumberOfPages();
+    for (let i = 2; i <= totalPages; i++) {
+      doc.setPage(i);
+      addHeader(i);
+    }
+
+    const fileName = `rapport_maritime_${new Date().toISOString().slice(0, 10)}.pdf`;
+    doc.save(fileName);
   }
 
   private initializeFilters(): void {
@@ -1095,7 +1642,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   }
 
   private csvRowsForSection(): Array<Record<string, unknown>> {
-    if (this.activeSection === 'escales') {
+    if (this.activeSection === 'navires') {
       return this.filteredTypeNavires();
     }
     if (this.activeSection === 'marchandises') {

@@ -146,6 +146,8 @@ def load_and_engineer() -> pd.DataFrame:
     df["calls_momentum"] = df["lag1_calls"] - df["lag2_calls"]
 
     # ── Targets ───────────────────────────────────────────────────────────────
+    if "target_next_month_cargo" not in df.columns or df["target_next_month_cargo"].isna().all():
+        df["target_next_month_cargo"] = df["cargo_throughput_index"].shift(-1)
     if "target_next_vessel_calls" not in df.columns or df["target_next_vessel_calls"].isna().all():
         df["target_next_vessel_calls"] = df["vessel_calls"].shift(-1)
 
@@ -235,30 +237,31 @@ def compute_eda(df: pd.DataFrame) -> dict:
 
 def build_models() -> dict:
     models: dict = {
-        "Ridge":    make_pipeline(StandardScaler(), Ridge(alpha=10.0)),
+        "Ridge":    make_pipeline(StandardScaler(), Ridge(alpha=5.0)),
         "RF":       RandomForestRegressor(
-                        n_estimators=300, max_depth=6, min_samples_leaf=3,
-                        max_features=0.6, random_state=42),
+                        n_estimators=500, max_depth=8, min_samples_leaf=2,
+                        max_features=0.7, random_state=42),
         "GBM":      GradientBoostingRegressor(
-                        n_estimators=300, max_depth=3, learning_rate=0.05,
-                        subsample=0.8, min_samples_leaf=3, random_state=42),
+                        n_estimators=500, max_depth=4, learning_rate=0.03,
+                        subsample=0.8, min_samples_leaf=2,
+                        max_features=0.7, random_state=42),
         "Ensemble": VotingRegressor([
-                        ("ridge", make_pipeline(StandardScaler(), Ridge(alpha=10.0))),
+                        ("ridge", make_pipeline(StandardScaler(), Ridge(alpha=5.0))),
                         ("rf",    RandomForestRegressor(
-                                      n_estimators=300, max_depth=6,
-                                      min_samples_leaf=3, max_features=0.6,
+                                      n_estimators=500, max_depth=8,
+                                      min_samples_leaf=2, max_features=0.7,
                                       random_state=42)),
                         ("gbm",   GradientBoostingRegressor(
-                                      n_estimators=200, max_depth=3,
-                                      learning_rate=0.05, subsample=0.8,
-                                      random_state=42)),
-                    ], weights=[1, 2, 2]),
+                                      n_estimators=400, max_depth=4,
+                                      learning_rate=0.03, subsample=0.8,
+                                      min_samples_leaf=2, random_state=42)),
+                    ], weights=[1, 2, 3]),
     }
     if HAS_XGB:
         models["XGBoost"] = XGBRegressor(
-            n_estimators=300, max_depth=4, learning_rate=0.05,
-            subsample=0.8, colsample_bytree=0.7,
-            random_state=42, verbosity=0)
+            n_estimators=500, max_depth=5, learning_rate=0.03,
+            subsample=0.8, colsample_bytree=0.8,
+            min_child_weight=2, random_state=42, verbosity=0)
     return models
 
 
@@ -288,13 +291,14 @@ def run_target(
 
     n        = len(X)
     print(f"  [{label}] total rows after dropna: {n}")
-    n_test   = min(max(6, int(n * 0.15)), n - 8)    # ensure ≥8 training rows
-    n_test   = max(2, n_test)                        # need ≥2 for naive comparison
+    # Use last 24 months as holdout (2 full years), train on the rest
+    n_test   = min(24, max(12, int(n * 0.13)))
+    n_test   = max(2, min(n_test, n - 30))           # keep ≥30 training rows
     X_tr, X_te = X[:-n_test], X[-n_test:]
     y_tr, y_te = y[:-n_test], y[-n_test:]
     y_raw_te   = y_raw[-n_test:]
 
-    n_splits = max(2, min(6, len(X_tr) // 4))
+    n_splits = max(3, min(8, len(X_tr) // 15))
     tscv  = TimeSeriesSplit(n_splits=n_splits)
     # Naive RMSE computed on same CV folds (predict = last training value)
     naive_cv_rmses = []
@@ -386,8 +390,9 @@ def run_target(
     elif hasattr(raw_model, "estimators_"):
         # VotingRegressor — average importances from tree sub-estimators
         imps = []
-        for _, est in raw_model.estimators_:
-            sub_est = est[-1] if hasattr(est, "__len__") else est
+        for est_item in raw_model.estimators_:
+            est = est_item[1] if isinstance(est_item, tuple) and len(est_item) == 2 else est_item
+            sub_est = est[-1] if hasattr(est, "__len__") and not hasattr(est, "feature_importances_") else est
             if hasattr(sub_est, "feature_importances_"):
                 imps.append(sub_est.feature_importances_)
         if imps:

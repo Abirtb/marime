@@ -117,6 +117,23 @@
 }
 .nav-icon { font-size: 1rem; width: 20px; text-align: center; flex-shrink: 0; }
 
+/* Multi-line nav items (with small sub-label) */
+.nav-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.2;
+}
+.nav-text small {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+  line-height: 1;
+}
+.sidebar-nav li.active .nav-text small { color: rgba(255,255,255,0.6); }
+
 /* Filters */
 .sidebar-filters {
   padding: 0.75rem 0 0.5rem;
@@ -358,6 +375,12 @@
   font-size: 1.45rem; font-weight: 800;
   letter-spacing: -0.03em; line-height: 1.1; color: var(--text);
 }
+.kpi-sub {
+  font-size: 0.72rem; color: var(--muted); font-weight: 500; margin-top: 2px;
+}
+.kpi-value.high   { color: var(--danger); }
+.kpi-value.medium { color: var(--warning); }
+.kpi-value.low    { color: var(--success); }
 
 /* ── Port list / bar ────────────────────────────────────────── */
 .port-list { display: flex; flex-direction: column; gap: 0.65rem; }

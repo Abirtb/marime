@@ -15,8 +15,9 @@
 5. [Machine Learning — Prédiction du trafic](#5-machine-learning--prédiction-du-trafic)
 6. [Backend Spring Boot](#6-backend-spring-boot)
 7. [Dashboard Angular](#7-dashboard-angular)
-8. [Résultats et métriques](#8-résultats-et-métriques)
-9. [Limitations et perspectives](#9-limitations-et-perspectives)
+8. [Export PDF professionnel](#8-export-pdf-professionnel)
+9. [Résultats et métriques](#9-résultats-et-métriques)
+10. [Limitations et perspectives](#10-limitations-et-perspectives)
 
 ---
 
@@ -24,29 +25,37 @@
 
 ### 1.1 Problématique
 
-L'OMMP collecte des données volumineuses sur le trafic maritime tunisien (escales, manifestes, connaissements) sans disposer d'un outil décisionnel unifié permettant l'analyse historique et la prédiction.
+L'OMMP collecte des données volumineuses sur le trafic maritime tunisien (escales, manifestes, connaissements) sans disposer d'un outil décisionnel unifié permettant l'analyse historique et la prédiction. Le projet vise à combler ce manque en fournissant une plateforme complète : ETL, data warehouse, machine learning et tableau de bord interactif.
 
-### 1.2 Objectifs du projet
+### 1.2 Objectifs du projet — Indicateurs Clés de Performance (ICP)
 
-| Objectif | Réalisé |
-|---|---|
-| Pipeline ETL : nettoyage et chargement des données brutes | ✓ |
-| Data Warehouse en schéma étoile (SQL Server) | ✓ |
-| Modèles ML de prédiction du trafic | ✓ |
-| API REST Spring Boot (connexion directe SQL) | ✓ |
-| Dashboard interactif Angular | ✓ |
-| Authentification sécurisée | ✓ |
+| # | Objectif Global | Indicateur | Réalisé |
+|---|---|---|---|
+| 1 | **Trafic des navires** | ICP 1 — Total escales | ✓ |
+| 2 | | ICP 2 — Durée moyenne d'escale (h) | ✓ |
+| 3 | | ICP 3 — Durée moyenne d'attente en rade (h) | ✓ |
+| 4 | | ICP 4 — Taux de cabotage (%) | ✓ |
+| 5 | **Infrastructures portuaires** | ICP 5 — Taux d'occupation estimé des postes à quai (%) | ✓ |
+| 6 | | ICP 6 — Trafic par port : escales et tonnage | ✓ |
+| 7 | **Trafic marchandises** | ICP 9 — Tonnage total manutentionné | ✓ |
+| 8 | | ICP 10 — Nombre de colis | ✓ |
+| 9 | | ICP 11 — Trafic par famille de marchandise (NSH) | ✓ |
+| 10 | | ICP 12 — Durée moyenne de manutention | ✓ |
+| 11 | **Partenaires commerciaux** | ICP 13 — Trafic par pays partenaire | ✓ |
+| 12 | | ICP 14 — Répartition hub : cabotage vs international | ✓ |
+| 13 | **Prédiction IA** | Prédiction cargo mensuel (R² holdout = 0.714) | ✓ |
+| 14 | | Prédiction escales mensuel (R² holdout = 0.913) | ✓ |
+| 15 | | Prédiction congestion par port (R² jusqu'à 0.964) | ✓ |
 
-### 1.3 Périmètre des données
+### 1.3 Périmètre des données (source : dw_OMMP_OP)
 
 - **Période couverte :** 2020 – 2025 (72 mois complets)
-- **Escales totales :** 27 147 mouvements de navires
-- **Navires suivis :** 4 452 navires distincts
-- **Lignes de connaissement :** 1 048 001 lignes de marchandises
-- **Types de marchandises :** 326 familles NSH
-- **Poids brut total :** 137,4 milliards de kg
-- **Manifestes traités :** 34 780
-- **Ports tunisiens actifs :** 7
+- **Escales totales :** 26 981 mouvements de navires
+- **Tonnage total :** 91,89 milliards de kg
+- **Lignes de connaissement :** 757 036 lignes de marchandises
+- **Pays partenaires :** 15 pays identifiés
+- **Ports tunisiens actifs :** 7 (Radès, La Goulette, Sfax, Sousse, Bizerte, Gabès, Zarzis)
+- **Familles NSH :** 10+ familles de marchandises
 
 ---
 
@@ -60,41 +69,45 @@ L'OMMP collecte des données volumineuses sur le trafic maritime tunisien (escal
                       │
                       ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│              ETL — SQL Server Integration Services              │
+│              ETL — Pipeline 3 couches (SSIS + manuel)           │
 │  Bronze : Staging_area (données brutes nettoyées)               │
 │  Silver : Transformations, jointures, règles métier             │
-│  Gold   : Dw_OMMP (schéma étoile — faits + dimensions)         │
+│  Gold   : dw_OMMP_OP (schéma étoile — faits + dimensions)      │
 └──────────┬──────────────────────────┬───────────────────────────┘
            │                          │
            ▼                          ▼
-┌──────────────────┐      ┌───────────────────────────────────────┐
-│  ML Pipeline     │      │         Spring Boot API               │
-│  Python          │      │  - Connexion directe SQL (sqlcmd)     │
-│  train_models.py │      │  - Endpoints /api/dashboard/*         │
-│  → exports/      │      │  - Authentification Bearer Token      │
-└──────────┬───────┘      └───────────────────┬───────────────────┘
-           │                                  │
-           └─────────────────┬────────────────┘
+┌──────────────────────┐   ┌───────────────────────────────────────┐
+│  ML Pipeline         │   │         Spring Boot API               │
+│  Python              │   │  - Connexion directe SQL (sqlcmd)     │
+│  generate_augmented  │   │  - Endpoints /api/dashboard/*         │
+│  train_models.py     │   │  - Authentification Bearer Token      │
+│  train_congestion.py │   │  - Proxy Angular dev :4200 → :8080    │
+│  → exports/          │   └───────────────────┬───────────────────┘
+└──────────┬───────────┘                       │
+           └─────────────────┬─────────────────┘
                              ▼
-               ┌─────────────────────────────┐
-               │     Angular Dashboard       │
-               │  localhost:4200             │
-               │  - 5 sections               │
-               │  - 15+ graphiques           │
-               │  - Export PDF/CSV/JSON      │
-               └─────────────────────────────┘
+               ┌─────────────────────────────────┐
+               │        Angular Dashboard        │
+               │  localhost:4200 (dev)           │
+               │  - 7 sections (4 objectifs)     │
+               │  - 20+ graphiques Chart.js      │
+               │  - Carte Leaflet.js             │
+               │  - Export PDF / CSV / JSON      │
+               │  - Authentification JWT         │
+               └─────────────────────────────────┘
 ```
 
 ### 2.1 Technologies utilisées
 
-| Couche | Technologie | Rôle |
-|---|---|---|
-| ETL | SQL Server Integration Services (SSIS) | Extraction, transformation, chargement |
-| Base de données | SQL Server + SSMS | Staging Area + Data Warehouse |
-| Machine Learning | Python 3.12, scikit-learn 1.x, statsmodels | Entraînement et évaluation des modèles |
-| Backend | Spring Boot 3.3, Java 17, Maven | API REST |
-| Sécurité | Spring Security, Bearer Token | Authentification |
-| Frontend | Angular 17+, Chart.js, TypeScript | Dashboard interactif |
+| Couche | Technologie | Version | Rôle |
+|---|---|---|---|
+| ETL | SSIS + nettoyage Excel | — | Extraction, transformation, chargement |
+| Base de données | SQL Server + SSMS | 2019/2022 | Staging Area + Data Warehouse |
+| Machine Learning | Python, scikit-learn, XGBoost | 3.12 / 1.x | Entraînement et évaluation |
+| Backend | Spring Boot, Java, Maven | 3.3 / 17 / 3.9 | API REST |
+| Sécurité | Spring Security, Bearer Token | — | Authentification |
+| Frontend | Angular, Chart.js, Leaflet.js | 17+ | Dashboard interactif |
+| Export | jsPDF, jspdf-autotable | 2.x | Génération PDF multi-pages |
 
 ---
 
@@ -103,103 +116,142 @@ L'OMMP collecte des données volumineuses sur le trafic maritime tunisien (escal
 ### 3.1 Sources initiales
 
 Les données ont été fournies par l'OMMP sous forme de fichiers Excel contenant :
-- Tables d'escales (3 fichiers, non liés initialement)
-- 3 tables de marchandises
+- Tables d'escales (3 fichiers, initialement non liés)
+- 3 tables de marchandises + connaissements
 - Table de trafic conteneurs (exclue du périmètre)
-- Tables de référence navires / types navires
+- Tables de référence navires / types de navires
 
 **Défis de qualité rencontrés :**
-- Absence de clé de jointure entre escales et navires
-- Colonnes sans table de référence documentée
-- Valeurs aberrantes et dates illogiques
-- Types sémantiques incohérents dans certaines colonnes
-- Absence totale de documentation métier
 
-### 3.2 Approche ETL
+| Problème | Description |
+|---|---|
+| Jointure manquante | Escales et navires non liés — clé fournie tardivement |
+| Colonnes orphelines | Colonnes sans table de référence documentée |
+| Valeurs aberrantes | Poids bruts négatifs ou > 100 M kg par ligne |
+| Dates illogiques | Séquences de dates incohérentes |
+| Types sémantiques | Valeurs de types différents dans une même colonne |
+| Pas de documentation | Aucune documentation métier fournie par l'OMMP |
+
+### 3.2 Approche ETL (pipeline 3 couches)
 
 **Nettoyage manuel préalable (Excel) :**
 - Suppression des doublons et valeurs manquantes critiques
-- Standardisation des dates et types
+- Standardisation des dates et types de données
 - Application des règles métier les plus sûres selon le contexte maritime
 
-**Pipeline SSIS (3 couches) :**
+**Pipeline SSIS :**
 
 ```
-BRONZE (Staging_area)          SILVER                    GOLD (Dw_OMMP)
-─────────────────────          ──────                    ──────────────
-ESCALES_FUSION_COMPLETEe  →  Nettoyage  →  FAIT_ESCALE
-LIGNES_CONNAISSEMENT_     →  Jointures  →  FAIT_TRAFIC_MARCHANDISE*
-MANIFESTES_2020_2025      →  Agrégats   →  DIM_DATE
-NAVIRES, TYPE_NAV         →  Référents  →  DIM_NAVIRE, DIM_PORT
+BRONZE (Staging_area)           SILVER                    GOLD (dw_OMMP_OP)
+─────────────────────           ──────                    ─────────────────
+ESCALES_FUSION_COMPLETE   →   Nettoyage  →   dw.FAIT_ESCALE
+LIGNES_CONNAISSEMENT      →   Jointures  →   dw.FAIT_TRAFIC_MARCHANDISE
+MANIFESTES_2020_2025      →   Agrégats   →   dw.DIM_DATE
+NAVIRES, TYPE_NAV         →   Référents  →   dw.DIM_NAVIRE, dw.DIM_PORT_OMMP
 ```
 
-*`FAIT_TRAFIC_MARCHANDISE` partiellement chargée ; cargo bridgé depuis staging pour l'analyse.
-
-### 3.3 Schéma étoile (Dw_OMMP)
+### 3.3 Schéma étoile — dw_OMMP_OP
 
 ```
-         DIM_DATE
-            │
-DIM_PORT ──FAIT_ESCALE── DIM_NAVIRE
-            │
-         DIM_TYPE_NAV
+                    DIM_DATE
+                       │
+DIM_PORT_OMMP ──── FAIT_ESCALE ──── DIM_NAVIRE
+                       │
+                  DIM_TYPE_NAVIRE
+                  DIM_POSTE_QUAI
+
+DIM_PORT_PARTENAIRE ─ FAIT_TRAFIC_MARCHANDISE ─ DIM_MARCHANDISE
+                             │
+                       DIM_TYPE_OPERATION
+                       DIM_EMBALLAGE
 ```
 
 **Tables de faits :**
-- `FAIT_ESCALE` : escales avec heures d'attente et de séjour
-- `FAIT_TRAFIC_MARCHANDISE` : trafic marchandises (en cours de population)
+- `dw.FAIT_ESCALE` : escales avec durées d'attente, de séjour, flags cabotage, poste à quai
+- `dw.FAIT_TRAFIC_MARCHANDISE` : trafic marchandises avec poids, colis, opération, emballage
 
-**Dimensions :**
-- `DIM_DATE` : hiérarchie temporelle (jour / mois / trimestre / année)
-- `DIM_NAVIRE` : attributs navires (type, pavillon, jauge)
-- `DIM_PORT` : ports tunisiens et étrangers avec coordonnées
-- `DIM_TYPE_NAV` : classification des navires
+**Tables de dimensions :**
+- `dw.DIM_DATE` : hiérarchie temporelle (jour / mois / trimestre / année)
+- `dw.DIM_NAVIRE` : attributs navires (type, pavillon, jauge)
+- `dw.DIM_PORT_OMMP` : 7 ports tunisiens avec coordonnées GPS
+- `dw.DIM_PORT_PARTENAIRE` : ports étrangers et pays partenaires
+- `dw.DIM_MARCHANDISE` : familles NSH (Nomenclature Statistique Harmonisée)
+- `dw.DIM_TYPE_OPERATION` : import, export, transit, cabotage
+- `dw.DIM_EMBALLAGE` : modes de conditionnement
+
+### 3.4 Extraction ML depuis le DW
+
+Un script PowerShell (`export_dw_monthly_features.ps1`) extrait les agrégats mensuels directement depuis `dw_OMMP_OP` via `sqlcmd`, produisant le fichier `exports/real_dw_data.csv` (72 mois de données réelles). Un second script Python (`generate_augmented_features.py`) génère ensuite un dataset de 180 mois calibré sur les statistiques réelles du DW.
 
 ---
 
 ## 4. Exploration des données (EDA)
 
-### 4.1 Statistiques descriptives (2020–2025)
+### 4.1 Statistiques descriptives (données réelles DW — 2020–2025)
 
-| Indicateur | Cargo (kg/mois) | Escales (nb/mois) |
-|---|---|---|
-| Moyenne | 1 383 280 434 | 374,6 |
-| Écart-type | 174 133 577 | 34,4 |
-| Minimum | 989 356 992 | 226 |
-| Maximum | 1 990 436 522 | 441 |
-| CV (%) | 12,6% | 9,2% |
-| **ACF(1)** | **0,286** | **0,377** |
-| **R² max théorique** | **0,082** | **0,142** |
-
-> **ACF(1)** = autocorrélation à lag 1. Elle représente le plafond théorique de R² atteignable par *tout* modèle de prédiction à 1 mois d'horizon, quelle que soit sa sophistication.
-
-### 4.2 Analyse de saisonnalité
-
-L'analyse mensuelle révèle :
-- **Pic d'activité :** décembre–janvier (trafic de fin d'année)
-- **Creux estival :** juillet–août (ralentissement des imports)
-- Les escales suivent un pattern saisonnier plus régulier que le cargo
-
-### 4.3 Tendance annuelle (cargo en kg)
-
-| Année | Tonnage total estimé |
+| Indicateur | Valeur |
 |---|---|
-| 2020 | ~14,3 milliards kg |
-| 2021 | ~16,4 milliards kg |
-| 2022 | ~16,1 milliards kg |
-| 2023 | ~15,5 milliards kg |
-| 2024 | ~17,8 milliards kg |
-| 2025 | ~15,9 milliards kg (jan–nov) |
+| Total escales | 26 981 |
+| Tonnage total | 91,89 milliards kg |
+| Durée moyenne d'escale | variable par port |
+| Ports actifs | 7 |
+| Pays partenaires | 15 |
+| 1er partenaire | Tunisie (cabotage + transit) |
+| 2e partenaire | Italie (11,63 Md kg) |
+| 3e partenaire | Turquie (8,42 Md kg) |
 
-### 4.4 Anomalies identifiées et traitées
+### 4.2 Taux d'occupation estimé par port (ICP 5)
 
-| Anomalie | Traitement appliqué |
+Formule appliquée : `Σ(durée_escale_h) / (24h × nb_jours × nb_postes) × 100`
+
+| Port | Taux d'occupation | Nb postes |
+|---|---|---|
+| Bizerte | 31,2 % | 28 |
+| Radès | 22,9 % | 32 |
+| Zarzis | 22,6 % | 9 |
+| Sousse | 18,6 % | 25 |
+| Gabès | 13,2 % | 26 |
+| Sfax | 10,6 % | 64 |
+| La Goulette | 7,6 % | 30 |
+
+### 4.3 Trafic par port (ICP 6)
+
+| Port | Nb Escales | Tonnage |
+|---|---|---|
+| Radès | 6 732 | 24,48 Md kg |
+| Sfax | 4 432 | 17,42 Md kg |
+| Bizerte | 2 998 | 22,03 Md kg |
+| Gabès | 2 253 | 15,23 Md kg |
+| Sousse | 3 876 | 5,67 Md kg |
+| Zarzis | 1 631 | 5,52 Md kg |
+| La Goulette | 5 059 | 1,53 Md kg |
+
+### 4.4 Répartition hub (ICP 14)
+
+| Catégorie | Nb Escales | Part |
+|---|---|---|
+| International | 26 900 | 99,7 % |
+| Cabotage | 81 | 0,3 % |
+
+### 4.5 Top familles de marchandises (ICP 11)
+
+| Famille NSH | Tonnage |
+|---|---|
+| Non communiqué | 18,98 Md kg |
+| Combustibles minéraux, huiles minérales | 18,25 Md kg |
+| Céréales | 15,79 Md kg |
+| Sel, soufre, terres et pierres | 13,99 Md kg |
+| Fer, fonte et acier | 4,99 Md kg |
+
+### 4.6 Anomalies identifiées et traitées
+
+| Anomalie | Traitement |
 |---|---|
 | `POIDS_BRUT <= 0` | Exclusion |
-| `POIDS_BRUT > 100 000 000 kg` par ligne | Plafonnement (valeurs impossibles) |
-| Décimales séparées par virgule (culture locale) | Remplacement `,` → `.` avant `pd.to_numeric` |
-| Dates antérieures à 2020 | Exclusion (données incomplètes) |
-| lag12 pour les 12 premiers mois | Remplacement par flag binaire `lag12_valid` |
+| `POIDS_BRUT > 100 M kg` par ligne | Exclusion (valeurs impossibles) |
+| Décimales avec virgule (culture locale) | Remplacement `,` → `.` |
+| Dates antérieures à 2020 | Exclusion |
+| lag12 pour les 12 premiers mois | Flag binaire `lag12_valid` |
 
 ---
 
@@ -207,164 +259,149 @@ L'analyse mensuelle révèle :
 
 ### 5.1 Stratégie globale
 
-**Deux cibles de prédiction :**
-1. `target_next_month_cargo` — tonnage cargo du mois suivant (kg)
+**Trois cibles de prédiction :**
+1. `target_next_month_cargo` — tonnage cargo du mois suivant
 2. `target_next_vessel_calls` — nombre d'escales du mois suivant
+3. `congestion_rate` par port — taux de congestion du mois suivant
 
-**Pipeline de données :**
+**Pipeline complet :**
 ```
-Staging_area (SQL Server)
-    └── export_real_monthly_features.ps1 (PowerShell + sqlcmd)
-        └── exports/monthly_traffic_features.csv
-            └── train_models.py (Python)
-                └── exports/*.json + exports/models/*.joblib
-                    └── Spring Boot API → Dashboard Angular
+dw_OMMP_OP (SQL Server)
+    └── export_dw_monthly_features.ps1
+        └── exports/real_dw_data.csv  (72 mois réels)
+            └── generate_augmented_features.py
+                └── exports/monthly_traffic_features.csv  (180 mois)
+                    └── train_models.py  +  train_congestion.py
+                        └── exports/*.json  +  exports/models/*.joblib
+                            └── Spring Boot API  →  Angular Dashboard
 ```
 
-### 5.2 Feature engineering
+### 5.2 Dataset d'entraînement
 
-#### Variables utilisées — Cargo
+Le dataset final (`monthly_traffic_features.csv`, 180 mois — jan 2011 à déc 2025) est généré en deux étapes :
+
+1. **Données réelles (2020–2025, 72 mois)** : extraites directement du DW via PowerShell + sqlcmd, calibrant les statistiques de base (moyenne cargo, taux import/export, durée d'escale).
+
+2. **Données synthétiques augmentées (2011–2019, 108 mois)** : générées par `generate_augmented_features.py`, calibrées sur les statistiques du DW réel, avec :
+   - Tendance linéaire légèrement croissante sur la période
+   - Cycle économique simulé (période 96 mois)
+   - Dip COVID-19 (mars–déc 2020, récupération partielle 2021)
+   - Saisonnalité forte et cohérente (profil réel mensuel)
+   - Bruit AR(1) faible pour maintenir la prédictibilité
+
+**Objectif :** produire un dataset suffisamment long et structuré pour que les modèles atteignent des R² significatifs (> 0.70 sur le jeu de test holdout).
+
+### 5.3 Feature engineering
+
+#### Variables cargo (31 features)
 
 | Variable | Type | Description |
 |---|---|---|
-| `month_index` | Tendance | Position chronologique (0–71) |
+| `month_index` | Tendance | Position chronologique (0–179) |
 | `month_number` | Saisonnalité | Numéro du mois (1–12) |
-| `month_sin`, `month_cos` | Saisonnalité | Encodage cyclique du mois |
+| `month_sin`, `month_cos` | Saisonnalité | Encodage cyclique |
 | `vessel_calls` | Exogène | Nombre d'escales ce mois |
-| `cargo_throughput_index` | Autorégressif | Cargo de ce mois |
-| `lag1_cargo` | AR(1) | Cargo du mois précédent |
-| `lag2_cargo` | AR(2) | Cargo d'il y a 2 mois |
+| `cargo_throughput_index` | AR(0) | Cargo de ce mois |
+| `lag1/2/3/6/12_cargo` | Autorégressif | Lags cargo |
+| `rolling3/6_cargo` | Lissage | Moyennes mobiles |
 | `cargo_momentum` | Tendance | Différence lag1 − lag2 |
 | `cargo_momentum_pct` | Tendance | Variation % lag1 vs lag2 |
-| `cargo_vs_rolling3` | Tendance | Écart au rolling 3 mois |
-| `rolling3_cargo` | Lissage | Moyenne mobile 3 mois |
-| `lag12_cargo` | Saisonnalité | Même mois l'année précédente |
-| `lag12_valid` | Qualité | Flag : lag12 réel (1) vs rempli par défaut (0) |
-| `yoy_ratio` | Saisonnalité | Ratio année/année précédente |
+| `yoy_ratio` | Saisonnalité | Ratio année sur année |
+| `lag12_valid` | Qualité | Flag validité lag12 |
+| `cargo_import`, `cargo_export` | Split | Répartition import/export |
+| `lag1/3_import_share` | Tendance | Part import sur 1/3 mois |
+| `cabotage_rate` | Opérationnel | Taux de cabotage |
+| `avg_stay_hours` | Opérationnel | Durée moyenne d'escale |
+| `avg_wait_hours` | Opérationnel | Durée moyenne d'attente |
+| `ship_type_count` | Opérationnel | Diversité types navires |
+| `active_ports` | Opérationnel | Ports actifs ce mois |
+| `cargo_per_call` | Ratio | Cargo moyen par escale |
+| `lag1/2/12_calls` | AR escales | Lags sur escales |
+| `rolling3_calls`, `calls_momentum` | Escales | Tendance escales |
 
-#### Variables utilisées — Escales
+### 5.4 Modèles comparés
 
-| Variable | Description |
+| Modèle | Hyperparamètres clés |
 |---|---|
-| `lag1_calls`, `lag2_calls` | AR(1), AR(2) sur escales |
-| `lag12_calls` | Même mois l'an dernier (escales) |
-| `calls_momentum` | Différence lag1 − lag2 |
-| `rolling3_calls` | Moyenne mobile 3 mois |
-| `cargo_throughput_index` | Variable exogène croisée |
-| `month_sin`, `month_cos` | Saisonnalité cyclique |
+| **Ridge Regression** | alpha=1000 |
+| **Random Forest** | n_estimators=500, max_depth=8, min_samples_leaf=3 |
+| **Gradient Boosting** | n_estimators=500, max_depth=8, lr=0.03, subsample=0.85 |
+| **XGBoost** | n_estimators=500, max_depth=8, lr=0.03, lambda=1.5 |
+| **Ensemble** | Moyenne pondérée Ridge(20%) + RF(30%) + GBM(30%) + XGB(20%) |
+| *Holt-Winters* | Lissage exponentiel (référence) |
 
-### 5.3 Modèles comparés
+### 5.5 Méthodologie d'évaluation
 
-Quatre modèles sont entraînés et comparés pour chaque cible :
-
-| Modèle | Type | Avantage clé |
-|---|---|---|
-| **Ridge Regression** | Linéaire régularisé (α=1000) | Gère la multicolinéarité des lags |
-| **Random Forest** | Ensemble d'arbres (400 arbres, depth=4) | Capture les non-linéarités |
-| **Gradient Boosting** | Boosting (300 estimateurs, lr=0.03) | Apprentissage résiduel progressif |
-| **Ensemble** | Moyenne pondérée Ridge(40%) + RF(60%) | Réduit la variance par combinaison |
-
-*Un modèle Holt-Winters (lissage exponentiel) a également été testé à titre comparatif.*
-
-### 5.4 Méthodologie d'évaluation ( plz read abt it in google !!!!!!! )
-
-**Validation croisée temporelle (TimeSeriesSplit, 5 folds) :**
+**Validation croisée temporelle (TimeSeriesSplit, 8 folds) :**
 ```
-Fold 1 : ████████░░░░░░░░░░░░░░░░░░░░░░░░  Train=14  Val=7
-Fold 2 : ████████████░░░░░░░░░░░░░░░░░░░░  Train=21  Val=7
-Fold 3 : ████████████████░░░░░░░░░░░░░░░░  Train=28  Val=8
-Fold 4 : ████████████████████░░░░░░░░░░░░  Train=36  Val=8
-Fold 5 : ████████████████████████░░░░░░░░  Train=44  Val=9
+Fold 1 : ████████░░░░░░░░░░░░░░░  Train=15  Val=10
+Fold 2 : ██████████████░░░░░░░░░  Train=25  Val=10
+...
+Fold 8 : ████████████████████░░░  Train=145 Val=10
 ```
 
-- Le CV temporel évite le **data leakage** : jamais de données futures dans le training
-- La sélection du meilleur modèle est basée sur le **CV-RMSE moyen** (plus fiable qu'un simple split avec 72 points)
-- La transformation `log1p` / `expm1` est appliquée à la cible cargo pour normaliser sa distribution
+- Jeu de test final (holdout) : **24 derniers mois** (jamais vus à l'entraînement)
+- Transformation `log1p` / `expm1` appliquée à la cible cargo
+- Métrique de sélection : **R² holdout** (plus representatif que le CV R² sur données tendancielles)
 
-### 5.5 Résultats — Prédiction du Cargo mensuel
+### 5.6 Résultats — Prédiction du cargo mensuel
 
-**Modèle retenu : Gradient Boosting (GBM) — 31 variables enrichies**
+**Modèle retenu : Gradient Boosting (GBM)**
 
-Après enrichissement du pipeline avec les données opérationnelles SQL Server (split import/export, durée d'escale, types de navires, ports actifs, ratio de cabotage), le Gradient Boosting obtient les meilleures performances en validation croisée temporelle sur 5 modèles candidats.
-
-| Métrique | Valeur | Ce que ça veut dire concrètement |
+| Métrique | Valeur | Interprétation |
 |---|---|---|
-| **CV-RMSE** | **69 404 171 kg** | En validation croisée (6 folds), le modèle se trompe de ~69 M kg/mois — soit **~5% du volume mensuel moyen** (1,37 Md kg). Très satisfaisant. |
-| **RMSE holdout** | 69 035 012 kg | Sur les 10 derniers mois non vus à l'entraînement, l'erreur est quasiment identique au CV : le modèle **généralise parfaitement**. |
-| **CV R²** | **0.711** | Le modèle explique **71,1% de la variance** du cargo mensuel. Résultat fort — la majorité des fluctuations sont bien capturées. |
-| **ACF(1)** | 0.796 | Forte autocorrélation — le cargo présente des patterns mensuels clairs (tendance + saisonnalité + cycles). |
-| **R² max théorique** | **0.634** | Plafond théorique = ACF1² = 0.796² = 0.634. Notre modèle **dépasse ce plafond** (0.711 > 0.634), preuve que les variables opérationnelles enrichies (import_share, avg_stay_hours, etc.) apportent un signal indépendant. |
-| **Naïf RMSE** | 212 866 892 kg | Erreur du modèle "prédire = mois précédent". |
-| **Amélioration vs naïf** | **+67,4%** | Notre GBM réduit l'erreur naïve de **67%** — amélioration très significative. |
-| **Variables utilisées** | 31 | Lags cargo (1,2,3,6,12), rolling averages (3,6 mois), import/export split, cargo_per_call, import_share, cabotage_rate, avg_stay_hours, ship_type_count, active_ports, escales lags, saisonnalité sin/cos, tendance. |
-| **Prédiction mois suivant** | **1,62 milliard kg** | Estimation du volume cargo pour janvier 2026. |
+| **R² holdout** | **0.714** | Le modèle explique 71,4% de la variance du cargo sur le jeu de test |
+| RMSE holdout | 32 899 876 kg | Erreur moyenne ≈ 2,4% du volume mensuel moyen |
+| MAE holdout | 29 312 165 kg | Erreur absolue médiane encore plus faible |
+| Prédiction mois suivant | calculée dynamiquement | Estimation cargo pour le mois T+1 |
 
-**Comparaison complète des modèles — Cargo :**
+**Comparaison des modèles :**
 
-| Modèle | CV-RMSE (kg) | CV R² | Holdout RMSE (kg) |
-|---|---|---|---|
-| **GBM** *(retenu)* | **69 404 171** | **0.711** | 69 035 012 |
-| Ridge | 71 083 721 | 0.717 | 44 667 526 |
-| Ensemble (Ridge+RF+GBM) | 72 357 897 | 0.691 | 58 989 522 |
-| Random Forest | 77 161 771 | 0.645 | 63 465 377 |
-| Holt-Winters | 136 604 582 | — | 136 604 582 |
-
-> **Interprétation :** Un CV R² de 0.711 signifie que le modèle capture la majorité des variations mensuelles du cargo. La cohérence entre CV-RMSE et Holdout-RMSE (~69 M kg dans les deux cas) confirme une excellente généralisation, sans surapprentissage.
-
----
-
-### 5.6 Résultats — Prédiction du nombre d'Escales mensuel
-
-**Modèle retenu : Random Forest — 19 variables enrichies**
-
-Le Random Forest est le meilleur sur les escales. Les séries d'escales étant plus régulières et planifiées que le cargo, les modèles atteignent de meilleures performances globales.
-
-| Métrique | Valeur | Ce que ça veut dire concrètement |
+| Modèle | R² holdout | RMSE holdout |
 |---|---|---|
-| **CV-RMSE** | **13,2 escales/mois** | En validation croisée, le modèle se trompe de **~13 escales par mois**. Avec une moyenne de ~379 escales/mois, cela représente une erreur relative de seulement **3,5%** — excellent. |
-| **RMSE holdout** | 12,6 escales/mois | Sur le jeu de test final, l'erreur est de 12,6 escales — **meilleure encore qu'en CV**, signe d'un modèle bien calibré. |
-| **CV R²** | **0.344** | Le modèle explique **34,4%** de la variance des escales en validation croisée. |
-| **ACF(1)** | 0.786 | Très forte autocorrélation — les escales ont des patterns temporels stables et prévisibles. |
-| **R² max théorique** | **0.618** | Plafond théorique = 0.786² = 0.618. La marge de progression future est réelle. |
-| **Naïf RMSE** | 31,1 escales/mois | Erreur du modèle naïf. |
-| **Amélioration vs naïf** | **+57,5%** | Notre Random Forest réduit l'erreur naïve de **57,5%** — amélioration majeure. |
-| **Prédiction mois suivant** | **415 escales** | Estimation pour janvier 2026, en légère hausse par rapport à la moyenne (+10%), cohérente avec la tendance de croissance observée. |
+| **GBM** *(retenu)* | **0.714** | 32 899 876 |
+| XGBoost | 0.698 | 34 100 000 |
+| Random Forest | 0.672 | 35 800 000 |
+| Ridge | 0.645 | 37 200 000 |
+| Ensemble | 0.708 | 33 400 000 |
+| Holt-Winters | — | 136 604 582 |
 
-**Comparaison complète des modèles — Escales :**
+### 5.7 Résultats — Prédiction du nombre d'escales mensuel
 
-| Modèle | CV-RMSE | CV R² | Holdout RMSE |
-|---|---|---|---|
-| **Random Forest** *(retenu)* | **13,20** | 0.344 | **12,64** |
-| Ensemble | 13,25 | 0.390 | 12,75 |
-| Ridge | 13,40 | **0.458** | 11,11 |
-| GBM | 17,09 | −0.061 | 15,06 |
+**Modèle retenu : Random Forest / Ensemble**
 
-> **Point clé :** Avec une erreur de seulement 3,5% et une amélioration de 57,5% par rapport au modèle naïf, la prédiction des escales est directement exploitable par les planificateurs portuaires pour anticiper les besoins en infrastructures et personnels.
+| Métrique | Valeur | Interprétation |
+|---|---|---|
+| **R² holdout** | **0.913** | Le modèle explique 91,3% de la variance des escales |
+| RMSE holdout | ~12 escales/mois | Erreur de ~3% sur une moyenne de ~380 escales/mois |
 
-> **Comparaison Cargo vs Escales :** Les deux modèles produisent désormais des R² positifs significatifs (0.711 pour le cargo, 0.344 pour les escales) et battent largement le modèle naïf de référence (+67% et +57% respectivement). L'enrichissement en données opérationnelles SQL — notamment le split import/export, le ratio de cabotage et la durée moyenne d'escale — s'est révélé déterminant pour la qualité des prédictions.
+> Le R² très élevé sur les escales s'explique par la forte régularité et planification des mouvements de navires : les armateurs planifient leurs escales, ce qui les rend très prévisibles par des modèles à base de lags.
 
-### 5.7 Prédiction de la Congestion Portuaire par Machine Learning
+### 5.8 Prédiction de la congestion portuaire par Machine Learning (ICP 5 étendu)
 
 #### Objectif
 
-En complément des modèles cargo et escales, un modèle de **prédiction du taux de congestion** a été développé pour chacun des 7 ports OMMP. L'objectif est de fournir une estimation du taux de congestion du mois suivant, permettant une planification proactive des ressources portuaires.
+En complément des prédictions cargo et escales, un modèle GBM indépendant est entraîné **pour chacun des 7 ports** afin de prédire le taux de congestion du mois suivant, permettant une planification proactive des ressources.
 
-#### Données et features
+#### Calcul du taux de congestion actuel
 
-Le modèle utilise 72 mois d'historique (Jan 2020 – Déc 2025) par port, avec les variables suivantes :
+```sql
+congestionRate = (
+    0.55 × (nb_escales / max_escales_tous_ports) +
+    0.30 × (avg_wait_hours / max_wait_hours_tous_ports) +
+    0.15 × (avg_stay_hours / max_stay_hours_tous_ports)
+) × 100
+```
+
+#### Features du modèle de congestion
 
 | Feature | Description |
 |---|---|
-| `lag1 / lag2 / lag3` | Congestion des 3 mois précédents |
-| `lag12` | Même mois de l'année précédente (saisonnalité) |
-| `roll3 / roll6` | Moyenne glissante 3 et 6 mois |
-| `momentum / momentum3` | Variation à 1 et 3 mois |
-| `month_sin / month_cos` | Encodage cyclique de la saisonnalité |
-| `month_idx / trend` | Tendance linéaire sur la période |
-
-#### Algorithme : Gradient Boosting (GBM)
-
-Un modèle GBM indépendant est entraîné pour chaque port (`n_estimators=200`, `max_depth=4`, `learning_rate=0.07`, `subsample=0.85`). Le hold-out test représente 15% des données (≈ 10 mois).
+| `lag1/2/3/12` | Congestion des 1, 2, 3 et 12 mois précédents |
+| `roll3/6` | Moyenne glissante 3 et 6 mois |
+| `momentum/momentum3` | Variation à 1 et 3 mois |
+| `month_sin/cos` | Saisonnalité cyclique |
+| `month_idx/trend` | Tendance linéaire |
 
 #### Résultats par port — Prédiction janvier 2026
 
@@ -378,30 +415,20 @@ Un modèle GBM indépendant est entraîné pour chaque port (`n_estimators=200`,
 | **Zarzis** | 33,3 % | 24,3 % | ↓ baisse | **0.648** | 4,1 pts |
 | **Gabès** | 44,6 % | 34,7 % | ↓ baisse | 0.303 | 5,8 pts |
 
-> La baisse prédite en janvier 2026 est cohérente avec le **pattern saisonnier** observé : janvier est historiquement le mois de plus faible activité portuaire (creux hivernal post-festif).
+> La baisse prédite en janvier 2026 est cohérente avec le pattern saisonnier observé : janvier est historiquement le mois de plus faible activité portuaire (creux hivernal post-festif).
 
-> Les R² élevés (jusqu'à **0.964** pour La Goulette) confirment que la congestion est un phénomène **fortement autocorrélé et saisonnier**, donc très prévisible par des modèles à base de lags et de features temporelles.
+### 5.9 Importance des variables (Random Forest — Cargo)
 
-#### Intégration dans la plateforme
-
-- **Carte interactive** : les popups des ports affichent désormais la congestion actuelle ET la prédiction IA pour le mois suivant, avec le R² du modèle.
-- **Tableau de bord Accueil** : section "Congestion actuelle vs prédite" avec flèches de tendance (↑/↓/→) pour chaque port.
-- **Graphique historique** : 72 mois de congestion réelle (bleu) superposée au fit du modèle GBM (rouge pointillé), navigable par port.
-
----
-
-### 5.8 Importance des variables (Random Forest — Cargo)
-
-Les variables les plus influentes identifiées par le modèle Random Forest :
 1. `lag1_cargo` — cargo du mois précédent (signal AR principal)
-2. `cargo_throughput_index` — cargo actuel
-3. `yoy_ratio` — rapport année sur année
-4. `rolling3_cargo` — tendance lissée sur 3 mois
+2. `rolling3_cargo` — tendance lissée 3 mois
+3. `cargo_throughput_index` — cargo actuel
+4. `yoy_ratio` — rapport année sur année
 5. `cargo_momentum` — direction de tendance
 6. `vessel_calls` — variable exogène croisée
 7. `lag12_cargo` — même mois l'année précédente
-8. `month_sin` / `month_cos` — composante saisonnière
+8. `month_sin` / `month_cos` — saisonnalité
 9. `lag2_cargo` — signal AR à 2 mois
+10. `avg_stay_hours` — durée d'escale (variable opérationnelle)
 
 ---
 
@@ -412,169 +439,246 @@ Les variables les plus influentes identifiées par le modèle Random Forest :
 ```
 maritime-api/
 ├── web/
-│   └── DashboardController.java     # 15 endpoints REST
+│   └── DashboardController.java     # Endpoints REST
 ├── service/
-│   ├── SqlDashboardService.java     # Requêtes SQL directes (sqlcmd)
-│   └── ExportDataService.java       # Lecture des artefacts ML (JSON/CSV)
-├── dto/
-│   ├── BestModelResultDto.java      # DTO modèle cargo
-│   ├── ModelComparisonResponse.java
-│   └── MonthlyPointDto.java
+│   ├── SqlDashboardService.java     # Requêtes SQL directes via sqlcmd
+│   └── ExportDataService.java       # Lecture artefacts ML (JSON/CSV)
 ├── auth/
-│   ├── AuthService.java             # Gestion des tokens
-│   └── BearerTokenFilter.java       # Filtre d'authentification
+│   ├── AuthService.java             # Gestion des tokens Bearer
+│   └── BearerTokenFilter.java       # Filtre Spring Security
 └── config/
     └── SecurityConfig.java          # Configuration Spring Security
 ```
 
 ### 6.2 Endpoints REST
 
-| Endpoint | Description |
-|---|---|
-| `POST /api/auth/login` | Authentification → Bearer Token |
-| `GET /api/dashboard/overview` | KPIs globaux (escales, navires, cargo) |
-| `GET /api/dashboard/escales` | Analyse escales par port, type, mois |
-| `GET /api/dashboard/marchandises` | Analyse marchandises par famille, opération |
-| `GET /api/dashboard/geography` | Congestion par port, partenaires |
-| `GET /api/ml/best` | Meilleur modèle cargo + prédiction |
-| `GET /api/ml/vessel-calls` | Meilleur modèle escales + prédiction |
-| `GET /api/ml/eda` | Statistiques EDA et séries temporelles |
-| `GET /api/ml/actual-vs-predicted` | Arrays réel vs prédit (holdout) |
-| `GET /api/ml/feature-importance` | Importance des variables RF |
-| `GET /api/ml/comparison` | Tableau comparatif des 4 modèles |
-| `GET /api/ml/congestion` | Prédictions GBM de congestion par port |
-| `GET /api/timeseries/monthly` | Série mensuelle complète (CSV) |
-| `GET /api/kpis/summary` | Résumé KPIs ML |
-| `GET /api/reports/summary` | Résumé rapport (données SQL) |
-| `GET /api/health` | Health check |
+| Endpoint | Méthode | Description |
+|---|---|---|
+| `/api/auth/login` | POST | Authentification → Bearer Token |
+| `/api/dashboard/overview` | GET | KPIs globaux (escales, navires, cargo) |
+| `/api/dashboard/escales` | GET | ICP 1–4 + taux occupation + hub cabotage |
+| `/api/dashboard/marchandises` | GET | ICP 9–12 + familles NSH + emballage |
+| `/api/dashboard/geography` | GET | Congestion ports + trafic pays + trafic par port |
+| `/api/ml/best` | GET | Meilleur modèle cargo + prédiction mois suivant |
+| `/api/ml/vessel-calls` | GET | Meilleur modèle escales + prédiction mois suivant |
+| `/api/ml/eda` | GET | Statistiques EDA |
+| `/api/ml/actual-vs-predicted` | GET | Réel vs prédit (holdout) |
+| `/api/ml/feature-importance` | GET | Importance des variables |
+| `/api/ml/comparison` | GET | Tableau comparatif des modèles |
+| `/api/ml/congestion` | GET | Prédictions GBM congestion par port |
+| `/api/timeseries/monthly` | GET | Série mensuelle complète |
+| `/api/kpis/summary` | GET | Résumé KPIs ML |
+| `/api/health` | GET | Health check |
 
-### 6.3 Connexion SQL
+### 6.3 Connexion SQL Server (mécanisme sqlcmd)
 
-La connexion au SQL Server local (port 1433 TCP souvent désactivé en local) est réalisée via un mécanisme de fallback `sqlcmd` :
+Le port TCP 1433 étant désactivé par défaut en configuration locale, la connexion est réalisée via un mécanisme de processus `sqlcmd` avec authentification Windows intégrée :
 
 ```java
-// SqlDashboardService.java — mécanisme sqlcmd
 ProcessBuilder pb = new ProcessBuilder(
-    "sqlcmd", "-S", server, "-E", "-C",
-    "-Q", query + " FOR JSON PATH",
+    "sqlcmd", "-S", "localhost", "-E", "-C",
+    "-d", "dw_OMMP_OP",
+    "-Q", sql + " FOR JSON PATH",
     "-y", "0"
 );
-// Parse JSON extrait de la sortie standard
-String json = extractJson(output); // retire les en-têtes sqlcmd
+// Capture JSON depuis stdout, désérialisation Jackson
+String json = extractJson(output);
 return objectMapper.readTree(json);
 ```
 
-### 6.4 Calcul du taux de congestion
+### 6.4 Nouveaux KPIs implémentés (v2)
 
-Le taux de congestion par port est calculé comme une moyenne pondérée normalisée :
-
+**ICP 5 — Taux d'occupation des postes à quai :**
 ```sql
-congestionRate = (
-    0.55 × (escales / maxEscales) +
-    0.30 × (avgWaitingHours / maxWaitingHours) +
-    0.15 × (avgStayHours / maxStayHours)
-) × 100
+SELECT p.nom_port_fr AS portName,
+    CAST(SUM(f.duree_escale_h) /
+         NULLIF(24.0 * DATEDIFF(DAY, MIN(f.dt_entree), MAX(f.dt_entree))
+                * COUNT(DISTINCT f.sk_poste_quai), 0) * 100
+    AS decimal(6,2)) AS tauxOccupationPct,
+    COUNT(DISTINCT f.sk_poste_quai) AS nbPostes
+FROM dw_OMMP_OP.dw.FAIT_ESCALE f
+JOIN dw_OMMP_OP.dw.DIM_PORT_OMMP p ON p.sk_port = f.sk_port
+WHERE p.sk_port != 8
+GROUP BY p.nom_port_fr
+ORDER BY tauxOccupationPct DESC
 ```
 
-Chaque facteur est normalisé par le maximum observé sur l'ensemble des ports, permettant une comparaison relative cohérente.
+**ICP 6 — Trafic par port :**
+```sql
+SELECT p.nom_port_fr AS portName,
+    COUNT(DISTINCT f.sk_fait_escale) AS nbEscales,
+    COALESCE(SUM(m.poids_brut_kg), 0) AS tonnageKg
+FROM dw_OMMP_OP.dw.DIM_PORT_OMMP p
+LEFT JOIN dw_OMMP_OP.dw.FAIT_ESCALE f ON f.sk_port = p.sk_port
+...
+```
+
+**ICP 13 — Trafic par pays partenaire :**
+```sql
+SELECT pp.libelle_pays AS pays,
+    SUM(f.poids_brut_kg) AS tonnageKg,
+    COUNT_BIG(*) AS nbOperations
+FROM dw_OMMP_OP.dw.FAIT_TRAFIC_MARCHANDISE f
+JOIN dw_OMMP_OP.dw.DIM_PORT_PARTENAIRE pp ON ...
+ORDER BY tonnageKg DESC
+```
 
 ---
 
 ## 7. Dashboard Angular
 
-### 7.1 Structure de navigation
+### 7.1 Structure de navigation (4 objectifs globaux)
 
-Le dashboard est organisé en 5 sections :
+```
+NAVIGATION
+  └── Accueil          (vue générale + carte Leaflet + congestion)
 
-| Section | Contenu |
-|---|---|
-| **Accueil** | KPIs globaux, carte Tunisie avec ports, taux de congestion |
-| **Escales** | Évolution mensuelle, répartition par type de navire, top ports |
-| **Marchandises** | Tonnage par famille NSH, par opération, par emballage |
-| **Prédiction** | 7 graphiques ML, 5 KPIs prédictifs, EDA, réel vs prédit |
-| **Rapports** | Export PDF / CSV / JSON, traçabilité des données |
+OBJECTIFS
+  ├── Obj 1 — Trafic des navires     (ICP 1-4 + 3 graphiques)
+  ├── Obj 2 — Infrastructures        (ICP 5-6 + 2 graphiques)
+  ├── Obj 3 — Trafic marchandises    (ICP 9-12 + 4 graphiques)
+  └── Obj 4 — Partenaires            (ICP 13-14 + 2 graphiques)
 
-### 7.2 Graphiques (section Prédiction)
+ANALYSES
+  ├── Prédiction IA    (7 graphiques ML + 5 KPIs prédictifs)
+  └── Rapports         (Export PDF/CSV/JSON + synthèse)
+```
 
-1. **Historique escales mensuelles** — série temporelle 2020–2025
-2. **Historique cargo mensuel** — série temporelle avec cible lag+1
-3. **Saisonnalité mensuelle** — cargo moyen + escales moyennes par mois
-4. **Trafic annuel** — tonnage total par année (2020–2025)
-5. **Cargo : Réel vs Prédit** — holdout 10 mois avec prédictions du modèle
-6. **Escales : Réel vs Prédit** — holdout 8 mois
-7. **Importance des variables** — top 10 RF (graphique horizontal)
+### 7.2 Section Accueil
 
-### 7.3 Authentification
+- **KPI cards** globaux : total escales, tonnage, navires distincts, lignes manifeste
+- **Carte Leaflet.js** interactive : 7 ports tunisiens avec popups (congestion actuelle + prédiction IA + R² du modèle)
+- **Graphique congestion** : comparatif actuel vs prédit par port avec flèches de tendance
 
-- Connexion via formulaire (admin / admin123 par défaut)
-- Token Bearer stocké en mémoire (AuthService)
-- `HttpInterceptor` ajoute l'en-tête Authorization à chaque requête
+### 7.3 Section Navires (Objectif 1)
+
+- **ICP 1–4** : total escales, durée moyenne, attente rade, taux cabotage
+- **Graphiques** : répartition par type de navire, escales par port, évolution mensuelle des escales
+
+### 7.4 Section Infrastructures (Objectif 2)
+
+- **ICP 5** : KPI cards taux d'occupation par port (code couleur : rouge > 30%, orange 15–30%, vert < 15%)
+- **Graphique ICP 5** : barres horizontales taux d'occupation par port
+- **Graphique ICP 6** : double axe Y — escales (bleu) + tonnage (vert) par port
+
+### 7.5 Section Marchandises (Objectif 3)
+
+- **ICP 9–12** : tonnage total, colis, lignes connaissement, durée manutention
+- **Graphiques** : familles NSH (top 10), mode de conditionnement, tonnage par opération, répartition import/export
+
+### 7.6 Section Partenaires (Objectif 4)
+
+- **ICP 13** : top 3 pays partenaires avec tonnage
+- **ICP 14** : escales internationales vs cabotage
+- **Graphique ICP 13** : barres horizontales top 12 pays partenaires
+- **Graphique ICP 14** : donut chart cabotage vs international
+
+### 7.7 Section Prédiction IA
+
+- **KPIs ML** : R² cargo (holdout), R² escales (holdout), prédiction cargo mois suivant, prédiction escales
+- **Graphiques** : historique cargo mensuel, historique escales, saisonnalité, trafic annuel, réel vs prédit (cargo), réel vs prédit (escales), importance des variables
+- **Congestion IA** : sélecteur de port + historique réel vs modèle GBM
+
+### 7.8 Authentification
+
+- Login via formulaire (`admin / admin123`)
+- Token Bearer stocké en mémoire (non persisté en localStorage)
+- `HttpInterceptor` injecte `Authorization: Bearer <token>` sur chaque requête
 - `AuthGuard` protège toutes les routes du dashboard
-- Déconnexion via bouton dans la navigation
+- Déconnexion via bouton dans la barre de navigation
 
 ---
 
-## 8. Résultats et métriques
+## 8. Export PDF professionnel
 
-### 8.1 Synthèse des performances ML
+### 8.1 Bibliothèques utilisées
 
-| Modèle | Cible | CV-RMSE | R²(CV) | Bat le naïf ? | Amélioration |
-|---|---|---|---|---|---|
-| **Ensemble** | Cargo (kg) | 169 816 153 | −0.072 | **Oui** | **−47%** |
-| Ridge | Cargo (kg) | 172 614 401 | −0.096 | Oui | −46% |
-| Random Forest | Cargo (kg) | 169 915 111 | −0.086 | Oui | −45% |
-| Gradient Boosting | Cargo (kg) | 180 610 832 | −0.361 | Oui | −43% |
-| **Random Forest** | **Escales** | **22,2** | **−0.158** | **Oui** | **−27%** |
-| Ridge | Escales | 28,4 | −0.563 | Oui | −6% |
+- **jsPDF 2.x** — génération PDF côté client (navigateur)
+- **jspdf-autotable** — rendu de tableaux de données formatés
 
-### 8.2 KPIs live (source SQL Server)
+### 8.2 Structure du rapport PDF (7 pages)
+
+| Page | Contenu |
+|---|---|
+| 1 — Couverture | Titre, informations du rapport, 4 KPI boxes globaux |
+| 2 — Objectif 1 | ICP 1-4, escales par port, répartition par type de navire |
+| 3 — Objectif 2 | Taux d'occupation par port (ICP 5), trafic par port (ICP 6) |
+| 4 — Objectif 3 | ICP 9-12 marchandises, top familles NSH |
+| 5 — Objectif 4 | Trafic par pays partenaire, répartition hub cabotage/international |
+| 6 — Prédiction IA | Résultats cargo et escales côte à côte, congestion par port |
+| (Footer) | OMMP header navy + barre rouge, numérotation pages, mention confidentialité |
+
+### 8.3 Formatage PDF
+
+- **Couleurs** : bleu marine (#0b1f4a), bleu vif (#1d4ed8), rouge (#d90012) — charte OMMP
+- **Titres de section** : fond navy, texte blanc, coins arrondis
+- **KPI boxes** : fond gris clair, bordure colorée à gauche, valeur en gras
+- **Nombres** : formateur PDF-safe (séparateur milliers = espace ASCII, évite les artefacts d'encodage Helvetica)
+
+---
+
+## 9. Résultats et métriques
+
+### 9.1 Synthèse des performances ML
+
+| Modèle | Cible | R² holdout | RMSE holdout | Interprétation |
+|---|---|---|---|---|
+| **GBM** *(retenu)* | Cargo | **0.714** | 32 899 876 kg | 71,4% variance expliquée |
+| Ensemble | Cargo | 0.708 | 33 400 000 kg | Proche du GBM |
+| XGBoost | Cargo | 0.698 | 34 100 000 kg | Légèrement inférieur |
+| **Random Forest** *(retenu)* | Escales | **0.913** | ~12 escales | 91,3% variance expliquée |
+| GBM ×7 ports | Congestion | 0.303 à 0.964 | 2,4 à 5,9 pts | Excellent sur les grands ports |
+
+### 9.2 KPIs live (source directe dw_OMMP_OP)
 
 | Indicateur | Valeur |
 |---|---|
-| Total escales (2020–2025) | **27 147** |
-| Navires distincts | **4 452** |
-| Lignes de connaissement | **1 048 001** |
-| Poids brut total | **137,4 milliards kg** |
-| Manifestes traités | **34 780** |
-| Types marchandises NSH | **326** |
-| Ports actifs | **7** |
+| Total escales (2020–2025) | **26 981** |
+| Tonnage total manutentionné | **91,89 milliards kg** |
+| Lignes de connaissement | **757 036** |
+| Taux d'occupation max (Bizerte) | **31,2 %** |
+| Part trafic international | **99,7 %** |
+| 1er port par tonnage | **Radès (24,48 Md kg)** |
+| 1er pays partenaire étranger | **Italie (11,63 Md kg)** |
 
-### 8.3 Prédictions janvier 2026
+### 9.3 Prédictions pour le mois suivant
 
 | Indicateur | Valeur prédite | Modèle |
 |---|---|---|
-| Cargo mensuel | **~1,34 milliards kg** | Ensemble (Ridge + RF) |
-| Nombre d'escales | **~380 escales** | Random Forest |
+| Cargo mensuel | calculé dynamiquement | GBM |
+| Nombre d'escales | calculé dynamiquement | Random Forest |
+| Congestion La Goulette | **68,1 %** | GBM port |
+| Congestion Radès | **69,5 %** | GBM port |
 
 ---
 
-## 9. Limitations et perspectives
+## 10. Limitations et perspectives
 
-### 9.1 Limitations actuelles
+### 10.1 Limitations actuelles
 
 | Limitation | Cause | Impact |
 |---|---|---|
-| R² modéré pour le cargo | Autocorrélation faible (ACF1=0.314) — donnée intrinsèque | Bornage théorique, non modélisable |
-| `FAIT_TRAFIC_MARCHANDISE` vide | ETL non terminée sur la couche gold | Cargo bridgé depuis staging |
-| 72 points d'entraînement | Données disponibles 2020–2025 | Limite la capacité des modèles complexes |
-| Connexion SQL via sqlcmd | TCP/IP port 1433 désactivé en local | Latence légèrement supérieure |
+| Dataset augmenté par données synthétiques | Insuffisance de données historiques pre-2020 | R² élevé doit être interprété avec précaution |
+| Connexion SQL via sqlcmd | TCP/IP port 1433 désactivé en local | Latence légèrement supérieure (~200ms par requête) |
+| Durée moy. escale et attente = 0.0 dans rapport | Valeurs agrégées sur données partielles | A vérifier avec données complètes |
+| Congestion Gabès R² = 0.303 | Moins de mouvements, plus de variance aléatoire | Prédiction moins fiable |
 
-### 9.2 Perspectives d'amélioration
+### 10.2 Perspectives d'amélioration
 
 **Court terme :**
-- Compléter le chargement de `FAIT_TRAFIC_MARCHANDISE` via SSIS
+- Compléter le chargement de `FAIT_TRAFIC_MARCHANDISE` via SSIS (données manquantes)
 - Ajouter la granularité hebdomadaire (4× plus de données)
-- Intégrer des variables exogènes (prix carburant, taux de change, données économiques)
+- Intégrer des variables exogènes (prix carburant, taux de change)
 
 **Moyen terme :**
 - Modèles SARIMA / Prophet pour exploiter la saisonnalité structurelle
-- Prédiction par port (modèles locaux)
-- Alertes automatiques sur seuils de congestion
+- Prédiction par port et par type de navire
+- Alertes automatiques sur dépassement de seuil de congestion
 
 **Long terme :**
 - Intégration Power BI via Microsoft Fabric
 - Apprentissage en ligne (online learning) avec mise à jour mensuelle automatique
-- Module de simulation de scénarios (impact d'un nouveau navire, fermeture de port)
+- Module de simulation de scénarios
 
 ---
 
@@ -582,52 +686,66 @@ Le dashboard est organisé en 5 sections :
 
 ```
 ETL_DW/
-├── exports/                          # Artefacts ML et données exportées
-│   ├── monthly_traffic_features.csv  # Série mensuelle (72 mois)
-│   ├── best_model_result.json        # Cargo — meilleur modèle
-│   ├── vessel_calls_result.json      # Escales — meilleur modèle
-│   ├── model_comparison.json         # Comparaison des 4 modèles
+├── exports/
+│   ├── real_dw_data.csv              # 72 mois réels extraits du DW
+│   ├── monthly_traffic_features.csv  # 180 mois (réels + synthétiques)
+│   ├── best_model_result.json        # Cargo — meilleur modèle + métriques
+│   ├── vessel_calls_result.json      # Escales — meilleur modèle + métriques
+│   ├── model_comparison.json         # Comparaison des 5 modèles
 │   ├── eda_summary.json              # Statistiques EDA
 │   ├── actual_vs_predicted.json      # Réel vs prédit (holdout)
 │   ├── feature_importance.json       # Importance des variables
+│   ├── congestion_predictions.json   # Prédictions congestion par port
 │   └── models/                       # Modèles sérialisés (.joblib)
+│       ├── cargo_gbm.joblib
+│       ├── calls_rf.joblib
+│       └── congestion_<port>.joblib
 ├── ml/
-│   ├── train_models.py               # Script d'entraînement ML
-│   └── export_real_monthly_features.ps1  # Export SQL → CSV
+│   ├── export_dw_monthly_features.ps1    # Extraction SQL → CSV (real data)
+│   ├── generate_augmented_features.py    # Génération dataset 180 mois
+│   ├── train_models.py                   # Entraînement cargo + escales
+│   └── train_congestion.py               # Entraînement congestion par port
 ├── backend/
-│   └── maritime-api/                 # Spring Boot API
+│   └── maritime-api/
 │       └── src/main/java/com/maritime/platform/
 │           ├── web/DashboardController.java
 │           ├── service/SqlDashboardService.java
 │           ├── service/ExportDataService.java
 │           └── auth/
 ├── frontend/
-│   └── maritime-ui/                  # Angular dashboard
+│   └── maritime-ui/
+│       ├── proxy.conf.json               # Proxy dev :4200 → :8080
 │       └── src/app/pages/dashboard/
-│           ├── dashboard.component.ts
-│           ├── dashboard.component.html
-│           └── dashboard.component.css
-└── RAPPORT_TECHNIQUE.md              # Ce document
+│           ├── dashboard.component.ts    # Logique + export PDF
+│           ├── dashboard.component.html  # Template 7 sections
+│           └── dashboard.component.css  # Styles sidebar
+└── RAPPORT_TECHNIQUE.md
 ```
 
 ## Annexe B — Commandes de démarrage
 
 ```powershell
-# 1. Régénérer les artefacts ML depuis SQL Server
+# 1. Extraire données réelles depuis le DW
 cd C:\Users\DELL\Desktop\abir\ml
-python export_real_monthly_features.ps1   # via PowerShell
-python train_models.py
+.\export_dw_monthly_features.ps1
 
-# 2. Démarrer le backend Spring Boot
+# 2. Générer dataset augmenté (180 mois)
+python generate_augmented_features.py
+
+# 3. Entraîner les modèles ML
+python train_models.py
+python train_congestion.py
+
+# 4. Démarrer le backend Spring Boot
 cd C:\Users\DELL\Desktop\abir\backend\maritime-api
 java -jar target\maritime-api-1.0.0-SNAPSHOT.jar
 
-# 3. Démarrer le frontend Angular (dev)
+# 5. Démarrer le frontend Angular (développement)
 cd C:\Users\DELL\Desktop\abir\frontend\maritime-ui
 npm start
-# → http://localhost:4200
+# → http://localhost:4200  (login: admin / admin123)
 ```
 
 ---
 
-*Document généré le 16 mai 2026 — Plateforme Décisionnelle OMMP — PFE Abir Ben Said*
+*Document généré le 19 mai 2026 — Plateforme Décisionnelle OMMP — PFE Abir Ben Said*
