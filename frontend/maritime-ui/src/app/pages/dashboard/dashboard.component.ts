@@ -163,6 +163,8 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   private chartCargo?: Chart;
   private chartAvpCargo?: Chart;
   private chartAvpCalls?: Chart;
+  private chartAvpCargo2?: Chart;
+  private chartAvpCalls2?: Chart;
   private chartFeatImportance?: Chart;
   private chartSeasonal?: Chart;
   private chartYoY?: Chart;
@@ -186,6 +188,8 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   @ViewChild('canvasCargo') canvasCargo?: ElementRef<HTMLCanvasElement>;
   @ViewChild('canvasAvpCargo') canvasAvpCargo?: ElementRef<HTMLCanvasElement>;
   @ViewChild('canvasAvpCalls') canvasAvpCalls?: ElementRef<HTMLCanvasElement>;
+  @ViewChild('canvasAvpCargo2') canvasAvpCargo2?: ElementRef<HTMLCanvasElement>;
+  @ViewChild('canvasAvpCalls2') canvasAvpCalls2?: ElementRef<HTMLCanvasElement>;
   @ViewChild('canvasFeatImportance') canvasFeatImportance?: ElementRef<HTMLCanvasElement>;
   @ViewChild('canvasSeasonal') canvasSeasonal?: ElementRef<HTMLCanvasElement>;
   @ViewChild('canvasYoY') canvasYoY?: ElementRef<HTMLCanvasElement>;
@@ -322,6 +326,8 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     this.chartCargo?.destroy();
     this.chartAvpCargo?.destroy();
     this.chartAvpCalls?.destroy();
+    this.chartAvpCargo2?.destroy();
+    this.chartAvpCalls2?.destroy();
     this.chartFeatImportance?.destroy();
     this.chartSeasonal?.destroy();
     this.chartYoY?.destroy();
@@ -532,49 +538,84 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
 
   private renderAvpChart(): void {
     if (!this.avp?.length) return;
-    const cargoAvp = this.avp.find(a => a.label === 'cargo');
-    const callsAvp = this.avp.find(a => a.label === 'vessel_calls');
-    const n = cargoAvp?.n_test ?? 0;
-    const labels = Array.from({ length: n }, (_, i) => `M-${n - i}`);
 
-    const ctx1 = this.canvasAvpCargo?.nativeElement;
-    if (ctx1 && cargoAvp) {
-      this.chartAvpCargo?.destroy();
-      const bestKey = Object.keys(cargoAvp.holdout_predictions).find(k => k !== 'HoltWinters') ?? Object.keys(cargoAvp.holdout_predictions)[0] ?? '';
-      const toB = (arr: number[]) => arr.map(v => +(v / 1e9).toFixed(3));
-      this.chartAvpCargo = new Chart(ctx1, {
+    const makeAvpChart = (
+      canvas: HTMLCanvasElement | undefined,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      entry: any,
+      chartRef: { value?: Chart },
+      isCargo: boolean,
+      title: string,
+    ) => {
+      if (!canvas || !entry) return;
+      chartRef.value?.destroy();
+      const actuals = entry['holdout_actuals'] as number[] ?? [];
+      const preds   = entry['holdout_predictions'] as Record<string, number[]> ?? {};
+      const labels  = (entry['test_labels'] as string[])?.length
+        ? entry['test_labels'] as string[]
+        : Array.from({ length: actuals.length }, (_, i) => `M${i + 1}`);
+      const bestKey = Object.keys(preds).find(k => !['HoltWinters','holt_winters'].includes(k))
+        ?? Object.keys(preds)[0] ?? '';
+      const toB = (arr: number[]) => isCargo ? arr.map(v => +(v / 1e9).toFixed(3)) : arr;
+
+      chartRef.value = new Chart(canvas, {
         type: 'line',
         data: {
           labels,
           datasets: [
-            { label: 'Réel (Md kg)', data: toB(cargoAvp.holdout_actuals), borderColor: '#047857', backgroundColor: 'rgba(4,120,87,0.1)', tension: 0.3, fill: true, pointRadius: 4 },
-            { label: `Prédit — ${bestKey}`, data: toB(cargoAvp.holdout_predictions[bestKey] ?? []), borderColor: '#f97316', borderDash: [5, 5], tension: 0.3, pointRadius: 4 },
+            {
+              label: isCargo ? 'Reel (Md kg)' : 'Reel (escales)',
+              data: toB(actuals),
+              borderColor: '#047857', backgroundColor: 'rgba(4,120,87,0.1)',
+              tension: 0.3, fill: true, pointRadius: 4,
+            },
+            {
+              label: `Predit — ${bestKey}`,
+              data: toB(preds[bestKey] ?? []),
+              borderColor: '#f97316', borderDash: [5, 5],
+              tension: 0.3, pointRadius: 4,
+            },
           ],
         },
         options: {
           responsive: true,
-          plugins: { legend: { display: true }, title: { display: true, text: 'Cargo : Réel vs Prédit (jeu de test)' } },
-          scales: { y: { title: { display: true, text: 'Milliards de kg' } } },
+          plugins: {
+            legend: { display: true },
+            title: { display: true, text: title },
+          },
+          scales: {
+            y: { title: { display: true, text: isCargo ? 'Milliards kg' : 'Escales' } },
+            x: { ticks: { maxRotation: 45 } },
+          },
         },
       });
-    }
+    };
 
-    const ctx2 = this.canvasAvpCalls?.nativeElement;
-    if (ctx2 && callsAvp) {
-      this.chartAvpCalls?.destroy();
-      const bestKey = Object.keys(callsAvp.holdout_predictions).find(k => k !== 'holt_winters') ?? '';
-      this.chartAvpCalls = new Chart(ctx2, {
-        type: 'line',
-        data: {
-          labels: Array.from({ length: callsAvp.n_test }, (_, i) => `M-${callsAvp.n_test - i}`),
-          datasets: [
-            { label: 'Reel (escales)', data: callsAvp.holdout_actuals, borderColor: '#1d4ed8', backgroundColor: 'rgba(29,78,216,0.1)', tension: 0.2, fill: true },
-            { label: 'Predit (' + bestKey + ')', data: callsAvp.holdout_predictions[bestKey] ?? [], borderColor: '#dc2626', borderDash: [5, 5], tension: 0.2 },
-          ],
-        },
-        options: { responsive: true, plugins: { legend: { display: true }, title: { display: true, text: 'Escales : Reel vs Predit (holdout)' } } },
-      });
-    }
+    // Approche 1 — Train 2020-2022 / Test 2023-2024
+    const cA1 = this.avp.find(a => a['label'] === 'cargo');
+    const vA1 = this.avp.find(a => a['label'] === 'vessel_calls');
+    const r1c: { value?: Chart } = { value: this.chartAvpCargo };
+    makeAvpChart(this.canvasAvpCargo?.nativeElement, cA1, r1c, true,
+      'Cargo : Reel vs Predit — Approche 1 (train 2020-2022 / test 2023-2024)');
+    this.chartAvpCargo = r1c.value;
+
+    const r1v: { value?: Chart } = { value: this.chartAvpCalls };
+    makeAvpChart(this.canvasAvpCalls?.nativeElement, vA1, r1v, false,
+      'Escales : Reel vs Predit — Approche 1 (train 2020-2022 / test 2023-2024)');
+    this.chartAvpCalls = r1v.value;
+
+    // Approche 2 — Train 2023-2024 / Test 2025
+    const cA2 = this.avp.find(a => a['label'] === 'cargo_postcovid');
+    const vA2 = this.avp.find(a => a['label'] === 'vessel_calls_postcovid');
+    const r2c: { value?: Chart } = { value: this.chartAvpCargo2 };
+    makeAvpChart(this.canvasAvpCargo2?.nativeElement, cA2, r2c, true,
+      'Cargo : Reel vs Predit — Approche 2 (train 2023-2024 / test 2025)');
+    this.chartAvpCargo2 = r2c.value;
+
+    const r2v: { value?: Chart } = { value: this.chartAvpCalls2 };
+    makeAvpChart(this.canvasAvpCalls2?.nativeElement, vA2, r2v, false,
+      'Escales : Reel vs Predit — Approche 2 (train 2023-2024 / test 2025)');
+    this.chartAvpCalls2 = r2v.value;
   }
 
   private renderFeatureImportanceChart(): void {

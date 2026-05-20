@@ -1,89 +1,243 @@
 [
   {
     "label": "cargo",
+    "approach": "Approche 1 : Train 2020-2022 / Test 2023-2024",
     "ranked": []
   },
   {
     "label": "vessel_calls",
+    "approach": "Approche 1 : Train 2020-2022 / Test 2023-2024",
     "ranked": [
       {
-        "feature": "ship_type_count",
-        "importance": 0.3612896168330092
-      },
-      {
-        "feature": "trend",
-        "importance": 0.18758058760728535
-      },
-      {
-        "feature": "month_index",
-        "importance": 0.14040312810298655
-      },
-      {
-        "feature": "month_cos",
-        "importance": 0.08015173989354976
-      },
-      {
-        "feature": "month_number",
-        "importance": 0.06722939753044163
-      },
-      {
-        "feature": "rolling3_calls",
-        "importance": 0.03850379901218408
-      },
-      {
-        "feature": "cargo_throughput_index",
-        "importance": 0.0234436658187228
-      },
-      {
-        "feature": "month_sin",
-        "importance": 0.020356090037186872
+        "feature": "avg_stay_hours",
+        "importance": 0.5566360446489583
       },
       {
         "feature": "calls_momentum",
-        "importance": 0.018549428393786725
+        "importance": 0.21686629337857966
       },
       {
-        "feature": "lag12_calls",
-        "importance": 0.014047374831815654
-      },
-      {
-        "feature": "lag2_calls",
-        "importance": 0.008372908490994516
+        "feature": "month_cos",
+        "importance": 0.12562431216112274
       },
       {
         "feature": "lag1_cargo",
-        "importance": 0.0082677323908225
+        "importance": 0.07487101243533374
       },
       {
-        "feature": "cargo_per_call",
-        "importance": 0.006920567664930856
+        "feature": "cargo_throughput_index",
+        "importance": 0.026002337376005488
       },
       {
-        "feature": "avg_wait_hours",
-        "importance": 0.006833031257489855
+        "feature": "month_sin",
+        "importance": 0.0
       },
       {
-        "feature": "year",
-        "importance": 0.004918577243370945
+        "feature": "month_number",
+        "importance": 0.0
       },
       {
-        "feature": "import_share",
-        "importance": 0.0048894225203713415
+        "feature": "trend",
+        "importance": 0.0
       },
       {
         "feature": "lag1_calls",
-        "importance": 0.00431286314582451
+        "importance": 0.0
       },
       {
-        "feature": "avg_stay_hours",
-        "importance": 0.003477839319997101
+        "feature": "lag2_calls",
+        "importance": 0.0
+      },
+      {
+        "feature": "lag12_calls",
+        "importance": 0.0
+      },
+      {
+        "feature": "rolling3_calls",
+        "importance": 0.0
+      },
+      {
+        "feature": "import_share",
+        "importance": 0.0
       },
       {
         "feature": "cabotage_rate",
-        "importance": 0.0004522299052298341
+        "importance": 0.0
       },
       {
-        "feature": "active_ports",
+        "feature": "covid_acute",
+        "importance": 0.0
+      },
+      {
+        "feature": "covid_recovery",
+        "importance": 0.0
+      },
+      {
+        "feature": "post_covid",
+        "importance": 0.0
+      }
+    ]
+  },
+  {
+    "label": "cargo_postcovid",
+    "approach": "Approche 2 : Train 2023-2024 / Test 2025",
+    "ranked": [
+      {
+        "feature": "lag1_cargo",
+        "importance": 0.7906167557127513
+      },
+      {
+        "feature": "avg_stay_hours",
+        "importance": 0.11811774254278684
+      },
+      {
+        "feature": "yoy_ratio",
+        "importance": 0.08356937804409724
+      },
+      {
+        "feature": "lag1_calls",
+        "importance": 0.007696123700364701
+      },
+      {
+        "feature": "month_sin",
+        "importance": 0.0
+      },
+      {
+        "feature": "month_cos",
+        "importance": 0.0
+      },
+      {
+        "feature": "month_number",
+        "importance": 0.0
+      },
+      {
+        "feature": "trend",
+        "importance": 0.0
+      },
+      {
+        "feature": "lag2_cargo",
+        "importance": 0.0
+      },
+      {
+        "feature": "lag3_cargo",
+        "importance": 0.0
+      },
+      {
+        "feature": "lag12_cargo",
+        "importance": 0.0
+      },
+      {
+        "feature": "lag12_valid",
+        "importance": 0.0
+      },
+      {
+        "feature": "rolling3_cargo",
+        "importance": 0.0
+      },
+      {
+        "feature": "cargo_momentum",
+        "importance": 0.0
+      },
+      {
+        "feature": "cargo_log_return",
+        "importance": 0.0
+      },
+      {
+        "feature": "vessel_calls",
+        "importance": 0.0
+      },
+      {
+        "feature": "import_share",
+        "importance": 0.0
+      },
+      {
+        "feature": "cabotage_rate",
+        "importance": 0.0
+      },
+      {
+        "feature": "covid_acute",
+        "importance": 0.0
+      },
+      {
+        "feature": "covid_recovery",
+        "importance": 0.0
+      },
+      {
+        "feature": "post_covid",
+        "importance": 0.0
+      }
+    ]
+  },
+  {
+    "label": "vessel_calls_postcovid",
+    "approach": "Approche 2 : Train 2023-2024 / Test 2025",
+    "ranked": [
+      {
+        "feature": "avg_stay_hours",
+        "importance": 0.6225699496494805
+      },
+      {
+        "feature": "lag1_cargo",
+        "importance": 0.14388757900021903
+      },
+      {
+        "feature": "lag1_calls",
+        "importance": 0.0928795927405674
+      },
+      {
+        "feature": "month_number",
+        "importance": 0.08330973009245067
+      },
+      {
+        "feature": "calls_momentum",
+        "importance": 0.05735314851728229
+      },
+      {
+        "feature": "month_sin",
+        "importance": 0.0
+      },
+      {
+        "feature": "month_cos",
+        "importance": 0.0
+      },
+      {
+        "feature": "trend",
+        "importance": 0.0
+      },
+      {
+        "feature": "lag2_calls",
+        "importance": 0.0
+      },
+      {
+        "feature": "lag12_calls",
+        "importance": 0.0
+      },
+      {
+        "feature": "rolling3_calls",
+        "importance": 0.0
+      },
+      {
+        "feature": "cargo_throughput_index",
+        "importance": 0.0
+      },
+      {
+        "feature": "import_share",
+        "importance": 0.0
+      },
+      {
+        "feature": "cabotage_rate",
+        "importance": 0.0
+      },
+      {
+        "feature": "covid_acute",
+        "importance": 0.0
+      },
+      {
+        "feature": "covid_recovery",
+        "importance": 0.0
+      },
+      {
+        "feature": "post_covid",
         "importance": 0.0
       }
     ]

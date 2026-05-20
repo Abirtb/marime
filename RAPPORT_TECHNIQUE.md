@@ -340,42 +340,55 @@ Fold 2 : ██████████████░░░░░░░░░  
 Fold 8 : ████████████████████░░░  Train=145 Val=10
 ```
 
-- Jeu de test final (holdout) : **24 derniers mois** (jamais vus à l'entraînement)
+- Données : **réelles uniquement** — `real_dw_data.csv` extrait directement de `dw_OMMP_OP`
 - Transformation `log1p` / `expm1` appliquée à la cible cargo
-- Métrique de sélection : **R² holdout** (plus representatif que le CV R² sur données tendancielles)
+- Métrique de sélection : **R² holdout** sur jeu de test temporel non vu
 
-### 5.6 Résultats — Prédiction du cargo mensuel
+### 5.6 Résultats — Approche 1 : Entraînement 2020–2022 / Test 2023–2024
 
-**Modèle retenu : Gradient Boosting (GBM)**
+Conformément aux recommandations de l'encadrante : **3 ans d'entraînement, 2 ans de test**.
 
-| Métrique | Valeur | Interprétation |
+| Cible | Modèle | R² holdout | RMSE holdout |
+|---|---|---|---|
+| Cargo | Ridge | **−2.324** | 530 439 331 kg |
+| Escales | Random Forest | **+0.284** | 20,2 escales/mois |
+
+**Analyse du R² cargo négatif — Rupture structurelle post-2022 :**
+
+| Période | Cargo moyen/mois | Évolution |
 |---|---|---|
-| **R² holdout** | **0.714** | Le modèle explique 71,4% de la variance du cargo sur le jeu de test |
-| RMSE holdout | 32 899 876 kg | Erreur moyenne ≈ 2,4% du volume mensuel moyen |
-| MAE holdout | 29 312 165 kg | Erreur absolue médiane encore plus faible |
-| Prédiction mois suivant | calculée dynamiquement | Estimation cargo pour le mois T+1 |
+| 2020–2022 (train) | ~1 450 M kg | Stable (COVID sans impact majeur sur le cargo) |
+| 2023–2024 (test) | ~1 070 M kg | **Baisse de 26 %** |
+| 2025 | ~680 M kg | Baisse continue |
 
-**Comparaison des modèles :**
+La chute s'accentue à partir de **juin 2023** (min : 570 M kg en août 2023), liée à :
+- Crise de la mer Rouge (perturbation des routes maritimes fin 2023)
+- Ralentissement économique global post-COVID
+- Réorientation des flux commerciaux tunisiens
 
-| Modèle | R² holdout | RMSE holdout |
-|---|---|---|
-| **GBM** *(retenu)* | **0.714** | 32 899 876 |
-| XGBoost | 0.698 | 34 100 000 |
-| Random Forest | 0.672 | 35 800 000 |
-| Ridge | 0.645 | 37 200 000 |
-| Ensemble | 0.708 | 33 400 000 |
-| Holt-Winters | — | 136 604 582 |
+> Ce résultat négatif est **académiquement valide** : il démontre les limites des modèles purement historiques face aux chocs exogènes, et illustre la nécessité d'intégrer des variables macroéconomiques externes (prix du fret, indices économiques) pour améliorer la prédiction.
 
-### 5.7 Résultats — Prédiction du nombre d'escales mensuel
+**Le modèle escales** (R² = +0.284) reste positif car les mouvements de navires sont planifiés par les armateurs à l'avance, les rendant moins sensibles aux variations de volumes de fret.
 
-**Modèle retenu : Random Forest / Ensemble**
+### 5.7 Résultats — Approche 2 : Entraînement 2023–2024 / Test 2025 (post-COVID)
 
-| Métrique | Valeur | Interprétation |
-|---|---|---|
-| **R² holdout** | **0.913** | Le modèle explique 91,3% de la variance des escales |
-| RMSE holdout | ~12 escales/mois | Erreur de ~3% sur une moyenne de ~380 escales/mois |
+Entraîner un modèle sur la **dynamique post-COVID uniquement** pour voir s'il capture mieux le nouveau régime.
 
-> Le R² très élevé sur les escales s'explique par la forte régularité et planification des mouvements de navires : les armateurs planifient leurs escales, ce qui les rend très prévisibles par des modèles à base de lags.
+| Cible | Modèle | R² holdout | RMSE holdout |
+|---|---|---|---|
+| Cargo | Random Forest | **−1.111** | 463 461 917 kg |
+| Escales | Random Forest | **+0.339** | 22,9 escales/mois |
+
+Le R² cargo s'améliore de −2.324 à −1.111 en adaptant l'entraînement à la période post-COVID, confirmant que le modèle adapté au nouveau régime économique est plus pertinent. Le R² escales (0.339) dépasse l'Approche 1 (0.284).
+
+### 5.7b Synthèse comparative des deux approches
+
+| Approche | Cible | R² | Conclusion |
+|---|---|---|---|
+| 1 — Train 2020-2022 / Test 2023-2024 | Cargo | −2.324 | Rupture structurelle non capturée |
+| 1 — Train 2020-2022 / Test 2023-2024 | Escales | **+0.284** | Prédiction acceptable |
+| 2 — Train 2023-2024 / Test 2025 | Cargo | −1.111 | Amélioration avec adaptation post-COVID |
+| 2 — Train 2023-2024 / Test 2025 | Escales | **+0.339** | Meilleure performance post-COVID |
 
 ### 5.8 Prédiction de la congestion portuaire par Machine Learning (ICP 5 étendu)
 

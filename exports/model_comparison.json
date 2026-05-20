@@ -2,82 +2,181 @@
   {
     "model": "HoltWinters",
     "label": "cargo",
-    "cv_rmse": 95013793.66203278,
+    "approach": "Approche 1 : Train 2020-2022 / Test 2023-2024",
+    "cv_rmse": 572998126.3721489,
     "cv_r2": 0.0,
-    "holdout_rmse": 95013793.66203278,
-    "holdout_mae": 81296983.2148542,
-    "holdout_r2": -1.3851964199115994
+    "holdout_rmse": 572998126.3721489,
+    "holdout_mae": 498741441.3901546,
+    "holdout_r2": -2.8784247668236302
   },
   {
     "model": "Ridge",
     "label": "cargo",
-    "cv_rmse": 74964475.30077368,
-    "cv_r2": -0.7124400844982601,
-    "holdout_rmse": 35524604.94506274,
-    "holdout_mae": 29209501.12559333,
-    "holdout_r2": 0.6665664123074551
+    "approach": "Approche 1 : Train 2020-2022 / Test 2023-2024",
+    "cv_rmse": 149746747.80089143,
+    "cv_r2": -0.06646815584563633,
+    "holdout_rmse": 530439330.8681909,
+    "holdout_mae": 463301432.37095886,
+    "holdout_r2": -2.3236891914635476
   },
   {
     "model": "RF",
     "label": "cargo",
-    "cv_rmse": 67842739.17424412,
-    "cv_r2": -0.3324918588821942,
-    "holdout_rmse": 36445424.96174416,
-    "holdout_mae": 30991891.592193894,
-    "holdout_r2": 0.6490567703377955
+    "approach": "Approche 1 : Train 2020-2022 / Test 2023-2024",
+    "cv_rmse": 141718878.40311995,
+    "cv_r2": 0.03897356865789581,
+    "holdout_rmse": 544626521.5179828,
+    "holdout_mae": 478021963.5557726,
+    "holdout_r2": -2.50385834578717
   },
   {
     "model": "GBM",
     "label": "cargo",
-    "cv_rmse": 62328571.016701356,
-    "cv_r2": -0.14359348859189833,
-    "holdout_rmse": 32899875.604407918,
-    "holdout_mae": 29312164.98090604,
-    "holdout_r2": 0.7140175758905585
+    "approach": "Approche 1 : Train 2020-2022 / Test 2023-2024",
+    "cv_rmse": 165454531.32860127,
+    "cv_r2": -0.3237131274515925,
+    "holdout_rmse": 564416389.88744,
+    "holdout_mae": 491530307.16137314,
+    "holdout_r2": -2.763121155657908
   },
   {
     "model": "Ensemble",
     "label": "cargo",
-    "cv_rmse": 62450329.79297743,
-    "cv_r2": -0.15691090186211396,
-    "holdout_rmse": 30315871.73629862,
-    "holdout_mae": 25679559.2488635,
-    "holdout_r2": 0.7571763665926683
+    "approach": "Approche 1 : Train 2020-2022 / Test 2023-2024",
+    "cv_rmse": 149261658.59311095,
+    "cv_r2": -0.06221176894534545,
+    "holdout_rmse": 542732118.8622147,
+    "holdout_mae": 475231499.93400884,
+    "holdout_r2": -2.479525434576766
   },
   {
     "model": "Ridge",
     "label": "vessel_calls",
-    "cv_rmse": 16.4963393548336,
-    "cv_r2": 0.5650381684469691,
-    "holdout_rmse": 11.341210176509497,
-    "holdout_mae": 9.136609417159859,
-    "holdout_r2": 0.8512947099098558
+    "approach": "Approche 1 : Train 2020-2022 / Test 2023-2024",
+    "cv_rmse": 22.494196667639358,
+    "cv_r2": -0.034966568946108945,
+    "holdout_rmse": 23.16899370527754,
+    "holdout_mae": 17.208112779344784,
+    "holdout_r2": 0.059879513258001005
   },
   {
     "model": "RF",
     "label": "vessel_calls",
-    "cv_rmse": 19.484138255428846,
-    "cv_r2": 0.42537664401918696,
-    "holdout_rmse": 11.09010524971495,
-    "holdout_mae": 8.72633250829387,
-    "holdout_r2": 0.8578067579685278
+    "approach": "Approche 1 : Train 2020-2022 / Test 2023-2024",
+    "cv_rmse": 23.06089666672281,
+    "cv_r2": -0.1723280236524044,
+    "holdout_rmse": 20.218977709237198,
+    "holdout_mae": 16.654736497253634,
+    "holdout_r2": 0.2840419762918548
   },
   {
     "model": "GBM",
     "label": "vessel_calls",
-    "cv_rmse": 16.620525882533318,
-    "cv_r2": 0.5553822403039415,
-    "holdout_rmse": 7.755730369739229,
-    "holdout_mae": 6.662218591296121,
-    "holdout_r2": 0.9304570634725009
+    "approach": "Approche 1 : Train 2020-2022 / Test 2023-2024",
+    "cv_rmse": 28.389857271839485,
+    "cv_r2": -0.7607044075338444,
+    "holdout_rmse": 22.912238177259113,
+    "holdout_mae": 18.355661652626527,
+    "holdout_r2": 0.08060062520257372
   },
   {
     "model": "Ensemble",
     "label": "vessel_calls",
-    "cv_rmse": 16.471596923866528,
-    "cv_r2": 0.5807609756728015,
-    "holdout_rmse": 8.679216303736915,
-    "holdout_mae": 7.306012556316733,
-    "holdout_r2": 0.9129099289769848
+    "approach": "Approche 1 : Train 2020-2022 / Test 2023-2024",
+    "cv_rmse": 21.617249811493252,
+    "cv_r2": 0.02704838368585505,
+    "holdout_rmse": 20.808168717744945,
+    "holdout_mae": 16.0147164516829,
+    "holdout_r2": 0.24170726566041056
+  },
+  {
+    "model": "HoltWinters",
+    "label": "cargo_postcovid",
+    "approach": "Approche 2 : Train 2023-2024 / Test 2025",
+    "cv_rmse": 428139857.9415418,
+    "cv_r2": 0.0,
+    "holdout_rmse": 428139857.9415418,
+    "holdout_mae": 378838674.69841826,
+    "holdout_r2": -0.8014365559186045
+  },
+  {
+    "model": "Ridge",
+    "label": "cargo_postcovid",
+    "approach": "Approche 2 : Train 2023-2024 / Test 2025",
+    "cv_rmse": 284680097.38966125,
+    "cv_r2": -0.5383059926339478,
+    "holdout_rmse": 488142670.0966332,
+    "holdout_mae": 380171671.15169156,
+    "holdout_r2": -1.3417535915105603
+  },
+  {
+    "model": "RF",
+    "label": "cargo_postcovid",
+    "approach": "Approche 2 : Train 2023-2024 / Test 2025",
+    "cv_rmse": 295028511.9749288,
+    "cv_r2": -0.6423026730241862,
+    "holdout_rmse": 463461916.8280495,
+    "holdout_mae": 363894876.8631994,
+    "holdout_r2": -1.110939357633578
+  },
+  {
+    "model": "GBM",
+    "label": "cargo_postcovid",
+    "approach": "Approche 2 : Train 2023-2024 / Test 2025",
+    "cv_rmse": 314380645.78371483,
+    "cv_r2": -0.865085660866264,
+    "holdout_rmse": 467138936.27572554,
+    "holdout_mae": 406148660.9235682,
+    "holdout_r2": -1.144567821036877
+  },
+  {
+    "model": "Ensemble",
+    "label": "cargo_postcovid",
+    "approach": "Approche 2 : Train 2023-2024 / Test 2025",
+    "cv_rmse": 285819329.9358599,
+    "cv_r2": -0.545978772790817,
+    "holdout_rmse": 467881729.6655015,
+    "holdout_mae": 378467310.6430576,
+    "holdout_r2": -1.1513933590591243
+  },
+  {
+    "model": "Ridge",
+    "label": "vessel_calls_postcovid",
+    "approach": "Approche 2 : Train 2023-2024 / Test 2025",
+    "cv_rmse": 23.165505881124727,
+    "cv_r2": -0.3408329107761914,
+    "holdout_rmse": 28.899520252253843,
+    "holdout_mae": 24.98572310166946,
+    "holdout_r2": -0.05664005403661698
+  },
+  {
+    "model": "RF",
+    "label": "vessel_calls_postcovid",
+    "approach": "Approche 2 : Train 2023-2024 / Test 2025",
+    "cv_rmse": 22.006076389224035,
+    "cv_r2": -0.17652376791957294,
+    "holdout_rmse": 22.861208252393386,
+    "holdout_mae": 18.28020416704501,
+    "holdout_r2": 0.3387827689891757
+  },
+  {
+    "model": "GBM",
+    "label": "vessel_calls_postcovid",
+    "approach": "Approche 2 : Train 2023-2024 / Test 2025",
+    "cv_rmse": 21.6747998958143,
+    "cv_r2": -0.13017832360708761,
+    "holdout_rmse": 24.070902954297427,
+    "holdout_mae": 19.52666046866038,
+    "holdout_r2": 0.2669551165489359
+  },
+  {
+    "model": "Ensemble",
+    "label": "vessel_calls_postcovid",
+    "approach": "Approche 2 : Train 2023-2024 / Test 2025",
+    "cv_rmse": 22.085289401934997,
+    "cv_r2": -0.19542296411131158,
+    "holdout_rmse": 24.573771489176494,
+    "holdout_mae": 19.533825323882855,
+    "holdout_r2": 0.23600690433423366
   }
 ]
